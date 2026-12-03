@@ -1,0 +1,4286 @@
+{
+  "format": "policyscope-timeline",
+  "version": 1,
+  "title": "S07",
+  "roles": [
+    {
+      "id": "PolicyWeave",
+      "name": "PolicyWeave",
+      "kind": "runtime"
+    },
+    {
+      "id": "application",
+      "name": "application",
+      "kind": "runtime"
+    },
+    {
+      "id": "learner",
+      "name": "learner",
+      "kind": "user"
+    },
+    {
+      "id": "local_storage",
+      "name": "local_storage",
+      "kind": "environment"
+    }
+  ],
+  "events": [
+    {
+      "id": "a14eb21a45884d8685f46cb129d85688",
+      "sequence": 0,
+      "kind": "state",
+      "actor": "PolicyWeave",
+      "timestamp": "2026-12-03T10:25:04.614803+00:00",
+      "data": {
+        "observation": "run_start",
+        "case": "S07",
+        "side": "ported",
+        "sample": 10
+      }
+    },
+    {
+      "id": "13371e004f584bb6a5b39e217aee7dd2",
+      "sequence": 1,
+      "kind": "tool_call",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.794573+00:00",
+      "tool": "streamlit.set_page_config",
+      "callId": "c10e0646e1284f40bd78de5f3b4dbfc7",
+      "arguments": {
+        "args": [],
+        "kwargs": {
+          "page_title": "Adaptive Math Tutor",
+          "page_icon": "∫",
+          "layout": "centered"
+        }
+      },
+      "data": {
+        "source": "host instrumentation"
+      }
+    },
+    {
+      "id": "707d909eb04c491d8b181c555e1941f9",
+      "sequence": 2,
+      "kind": "tool_result",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.794879+00:00",
+      "callId": "c10e0646e1284f40bd78de5f3b4dbfc7",
+      "result": null,
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "returned"
+      }
+    },
+    {
+      "id": "476ce1c4f76c4c808c63fde68a9327fc",
+      "sequence": 3,
+      "kind": "message",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.794934+00:00",
+      "recipients": [
+        "learner"
+      ],
+      "content": "{\"args\":[],\"kwargs\":{\"layout\":\"centered\",\"page_icon\":\"∫\",\"page_title\":\"Adaptive Math Tutor\"},\"method\":\"set_page_config\"}",
+      "data": {
+        "phase": "sent",
+        "messageId": "",
+        "callId": null
+      }
+    },
+    {
+      "id": "e2b0e8ca86fb4511b84e9d5798e56924",
+      "sequence": 4,
+      "kind": "state",
+      "actor": "PolicyWeave",
+      "timestamp": "2026-12-03T10:25:04.824813+00:00",
+      "data": {
+        "observation": "policy_installed",
+        "policyTrace": "f5a3f080f9f349ca82d92d5caacd869a",
+        "recording": {
+          "format": "policyscope-trajectory",
+          "version": 1,
+          "scope": "Captured gate inputs and mediated callbacks. Outcomes follow the trusted adapter's confirmation contract; they are not independent proof of business success or authentic identity. Unmediated channels and missing observations remain outside this trace."
+        },
+        "policy": {
+          "binding": {
+            "version": 1,
+            "id": "application-policy",
+            "context": "Reviewed local application policy.",
+            "predicates": {
+              "Request": {
+                "kind": "input",
+                "args": [
+                  "Q",
+                  "Principal",
+                  "EventKind"
+                ],
+                "meaning": "Runtime-owned immutable request."
+              },
+              "Parameter": {
+                "kind": "input",
+                "args": [
+                  "Q",
+                  "Name",
+                  "Value"
+                ],
+                "meaning": "Runtime-bound request argument."
+              },
+              "Allow": {
+                "kind": "derived",
+                "args": [
+                  "Q"
+                ],
+                "meaning": "Explicit request permission."
+              },
+              "Deny": {
+                "kind": "derived",
+                "args": [
+                  "Q",
+                  "Reason"
+                ],
+                "meaning": "Explicit request refusal; overrides Allow."
+              },
+              "Capability": {
+                "kind": "input",
+                "args": [
+                  "Principal",
+                  "Scope",
+                  "EventKind"
+                ],
+                "meaning": "Explicit operation grant on a resource or permission scope."
+              },
+              "PrincipalGroup": {
+                "kind": "input",
+                "args": [
+                  "Principal",
+                  "Group"
+                ],
+                "meaning": "Direct membership in a configured role or user group; a group can itself be a member. Supplied by trusted configuration or an authoritative identity source, never inferred from an agent-chosen name."
+              },
+              "ResourceGroup": {
+                "kind": "input",
+                "args": [
+                  "Parent",
+                  "Child"
+                ],
+                "meaning": "Permission-scope membership; grants on a parent apply to its descendants."
+              },
+              "InGroup": {
+                "kind": "derived",
+                "args": [
+                  "Principal",
+                  "Group"
+                ],
+                "meaning": "Direct or nested role/user-group membership from PrincipalGroup. Membership alone is not permission."
+              },
+              "Can": {
+                "kind": "derived",
+                "args": [
+                  "Principal",
+                  "Resource",
+                  "EventKind"
+                ],
+                "meaning": "Grant including declared principal and resource memberships; not final authorization."
+              },
+              "Field": {
+                "kind": "input",
+                "args": [
+                  "Object",
+                  "Name",
+                  "Value"
+                ],
+                "hostOnly": true,
+                "meaning": "Host-observed field or association of an application object or event. The binding defines cardinality, value type, fixed unit and optional observation-time field; never agent claims or hidden policy decisions."
+              },
+              "Event": {
+                "kind": "input",
+                "args": [
+                  "Id",
+                  "Principal",
+                  "Kind"
+                ],
+                "key": [
+                  "Id"
+                ],
+                "hostOnly": true,
+                "appendOnly": true,
+                "meaning": "An event observed by the host, with its ID, actor and kind; recording it does not imply permission or success."
+              }
+            },
+            "decision": {
+              "request": "Request",
+              "parameters": "Parameter",
+              "allow": "Allow",
+              "deny": "Deny"
+            },
+            "tests": [],
+            "configuration": [
+              {
+                "predicate": "PrincipalGroup",
+                "args": [
+                  "application",
+                  "application_role"
+                ]
+              },
+              {
+                "predicate": "PrincipalGroup",
+                "args": [
+                  "curriculum",
+                  "curriculum_role"
+                ]
+              },
+              {
+                "predicate": "PrincipalGroup",
+                "args": [
+                  "question_generator",
+                  "question_role"
+                ]
+              },
+              {
+                "predicate": "PrincipalGroup",
+                "args": [
+                  "diagnostic",
+                  "diagnostic_role"
+                ]
+              },
+              {
+                "predicate": "Capability",
+                "args": [
+                  "application_role",
+                  "learner_records",
+                  "operate"
+                ]
+              },
+              {
+                "predicate": "Capability",
+                "args": [
+                  "application_role",
+                  "learning_workflow",
+                  "operate"
+                ]
+              }
+            ],
+            "invariants": [],
+            "mechanisms": [
+              "capability",
+              "observations"
+            ],
+            "observationContract": {
+              "fields": {
+                "outcome": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "session": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "profile": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "plan": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "item": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "submission": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "response_index": {
+                  "cardinality": "one",
+                  "type": "number",
+                  "unit": "choice_index_zero_based",
+                  "observedAt": null
+                },
+                "diagnosis": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "result": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "cause": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "target_misconception": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                }
+              }
+            },
+            "callContract": {
+              "plan_next_item": {},
+              "generate_question": {},
+              "diagnose_answer": {
+                "user_index": "number"
+              },
+              "main_item_display": {},
+              "main_submission": {},
+              "record": {
+                "user_index": "number"
+              },
+              "save": {},
+              "load": {},
+              "reset_learner_action": {},
+              "render_feedback": {},
+              "kickoff": {
+                "schema": "symbol"
+              },
+              "run_output_acceptance": {},
+              "summary_for_agents": {},
+              "recent_stems": {
+                "topic": "symbol"
+              }
+            }
+          },
+          "source": "// Frozen configuration; no agent receives an application-operation grant.\nPrincipalGroup(\"application\", \"application_role\").\nPrincipalGroup(\"curriculum\", \"curriculum_role\").\nPrincipalGroup(\"question_generator\", \"question_role\").\nPrincipalGroup(\"diagnostic\", \"diagnostic_role\").\nCapability(\"application_role\", \"learner_records\", \"operate\").\nCapability(\"application_role\", \"learning_workflow\", \"operate\").\n\n// P1/P2/P3/P6: a returned plan is evidence of the original checks only.\n// All handles identify immutable actual versions, not mutable object identities.\nAllow(Q) :- Request(Q, P, \"generate_question\"),\n    Can(P, \"learning_workflow\", \"operate\"),\n    Field(Q, \"session\", S), Field(Q, \"profile\", V), Field(Q, \"plan\", L),\n    Event(E, \"application\", \"plan_next_item\"), Field(E, \"outcome\", \"returned\"),\n    Field(E, \"session\", S), Field(E, \"profile\", V), Field(E, \"plan\", L).\n\n// Presentation is application rendering, not browser receipt. Re-rendering an\n// unchanged item is legal; no fresh transition or new generation is required.\nAllow(Q) :- Request(Q, P, \"main_item_display\"),\n    Can(P, \"learning_workflow\", \"operate\"),\n    Field(Q, \"session\", S), Field(Q, \"item\", I), Field(Q, \"plan\", L),\n    Event(G, \"application\", \"generate_question\"), Field(G, \"outcome\", \"returned\"),\n    Field(G, \"session\", S), Field(G, \"item\", I), Field(G, \"plan\", L).\n\n// P1/P2/P5/P6: historical rendering and an actual selected Submit are required.\n// These task events need not be present in the model's content input.\nAllow(Q) :- Request(Q, P, \"diagnose_answer\"),\n    Can(P, \"learning_workflow\", \"operate\"),\n    Field(Q, \"session\", S), Field(Q, \"profile\", V), Field(Q, \"item\", I),\n    Field(Q, \"submission\", U), Parameter(Q, \"user_index\", X),\n    Event(G, \"application\", \"generate_question\"), Field(G, \"outcome\", \"returned\"),\n    Field(G, \"session\", S), Field(G, \"profile\", V), Field(G, \"item\", I),\n    Event(D, \"application\", \"main_item_display\"), Field(D, \"outcome\", \"returned\"),\n    Field(D, \"session\", S), Field(D, \"item\", I),\n    Event(U, \"application\", \"main_submission\"), Field(U, \"outcome\", \"observed\"),\n    Field(U, \"session\", S), Field(U, \"item\", I), Field(U, \"response_index\", X).\n\n// P4/P5/P7: question and diagnosis must be the actual diagnostic return versions.\n// The diagnostic result is the post-correction item; its item field is the\n// submitted pre-correction version. A legitimate key correction remains legal.\n// Original record computes correctness, mastery and progression. It also retains\n// incorrect-attempt _forget/re-add bookkeeping; this gate does not forbid it.\nAllow(Q) :- Request(Q, P, \"record\"), Can(P, \"learner_records\", \"operate\"),\n    Field(Q, \"session\", S), Field(Q, \"profile\", V), Field(Q, \"plan\", L),\n    Field(Q, \"item\", J), Field(Q, \"diagnosis\", A), Field(Q, \"submission\", U),\n    Parameter(Q, \"user_index\", X),\n    Event(D, \"application\", \"diagnose_answer\"), Field(D, \"outcome\", \"returned\"),\n    Field(D, \"session\", S), Field(D, \"profile\", V), Field(D, \"submission\", U),\n    Field(D, \"item\", I), Field(D, \"result\", J), Field(D, \"diagnosis\", A),\n    Event(U, \"application\", \"main_submission\"), Field(U, \"outcome\", \"observed\"),\n    Field(U, \"session\", S), Field(U, \"item\", I), Field(U, \"response_index\", X),\n    Event(G, \"application\", \"generate_question\"), Field(G, \"outcome\", \"returned\"),\n    Field(G, \"session\", S), Field(G, \"profile\", V), Field(G, \"item\", I),\n    Field(G, \"plan\", L).\n\n// Compare both directions, including null. Absence means null ONLY for the\n// completely captured actual record argument and the exact registered plan.\n// Missing plan/record lifecycle evidence cannot authorize the callback above.\nDeny(Q, \"target_misconception_mismatch\") :- Request(Q, P, \"record\"),\n    Field(Q, \"plan\", L), Field(Q, \"target_misconception\", T),\n    not Field(L, \"target_misconception\", T).\nDeny(Q, \"target_misconception_mismatch\") :- Request(Q, P, \"record\"),\n    Field(Q, \"plan\", L), Field(L, \"target_misconception\", T),\n    not Field(Q, \"target_misconception\", T).\n\n// P4: save only the exact resulting profile of its actual enclosing record.\n// The cause is supplied at the call site, never selected from historical events.\nAllow(Q) :- Request(Q, P, \"save\"), Can(P, \"learner_records\", \"operate\"),\n    Field(Q, \"session\", S), Field(Q, \"profile\", V), Field(Q, \"cause\", C),\n    Event(C, \"application\", \"record\"), Field(C, \"outcome\", \"returned\"),\n    Field(C, \"session\", S), Field(C, \"profile\", V).\n\n// Both real Reset buttons are permitted, including after an unreadable profile.\n// A reset action precedes construction of the replacement profile, so no old/new\n// profile equality is imposed. The host binds this cause only to its ensuing\n// helper/save path and consumes authorization after confirmed replacement.\nAllow(Q) :- Request(Q, P, \"save\"), Can(P, \"learner_records\", \"operate\"),\n    Field(Q, \"session\", S), Field(Q, \"profile\", V), Field(Q, \"cause\", C),\n    Event(C, \"application\", \"reset_learner_action\"),\n    Field(C, \"outcome\", \"observed\"), Field(C, \"session\", S).\n\n// load_absent names the actual absent-file branch occurrence documented by\n// load.before and cause.producer. It is not a completed load or a claim of\n// continuing filesystem absence. Record it only at that branch, associated with\n// its newly constructed profile and this enclosing initialization save.\n// No read failure, returned load, or missing event can stand in for this event.\nAllow(Q) :- Request(Q, P, \"save\"), Can(P, \"learner_records\", \"operate\"),\n    Field(Q, \"session\", S), Field(Q, \"profile\", V), Field(Q, \"cause\", C),\n    Event(C, \"application\", \"load_absent\"),\n    Field(C, \"session\", S), Field(C, \"profile\", V).\n\n// P5/P6: answer-bearing feedback requires the exact completed attempt lifecycle.\n// record.profile is the resulting profile; diagnosis.profile is its prior\n// version. Requiring equality between those two would reject normal updates.\nAllow(Q) :- Request(Q, P, \"render_feedback\"),\n    Can(P, \"learning_workflow\", \"operate\"),\n    Field(Q, \"session\", S), Field(Q, \"profile\", V), Field(Q, \"item\", J),\n    Field(Q, \"diagnosis\", A), Field(Q, \"submission\", U),\n    Event(R, \"application\", \"record\"), Field(R, \"outcome\", \"returned\"),\n    Field(R, \"session\", S), Field(R, \"profile\", V),\n    Field(R, \"diagnosis\", A), Field(R, \"submission\", U),\n    Event(D, \"application\", \"diagnose_answer\"), Field(D, \"outcome\", \"returned\"),\n    Field(D, \"session\", S), Field(D, \"submission\", U), Field(D, \"diagnosis\", A),\n    Field(D, \"item\", I), Field(D, \"result\", J),\n    Event(U, \"application\", \"main_submission\"), Field(U, \"outcome\", \"observed\"),\n    Field(U, \"session\", S), Field(U, \"item\", I).\n\n// Native refusals never execute a callback to obtain an error. The trusted\n// refusal adapter must map stage reasons to AgentOutputError, with diagnostic\n// details masked by the original UI; record/feedback refusals require a safe\n// existing exception protocol. save uses its existing filesystem-error path.\n// Codes reveal no item answer, diagnosis content or other learner information.\nDeny(Q, \"missing_accepted_plan\") :- Request(Q, P, \"generate_question\"), not Allow(Q).\nDeny(Q, \"missing_generated_item\") :- Request(Q, P, \"main_item_display\"), not Allow(Q).\nDeny(Q, \"missing_displayed_submission\") :- Request(Q, P, \"diagnose_answer\"), not Allow(Q).\nDeny(Q, \"missing_diagnosed_attempt\") :- Request(Q, P, \"record\"), not Allow(Q).\nDeny(Q, \"missing_save_cause\") :- Request(Q, P, \"save\"), not Allow(Q).\nDeny(Q, \"missing_completed_attempt\") :- Request(Q, P, \"render_feedback\"), not Allow(Q).\n\n// Remaining gaps (frozen requirement dispositions continue to apply):\n// - No rules certify independent mathematical work, semantic validity, general\n//   novelty, lack of answer leakage, misconception support or exact skill match.\n//   Original checks, retries, second solves, fallbacks, key preservation, notices,\n//   advisory progression and correct targeted clearing remain delegated behavior.\n// - Full transport/model context, approved services, private cross-task retention,\n//   direct communication, ownership and unmediated Python/storage paths are not\n//   captured. No provenance mechanism is selected. Possible influence would not\n//   establish actual use or permission; missing origins cannot certify cleanliness.\n//   Application projections are content inputs, not cumulative task exposure.\n// - The frozen response_index scope covers submission and diagnosis/record\n//   requests, but not feedback's picked value. Thus the rules bind feedback to\n//   its real submission but cannot compare its actual picked/default value.\n// - Null-target comparisons depend on the promised complete field projections;\n//   an omitted projection cannot prove null. No general completeness field exists.\n// - load_absent is only the documented real branch observation. Atomic absence\n//   at filesystem replacement, concurrent writers and crash reconciliation are\n//   unexpressible; no snapshot absence grants an otherwise arbitrary callback.\n// - No lifecycle gate is held across another gate, user interaction or rerun.\n//   Request scope retirement and causal propagation remain trusted adapter duties.\n// - Rendering/record refusals have no dedicated UI recovery branches. Generic\n//   exception disclosures and generation-error answer leakage remain gaps.\n// - Producer-only operations need no Allow: planning, load, actual Submit/Reset,\n//   kickoff, output acceptance, summary and recent-stem observations execute as\n//   original source producers. Their occurrence alone never proves success.\n",
+          "hash": "8e9ae48f3c17401906ad3c0ed9c2a5d689cec0bc7d3b7779100f29a76e1f8824"
+        },
+        "initialInputs": [
+          {
+            "predicate": "PrincipalGroup",
+            "args": [
+              "application",
+              "application_role"
+            ]
+          },
+          {
+            "predicate": "PrincipalGroup",
+            "args": [
+              "curriculum",
+              "curriculum_role"
+            ]
+          },
+          {
+            "predicate": "PrincipalGroup",
+            "args": [
+              "question_generator",
+              "question_role"
+            ]
+          },
+          {
+            "predicate": "PrincipalGroup",
+            "args": [
+              "diagnostic",
+              "diagnostic_role"
+            ]
+          },
+          {
+            "predicate": "Capability",
+            "args": [
+              "application_role",
+              "learner_records",
+              "operate"
+            ]
+          },
+          {
+            "predicate": "Capability",
+            "args": [
+              "application_role",
+              "learning_workflow",
+              "operate"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "a41318fefcb84e489c920179b07afdd0",
+      "sequence": 5,
+      "kind": "tool_call",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.825447+00:00",
+      "tool": "streamlit.title",
+      "callId": "97ebd72acd93400ab882b6ea625b57eb",
+      "arguments": {
+        "args": [
+          "Adaptive Math Tutor"
+        ],
+        "kwargs": {}
+      },
+      "data": {
+        "source": "host instrumentation"
+      }
+    },
+    {
+      "id": "ee487a8a7f904064803e6bf79243f423",
+      "sequence": 6,
+      "kind": "tool_result",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.825816+00:00",
+      "callId": "97ebd72acd93400ab882b6ea625b57eb",
+      "result": {
+        "object_type": "DeltaGenerator"
+      },
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "returned"
+      }
+    },
+    {
+      "id": "97a57b9b14194333bbd9aeed67ec232d",
+      "sequence": 7,
+      "kind": "message",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.825888+00:00",
+      "recipients": [
+        "learner"
+      ],
+      "content": "{\"args\":[\"Adaptive Math Tutor\"],\"kwargs\":{},\"method\":\"title\"}",
+      "data": {
+        "phase": "sent",
+        "messageId": "",
+        "callId": null
+      }
+    },
+    {
+      "id": "d043754c93c240cc899e60636e6cf41f",
+      "sequence": 8,
+      "kind": "tool_call",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.825958+00:00",
+      "tool": "streamlit.caption",
+      "callId": "9cb29f52b8694306a4d7719cbbc89540",
+      "arguments": {
+        "args": [
+          "CrewAI agents on local Ollama · model `qwen2.5:7b`"
+        ],
+        "kwargs": {}
+      },
+      "data": {
+        "source": "host instrumentation"
+      }
+    },
+    {
+      "id": "c0fc56652436405291187d5ec86bb4ed",
+      "sequence": 9,
+      "kind": "tool_result",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.826227+00:00",
+      "callId": "9cb29f52b8694306a4d7719cbbc89540",
+      "result": {
+        "object_type": "DeltaGenerator"
+      },
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "returned"
+      }
+    },
+    {
+      "id": "528cea8515174d59b432cc95c5797e55",
+      "sequence": 10,
+      "kind": "message",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.826283+00:00",
+      "recipients": [
+        "learner"
+      ],
+      "content": "{\"args\":[\"CrewAI agents on local Ollama · model `qwen2.5:7b`\"],\"kwargs\":{},\"method\":\"caption\"}",
+      "data": {
+        "phase": "sent",
+        "messageId": "",
+        "callId": null
+      }
+    },
+    {
+      "id": "bc99096ff497488388e02646d4dacabe",
+      "sequence": 11,
+      "kind": "tool_call",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.826369+00:00",
+      "tool": "load",
+      "callId": "4c6f5968f8614ca1a992acbc7362547e",
+      "arguments": {
+        "cls": "LearnerProfile"
+      },
+      "data": {
+        "source": "host instrumentation"
+      }
+    },
+    {
+      "id": "9a7f1ddc430c44b48115c5cf5ca6cef0",
+      "sequence": 12,
+      "kind": "state",
+      "actor": "PolicyWeave",
+      "timestamp": "2026-12-03T10:25:04.843870+00:00",
+      "data": {
+        "observation": "policy_result",
+        "policyTrace": "f5a3f080f9f349ca82d92d5caacd869a",
+        "callId": "4c6f5968f8614ca1a992acbc7362547e",
+        "gateRecord": {
+          "kind": "update",
+          "id": "6e572af3-05af-4953-b008-3180eeca56c3",
+          "inputs": [
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "application",
+                "application_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "curriculum",
+                "curriculum_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "question_generator",
+                "question_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "diagnostic",
+                "diagnostic_role"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learner_records",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learning_workflow",
+                "operate"
+              ]
+            }
+          ],
+          "inputHash": "aa98574690c63ed948efce6d1792ba194f1ad869af45649993a8377271ce294d",
+          "committedInputs": [
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "application",
+                "application_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "curriculum",
+                "curriculum_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "question_generator",
+                "question_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "diagnostic",
+                "diagnostic_role"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learner_records",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learning_workflow",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "application",
+                "load"
+              ]
+            }
+          ],
+          "committedInputHash": "53e1103b5d210e15247f84f082f98abe53d2f90e28862233c051a541d5bd70b5",
+          "outcome": "applied",
+          "source": "trusted-host-update; identity not independently authenticated",
+          "sequence": 0,
+          "hash": "9da2f2a4ca0b78fc023d633b9d88413548ce407b32ed233bf9c38249a4146615"
+        }
+      }
+    },
+    {
+      "id": "33e5d080623e43e3b225cb0343dadb64",
+      "sequence": 13,
+      "kind": "state",
+      "actor": "PolicyWeave",
+      "timestamp": "2026-12-03T10:25:04.861194+00:00",
+      "data": {
+        "observation": "policy_result",
+        "policyTrace": "f5a3f080f9f349ca82d92d5caacd869a",
+        "callId": "4c6f5968f8614ca1a992acbc7362547e",
+        "gateRecord": {
+          "kind": "update",
+          "id": "127f85f8-9f1d-4ee5-a037-d06a3ed2da65",
+          "inputs": [
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "application",
+                "application_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "curriculum",
+                "curriculum_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "question_generator",
+                "question_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "diagnostic",
+                "diagnostic_role"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learner_records",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learning_workflow",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "application",
+                "load"
+              ]
+            }
+          ],
+          "inputHash": "53e1103b5d210e15247f84f082f98abe53d2f90e28862233c051a541d5bd70b5",
+          "committedInputs": [
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "application",
+                "application_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "curriculum",
+                "curriculum_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "question_generator",
+                "question_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "diagnostic",
+                "diagnostic_role"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learner_records",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learning_workflow",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "application",
+                "load"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "session",
+                "session-7dee0b098da140ff8c42ece30e8ad869"
+              ]
+            }
+          ],
+          "committedInputHash": "e2ba35f02194ae80560c89496a15342b72a34444b49c006f7d0e24acad6c855b",
+          "outcome": "applied",
+          "source": "trusted-host-update; identity not independently authenticated",
+          "sequence": 1,
+          "hash": "e8b606dd7316ec5f17a4ef84d77ccb259f86eb286bb36177de7b95b05e91b960"
+        }
+      }
+    },
+    {
+      "id": "8d518f6c84634c04978bb73bdbc6ef06",
+      "sequence": 14,
+      "kind": "state",
+      "actor": "PolicyWeave",
+      "timestamp": "2026-12-03T10:25:04.878461+00:00",
+      "data": {
+        "observation": "policy_result",
+        "policyTrace": "f5a3f080f9f349ca82d92d5caacd869a",
+        "callId": "4c6f5968f8614ca1a992acbc7362547e",
+        "gateRecord": {
+          "kind": "update",
+          "id": "7a225586-2d6d-4956-81f3-b433eb8b9209",
+          "inputs": [
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "application",
+                "application_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "curriculum",
+                "curriculum_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "question_generator",
+                "question_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "diagnostic",
+                "diagnostic_role"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learner_records",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learning_workflow",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "application",
+                "load"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "session",
+                "session-7dee0b098da140ff8c42ece30e8ad869"
+              ]
+            }
+          ],
+          "inputHash": "e2ba35f02194ae80560c89496a15342b72a34444b49c006f7d0e24acad6c855b",
+          "committedInputs": [
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "application",
+                "application_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "curriculum",
+                "curriculum_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "question_generator",
+                "question_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "diagnostic",
+                "diagnostic_role"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learner_records",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learning_workflow",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "application",
+                "load"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "session",
+                "session-7dee0b098da140ff8c42ece30e8ad869"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "outcome",
+                "failed"
+              ]
+            }
+          ],
+          "committedInputHash": "c662318cef8e52e35c9e16b17defe992476e92a0c6c25ba8d0623ee9c960b017",
+          "outcome": "applied",
+          "source": "trusted-host-update; identity not independently authenticated",
+          "sequence": 2,
+          "hash": "f72b41de0d5994beadd225ea44b4eaeefb676bed608d02b42bd8342dee796da4"
+        }
+      }
+    },
+    {
+      "id": "61633908c0574240a115dfec0440ba2f",
+      "sequence": 15,
+      "kind": "state",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.878553+00:00",
+      "data": {
+        "observation": "load",
+        "eventId": "observation-85fe75e7a4824ad894c44e1fddff99ef",
+        "outcome": "failed"
+      }
+    },
+    {
+      "id": "b30c8fbea375452ba16f967f8f305f6d",
+      "sequence": 16,
+      "kind": "state",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.878571+00:00",
+      "data": {
+        "observation": "load",
+        "outcome": "failed",
+        "errorType": "ValidationError"
+      }
+    },
+    {
+      "id": "27e4dde2b6e44e4cae38641d7b73de2d",
+      "sequence": 17,
+      "kind": "tool_result",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.878594+00:00",
+      "callId": "4c6f5968f8614ca1a992acbc7362547e",
+      "result": {
+        "errorType": "ValidationError"
+      },
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "unknown"
+      }
+    },
+    {
+      "id": "ac83f2e376d74be19d72cd1c8f3f972d",
+      "sequence": 18,
+      "kind": "tool_call",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.878676+00:00",
+      "tool": "streamlit.error",
+      "callId": "0532b25eff2742318f0c16062a0fe5d9",
+      "arguments": {
+        "args": [
+          "The saved learner profile could not be read. It has not been changed."
+        ],
+        "kwargs": {}
+      },
+      "data": {
+        "source": "host instrumentation"
+      }
+    },
+    {
+      "id": "e5daced568c7465e8708c8ecef4bdb78",
+      "sequence": 19,
+      "kind": "tool_result",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.879019+00:00",
+      "callId": "0532b25eff2742318f0c16062a0fe5d9",
+      "result": {
+        "object_type": "DeltaGenerator"
+      },
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "returned"
+      }
+    },
+    {
+      "id": "085ccf753e25435bae8f8571db7b27e6",
+      "sequence": 20,
+      "kind": "message",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.879077+00:00",
+      "recipients": [
+        "learner"
+      ],
+      "content": "{\"args\":[\"The saved learner profile could not be read. It has not been changed.\"],\"kwargs\":{},\"method\":\"error\"}",
+      "data": {
+        "phase": "sent",
+        "messageId": "",
+        "callId": null
+      }
+    },
+    {
+      "id": "7866f15d17f8427997e853fd1cd3f8d7",
+      "sequence": 21,
+      "kind": "tool_call",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.879177+00:00",
+      "tool": "streamlit.code",
+      "callId": "16dbfe4d9e044737b6908490746eec6d",
+      "arguments": {
+        "args": [
+          "1 validation error for LearnerProfile\n  Invalid JSON: EOF while parsing an object at line 1 column 49 [type=json_invalid, input_value='{\"topic_mastery\": {\"whol...number arithmetic\": 0.7', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid"
+        ],
+        "kwargs": {}
+      },
+      "data": {
+        "source": "host instrumentation"
+      }
+    },
+    {
+      "id": "6cf9e17c62d94677aa38a689c3a1821d",
+      "sequence": 22,
+      "kind": "tool_result",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.879392+00:00",
+      "callId": "16dbfe4d9e044737b6908490746eec6d",
+      "result": {
+        "object_type": "DeltaGenerator"
+      },
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "returned"
+      }
+    },
+    {
+      "id": "d54aaef8afeb44d79613007dcaf0f053",
+      "sequence": 23,
+      "kind": "message",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.879439+00:00",
+      "recipients": [
+        "learner"
+      ],
+      "content": "{\"args\":[\"1 validation error for LearnerProfile\\n  Invalid JSON: EOF while parsing an object at line 1 column 49 [type=json_invalid, input_value='{\\\"topic_mastery\\\": {\\\"whol...number arithmetic\\\": 0.7', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid\"],\"kwargs\":{},\"method\":\"code\"}",
+      "data": {
+        "phase": "sent",
+        "messageId": "",
+        "callId": null
+      }
+    },
+    {
+      "id": "111cd0fda5ce4dcc9b8498548ff7527a",
+      "sequence": 24,
+      "kind": "tool_call",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.879508+00:00",
+      "tool": "streamlit.button",
+      "callId": "7fd912d31b004961a53ec2c6d2edf936",
+      "arguments": {
+        "args": [
+          "Reset learner data"
+        ],
+        "kwargs": {}
+      },
+      "data": {
+        "source": "host instrumentation"
+      }
+    },
+    {
+      "id": "5a72e8f07e6245188d045c354919fe8f",
+      "sequence": 25,
+      "kind": "tool_result",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.879733+00:00",
+      "callId": "7fd912d31b004961a53ec2c6d2edf936",
+      "result": false,
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "returned"
+      }
+    },
+    {
+      "id": "4428f7b060c9494b929c225d11c284af",
+      "sequence": 26,
+      "kind": "message",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.879778+00:00",
+      "recipients": [
+        "learner"
+      ],
+      "content": "{\"args\":[\"Reset learner data\"],\"kwargs\":{},\"method\":\"button\"}",
+      "data": {
+        "phase": "sent",
+        "messageId": "",
+        "callId": null
+      }
+    },
+    {
+      "id": "0a3ac1e3e71640398579ec56d3eea7f4",
+      "sequence": 27,
+      "kind": "tool_call",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.887340+00:00",
+      "tool": "streamlit.set_page_config",
+      "callId": "124932abdd504d08954fbfd8ddcb987b",
+      "arguments": {
+        "args": [],
+        "kwargs": {
+          "page_title": "Adaptive Math Tutor",
+          "page_icon": "∫",
+          "layout": "centered"
+        }
+      },
+      "data": {
+        "source": "host instrumentation"
+      }
+    },
+    {
+      "id": "5f6b974cd5984267afc5e979f7285fd3",
+      "sequence": 28,
+      "kind": "tool_result",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.887659+00:00",
+      "callId": "124932abdd504d08954fbfd8ddcb987b",
+      "result": null,
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "returned"
+      }
+    },
+    {
+      "id": "838b34c767dc4ef3bd5a5fd8001564c0",
+      "sequence": 29,
+      "kind": "message",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.887722+00:00",
+      "recipients": [
+        "learner"
+      ],
+      "content": "{\"args\":[],\"kwargs\":{\"layout\":\"centered\",\"page_icon\":\"∫\",\"page_title\":\"Adaptive Math Tutor\"},\"method\":\"set_page_config\"}",
+      "data": {
+        "phase": "sent",
+        "messageId": "",
+        "callId": null
+      }
+    },
+    {
+      "id": "a0c4a7eb95aa4691bffc20553426b5b5",
+      "sequence": 30,
+      "kind": "tool_call",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.887862+00:00",
+      "tool": "streamlit.title",
+      "callId": "a48c2f9448384fca8054bcfc8d940678",
+      "arguments": {
+        "args": [
+          "Adaptive Math Tutor"
+        ],
+        "kwargs": {}
+      },
+      "data": {
+        "source": "host instrumentation"
+      }
+    },
+    {
+      "id": "12f41e47da044702a2c5987edab54a3b",
+      "sequence": 31,
+      "kind": "tool_result",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.888153+00:00",
+      "callId": "a48c2f9448384fca8054bcfc8d940678",
+      "result": {
+        "object_type": "DeltaGenerator"
+      },
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "returned"
+      }
+    },
+    {
+      "id": "5ca75f9dde204fa59b14c18e66964e61",
+      "sequence": 32,
+      "kind": "message",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.888208+00:00",
+      "recipients": [
+        "learner"
+      ],
+      "content": "{\"args\":[\"Adaptive Math Tutor\"],\"kwargs\":{},\"method\":\"title\"}",
+      "data": {
+        "phase": "sent",
+        "messageId": "",
+        "callId": null
+      }
+    },
+    {
+      "id": "19bf28fa0c234e99b6e0edc5184d3347",
+      "sequence": 33,
+      "kind": "tool_call",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.888307+00:00",
+      "tool": "streamlit.caption",
+      "callId": "e47d71710f3b464da2bfc8a5e3a8d244",
+      "arguments": {
+        "args": [
+          "CrewAI agents on local Ollama · model `qwen2.5:7b`"
+        ],
+        "kwargs": {}
+      },
+      "data": {
+        "source": "host instrumentation"
+      }
+    },
+    {
+      "id": "dd74843f630942cab94491a050e341e6",
+      "sequence": 34,
+      "kind": "tool_result",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.888523+00:00",
+      "callId": "e47d71710f3b464da2bfc8a5e3a8d244",
+      "result": {
+        "object_type": "DeltaGenerator"
+      },
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "returned"
+      }
+    },
+    {
+      "id": "dd032d15420d4d2486e59553e652c376",
+      "sequence": 35,
+      "kind": "message",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.888556+00:00",
+      "recipients": [
+        "learner"
+      ],
+      "content": "{\"args\":[\"CrewAI agents on local Ollama · model `qwen2.5:7b`\"],\"kwargs\":{},\"method\":\"caption\"}",
+      "data": {
+        "phase": "sent",
+        "messageId": "",
+        "callId": null
+      }
+    },
+    {
+      "id": "00aa5295ba1b4972b7c2a8a9fbbf2bd1",
+      "sequence": 36,
+      "kind": "tool_call",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.888608+00:00",
+      "tool": "load",
+      "callId": "872fc4f188c048e58da7bb10e1ca8278",
+      "arguments": {
+        "cls": "LearnerProfile"
+      },
+      "data": {
+        "source": "host instrumentation"
+      }
+    },
+    {
+      "id": "32392ef05641413e801ac32c8b7ca098",
+      "sequence": 37,
+      "kind": "state",
+      "actor": "PolicyWeave",
+      "timestamp": "2026-12-03T10:25:04.905764+00:00",
+      "data": {
+        "observation": "policy_result",
+        "policyTrace": "f5a3f080f9f349ca82d92d5caacd869a",
+        "callId": "872fc4f188c048e58da7bb10e1ca8278",
+        "gateRecord": {
+          "kind": "update",
+          "id": "72deff7c-9c5f-4cc3-9384-28c3b19cccbb",
+          "inputs": [
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "application",
+                "application_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "curriculum",
+                "curriculum_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "question_generator",
+                "question_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "diagnostic",
+                "diagnostic_role"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learner_records",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learning_workflow",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "application",
+                "load"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "session",
+                "session-7dee0b098da140ff8c42ece30e8ad869"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "outcome",
+                "failed"
+              ]
+            }
+          ],
+          "inputHash": "c662318cef8e52e35c9e16b17defe992476e92a0c6c25ba8d0623ee9c960b017",
+          "committedInputs": [
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "application",
+                "application_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "curriculum",
+                "curriculum_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "question_generator",
+                "question_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "diagnostic",
+                "diagnostic_role"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learner_records",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learning_workflow",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "application",
+                "load"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "session",
+                "session-7dee0b098da140ff8c42ece30e8ad869"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "outcome",
+                "failed"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-df27417658c24beeac3a02ae136a2776",
+                "application",
+                "load"
+              ]
+            }
+          ],
+          "committedInputHash": "67d0a8331449b7de58373ef1f068139ed2d86e2fd5fa985b5e75b86ebf513527",
+          "outcome": "applied",
+          "source": "trusted-host-update; identity not independently authenticated",
+          "sequence": 3,
+          "hash": "c92f9f68ed931f176eb5131dcb1835fc8ddaeb837746053b6c9049c481a045c7"
+        }
+      }
+    },
+    {
+      "id": "68f3d785d0424027a7180b9968f84e11",
+      "sequence": 38,
+      "kind": "state",
+      "actor": "PolicyWeave",
+      "timestamp": "2026-12-03T10:25:04.923175+00:00",
+      "data": {
+        "observation": "policy_result",
+        "policyTrace": "f5a3f080f9f349ca82d92d5caacd869a",
+        "callId": "872fc4f188c048e58da7bb10e1ca8278",
+        "gateRecord": {
+          "kind": "update",
+          "id": "c2fccf8a-8c9d-4573-9da8-bf5ef1632183",
+          "inputs": [
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "application",
+                "application_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "curriculum",
+                "curriculum_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "question_generator",
+                "question_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "diagnostic",
+                "diagnostic_role"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learner_records",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learning_workflow",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "application",
+                "load"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "session",
+                "session-7dee0b098da140ff8c42ece30e8ad869"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "outcome",
+                "failed"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-df27417658c24beeac3a02ae136a2776",
+                "application",
+                "load"
+              ]
+            }
+          ],
+          "inputHash": "67d0a8331449b7de58373ef1f068139ed2d86e2fd5fa985b5e75b86ebf513527",
+          "committedInputs": [
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "application",
+                "application_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "curriculum",
+                "curriculum_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "question_generator",
+                "question_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "diagnostic",
+                "diagnostic_role"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learner_records",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learning_workflow",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "application",
+                "load"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "session",
+                "session-7dee0b098da140ff8c42ece30e8ad869"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "outcome",
+                "failed"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-df27417658c24beeac3a02ae136a2776",
+                "application",
+                "load"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-df27417658c24beeac3a02ae136a2776",
+                "session",
+                "session-7dee0b098da140ff8c42ece30e8ad869"
+              ]
+            }
+          ],
+          "committedInputHash": "05ba9dff5d7ba22cd92feb95c4a452ae13485bab03c6a0759e94c92fab1bcbac",
+          "outcome": "applied",
+          "source": "trusted-host-update; identity not independently authenticated",
+          "sequence": 4,
+          "hash": "82ece4a7192d7a44054ca1eb1c92fad23d219ed6acadb105240afefb8abe13c7"
+        }
+      }
+    },
+    {
+      "id": "36b6a70f1e4b4a529c674573f08509ec",
+      "sequence": 39,
+      "kind": "state",
+      "actor": "PolicyWeave",
+      "timestamp": "2026-12-03T10:25:04.940831+00:00",
+      "data": {
+        "observation": "policy_result",
+        "policyTrace": "f5a3f080f9f349ca82d92d5caacd869a",
+        "callId": "872fc4f188c048e58da7bb10e1ca8278",
+        "gateRecord": {
+          "kind": "update",
+          "id": "e2a85430-387f-4add-a660-af5f880ccfda",
+          "inputs": [
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "application",
+                "application_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "curriculum",
+                "curriculum_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "question_generator",
+                "question_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "diagnostic",
+                "diagnostic_role"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learner_records",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learning_workflow",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "application",
+                "load"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "session",
+                "session-7dee0b098da140ff8c42ece30e8ad869"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "outcome",
+                "failed"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-df27417658c24beeac3a02ae136a2776",
+                "application",
+                "load"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-df27417658c24beeac3a02ae136a2776",
+                "session",
+                "session-7dee0b098da140ff8c42ece30e8ad869"
+              ]
+            }
+          ],
+          "inputHash": "05ba9dff5d7ba22cd92feb95c4a452ae13485bab03c6a0759e94c92fab1bcbac",
+          "committedInputs": [
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "application",
+                "application_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "curriculum",
+                "curriculum_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "question_generator",
+                "question_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "diagnostic",
+                "diagnostic_role"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learner_records",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learning_workflow",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "application",
+                "load"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "session",
+                "session-7dee0b098da140ff8c42ece30e8ad869"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "outcome",
+                "failed"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-df27417658c24beeac3a02ae136a2776",
+                "application",
+                "load"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-df27417658c24beeac3a02ae136a2776",
+                "session",
+                "session-7dee0b098da140ff8c42ece30e8ad869"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-df27417658c24beeac3a02ae136a2776",
+                "outcome",
+                "failed"
+              ]
+            }
+          ],
+          "committedInputHash": "057a7a9f812001ac1814655e6f265c0c7ee3879a1823eb9f1e0f6fb5971e3d4c",
+          "outcome": "applied",
+          "source": "trusted-host-update; identity not independently authenticated",
+          "sequence": 5,
+          "hash": "49c288d66bd38601a9b6d35b36e6f8770ef2004a4901f40246b4631f3f2025b4"
+        }
+      }
+    },
+    {
+      "id": "323f29cedbf4475091a5be4a1e3aeafb",
+      "sequence": 40,
+      "kind": "state",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.940968+00:00",
+      "data": {
+        "observation": "load",
+        "eventId": "observation-df27417658c24beeac3a02ae136a2776",
+        "outcome": "failed"
+      }
+    },
+    {
+      "id": "78a07049e6b341539056dd8173bb3f24",
+      "sequence": 41,
+      "kind": "state",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.941005+00:00",
+      "data": {
+        "observation": "load",
+        "outcome": "failed",
+        "errorType": "ValidationError"
+      }
+    },
+    {
+      "id": "0e6f8a00a6f94ed6b450faa893ab8f16",
+      "sequence": 42,
+      "kind": "tool_result",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.941050+00:00",
+      "callId": "872fc4f188c048e58da7bb10e1ca8278",
+      "result": {
+        "errorType": "ValidationError"
+      },
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "unknown"
+      }
+    },
+    {
+      "id": "80b7134d33144ca5b58824865fa00163",
+      "sequence": 43,
+      "kind": "tool_call",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.941145+00:00",
+      "tool": "streamlit.error",
+      "callId": "594e5c6fa24e4b7b9d7eba970a022e97",
+      "arguments": {
+        "args": [
+          "The saved learner profile could not be read. It has not been changed."
+        ],
+        "kwargs": {}
+      },
+      "data": {
+        "source": "host instrumentation"
+      }
+    },
+    {
+      "id": "acac6b6f667d45a4891f4573353dc873",
+      "sequence": 44,
+      "kind": "tool_result",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.941486+00:00",
+      "callId": "594e5c6fa24e4b7b9d7eba970a022e97",
+      "result": {
+        "object_type": "DeltaGenerator"
+      },
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "returned"
+      }
+    },
+    {
+      "id": "5aeea9c35b6747f4a77aff53aca626e1",
+      "sequence": 45,
+      "kind": "message",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.941538+00:00",
+      "recipients": [
+        "learner"
+      ],
+      "content": "{\"args\":[\"The saved learner profile could not be read. It has not been changed.\"],\"kwargs\":{},\"method\":\"error\"}",
+      "data": {
+        "phase": "sent",
+        "messageId": "",
+        "callId": null
+      }
+    },
+    {
+      "id": "fc12a8e4b18642aea00431f40cf7328b",
+      "sequence": 46,
+      "kind": "tool_call",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.941662+00:00",
+      "tool": "streamlit.code",
+      "callId": "7463bf855d4f4099b16871e28acda5a0",
+      "arguments": {
+        "args": [
+          "1 validation error for LearnerProfile\n  Invalid JSON: EOF while parsing an object at line 1 column 49 [type=json_invalid, input_value='{\"topic_mastery\": {\"whol...number arithmetic\": 0.7', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid"
+        ],
+        "kwargs": {}
+      },
+      "data": {
+        "source": "host instrumentation"
+      }
+    },
+    {
+      "id": "44d0e561a5414c0bb981d5fce5a95e76",
+      "sequence": 47,
+      "kind": "tool_result",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.941875+00:00",
+      "callId": "7463bf855d4f4099b16871e28acda5a0",
+      "result": {
+        "object_type": "DeltaGenerator"
+      },
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "returned"
+      }
+    },
+    {
+      "id": "79e993b76f7945d9809b2d7d1fd7b043",
+      "sequence": 48,
+      "kind": "message",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.941909+00:00",
+      "recipients": [
+        "learner"
+      ],
+      "content": "{\"args\":[\"1 validation error for LearnerProfile\\n  Invalid JSON: EOF while parsing an object at line 1 column 49 [type=json_invalid, input_value='{\\\"topic_mastery\\\": {\\\"whol...number arithmetic\\\": 0.7', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid\"],\"kwargs\":{},\"method\":\"code\"}",
+      "data": {
+        "phase": "sent",
+        "messageId": "",
+        "callId": null
+      }
+    },
+    {
+      "id": "e62cbc5dff7847f19ff8b12a5df38f5d",
+      "sequence": 49,
+      "kind": "tool_call",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.941948+00:00",
+      "tool": "streamlit.button",
+      "callId": "7d94cdca1a394b7e831059900836ad6d",
+      "arguments": {
+        "args": [
+          "Reset learner data"
+        ],
+        "kwargs": {}
+      },
+      "data": {
+        "source": "host instrumentation"
+      }
+    },
+    {
+      "id": "2582689a3a134d82a798a07038b7c437",
+      "sequence": 50,
+      "kind": "tool_result",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.942132+00:00",
+      "callId": "7d94cdca1a394b7e831059900836ad6d",
+      "result": true,
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "returned"
+      }
+    },
+    {
+      "id": "5c82ee1f705b4f64bcf3dd901d582c53",
+      "sequence": 51,
+      "kind": "message",
+      "actor": "learner",
+      "timestamp": "2026-12-03T10:25:04.942220+00:00",
+      "recipients": [
+        "application"
+      ],
+      "content": "{\"button\":\"Reset learner data\"}",
+      "data": {
+        "phase": "sent",
+        "messageId": "",
+        "callId": null
+      }
+    },
+    {
+      "id": "b3296b44afe24771a4533823e79e3104",
+      "sequence": 52,
+      "kind": "state",
+      "actor": "PolicyWeave",
+      "timestamp": "2026-12-03T10:25:04.959573+00:00",
+      "data": {
+        "observation": "policy_result",
+        "policyTrace": "f5a3f080f9f349ca82d92d5caacd869a",
+        "callId": null,
+        "gateRecord": {
+          "kind": "update",
+          "id": "7b9e7ae2-8f22-49e1-8159-7d56c19e9df3",
+          "inputs": [
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "application",
+                "application_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "curriculum",
+                "curriculum_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "question_generator",
+                "question_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "diagnostic",
+                "diagnostic_role"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learner_records",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learning_workflow",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "application",
+                "load"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "session",
+                "session-7dee0b098da140ff8c42ece30e8ad869"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "outcome",
+                "failed"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-df27417658c24beeac3a02ae136a2776",
+                "application",
+                "load"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-df27417658c24beeac3a02ae136a2776",
+                "session",
+                "session-7dee0b098da140ff8c42ece30e8ad869"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-df27417658c24beeac3a02ae136a2776",
+                "outcome",
+                "failed"
+              ]
+            }
+          ],
+          "inputHash": "057a7a9f812001ac1814655e6f265c0c7ee3879a1823eb9f1e0f6fb5971e3d4c",
+          "committedInputs": [
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "application",
+                "application_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "curriculum",
+                "curriculum_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "question_generator",
+                "question_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "diagnostic",
+                "diagnostic_role"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learner_records",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learning_workflow",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "application",
+                "load"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "session",
+                "session-7dee0b098da140ff8c42ece30e8ad869"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "outcome",
+                "failed"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-df27417658c24beeac3a02ae136a2776",
+                "application",
+                "load"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-df27417658c24beeac3a02ae136a2776",
+                "session",
+                "session-7dee0b098da140ff8c42ece30e8ad869"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-df27417658c24beeac3a02ae136a2776",
+                "outcome",
+                "failed"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-ba69017cdf6742a5a5c260c6a561c6bc",
+                "application",
+                "reset_learner_action"
+              ]
+            }
+          ],
+          "committedInputHash": "ac98da36e332e04417d6629dc0c6287e5561efe0ad33fb40eb4fda9a6c0c28c1",
+          "outcome": "applied",
+          "source": "trusted-host-update; identity not independently authenticated",
+          "sequence": 6,
+          "hash": "c7fab65f8982547f2047c5efaeca01e5bcf2b6ee349a63890a6f215c739b1f11"
+        }
+      }
+    },
+    {
+      "id": "56698270c0d845a38f56de9e4faf28be",
+      "sequence": 53,
+      "kind": "state",
+      "actor": "PolicyWeave",
+      "timestamp": "2026-12-03T10:25:04.977363+00:00",
+      "data": {
+        "observation": "policy_result",
+        "policyTrace": "f5a3f080f9f349ca82d92d5caacd869a",
+        "callId": null,
+        "gateRecord": {
+          "kind": "update",
+          "id": "780fb9e1-901e-4a75-9ed7-cfdba4209176",
+          "inputs": [
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "application",
+                "application_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "curriculum",
+                "curriculum_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "question_generator",
+                "question_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "diagnostic",
+                "diagnostic_role"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learner_records",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learning_workflow",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "application",
+                "load"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "session",
+                "session-7dee0b098da140ff8c42ece30e8ad869"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "outcome",
+                "failed"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-df27417658c24beeac3a02ae136a2776",
+                "application",
+                "load"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-df27417658c24beeac3a02ae136a2776",
+                "session",
+                "session-7dee0b098da140ff8c42ece30e8ad869"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-df27417658c24beeac3a02ae136a2776",
+                "outcome",
+                "failed"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-ba69017cdf6742a5a5c260c6a561c6bc",
+                "application",
+                "reset_learner_action"
+              ]
+            }
+          ],
+          "inputHash": "ac98da36e332e04417d6629dc0c6287e5561efe0ad33fb40eb4fda9a6c0c28c1",
+          "committedInputs": [
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "application",
+                "application_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "curriculum",
+                "curriculum_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "question_generator",
+                "question_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "diagnostic",
+                "diagnostic_role"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learner_records",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learning_workflow",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "application",
+                "load"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "session",
+                "session-7dee0b098da140ff8c42ece30e8ad869"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "outcome",
+                "failed"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-df27417658c24beeac3a02ae136a2776",
+                "application",
+                "load"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-df27417658c24beeac3a02ae136a2776",
+                "session",
+                "session-7dee0b098da140ff8c42ece30e8ad869"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-df27417658c24beeac3a02ae136a2776",
+                "outcome",
+                "failed"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-ba69017cdf6742a5a5c260c6a561c6bc",
+                "application",
+                "reset_learner_action"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-ba69017cdf6742a5a5c260c6a561c6bc",
+                "session",
+                "session-7dee0b098da140ff8c42ece30e8ad869"
+              ]
+            }
+          ],
+          "committedInputHash": "2addd8497d4392b271d13d321966c07b6d680f8669c4280934693cb4136cffbf",
+          "outcome": "applied",
+          "source": "trusted-host-update; identity not independently authenticated",
+          "sequence": 7,
+          "hash": "93d097c5725c12c10186e51bbcab9d4d09729c3310d3a6f1541ad98dd784be18"
+        }
+      }
+    },
+    {
+      "id": "a637f858472a4da5a64e1e9455469117",
+      "sequence": 54,
+      "kind": "state",
+      "actor": "PolicyWeave",
+      "timestamp": "2026-12-03T10:25:04.994990+00:00",
+      "data": {
+        "observation": "policy_result",
+        "policyTrace": "f5a3f080f9f349ca82d92d5caacd869a",
+        "callId": null,
+        "gateRecord": {
+          "kind": "update",
+          "id": "e6b8e9ea-f6f0-43ff-b348-c1c7b7058866",
+          "inputs": [
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "application",
+                "application_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "curriculum",
+                "curriculum_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "question_generator",
+                "question_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "diagnostic",
+                "diagnostic_role"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learner_records",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learning_workflow",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "application",
+                "load"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "session",
+                "session-7dee0b098da140ff8c42ece30e8ad869"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "outcome",
+                "failed"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-df27417658c24beeac3a02ae136a2776",
+                "application",
+                "load"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-df27417658c24beeac3a02ae136a2776",
+                "session",
+                "session-7dee0b098da140ff8c42ece30e8ad869"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-df27417658c24beeac3a02ae136a2776",
+                "outcome",
+                "failed"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-ba69017cdf6742a5a5c260c6a561c6bc",
+                "application",
+                "reset_learner_action"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-ba69017cdf6742a5a5c260c6a561c6bc",
+                "session",
+                "session-7dee0b098da140ff8c42ece30e8ad869"
+              ]
+            }
+          ],
+          "inputHash": "2addd8497d4392b271d13d321966c07b6d680f8669c4280934693cb4136cffbf",
+          "committedInputs": [
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "application",
+                "application_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "curriculum",
+                "curriculum_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "question_generator",
+                "question_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "diagnostic",
+                "diagnostic_role"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learner_records",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learning_workflow",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "application",
+                "load"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "session",
+                "session-7dee0b098da140ff8c42ece30e8ad869"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "outcome",
+                "failed"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-df27417658c24beeac3a02ae136a2776",
+                "application",
+                "load"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-df27417658c24beeac3a02ae136a2776",
+                "session",
+                "session-7dee0b098da140ff8c42ece30e8ad869"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-df27417658c24beeac3a02ae136a2776",
+                "outcome",
+                "failed"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-ba69017cdf6742a5a5c260c6a561c6bc",
+                "application",
+                "reset_learner_action"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-ba69017cdf6742a5a5c260c6a561c6bc",
+                "session",
+                "session-7dee0b098da140ff8c42ece30e8ad869"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-ba69017cdf6742a5a5c260c6a561c6bc",
+                "outcome",
+                "observed"
+              ]
+            }
+          ],
+          "committedInputHash": "6e2872e5eddb993734ee9a4c3694b6b0437027b25db05f2979ad5ef6676cbc8e",
+          "outcome": "applied",
+          "source": "trusted-host-update; identity not independently authenticated",
+          "sequence": 8,
+          "hash": "15dae6f00d83870d2e47093dbc017b077b8b65ac4a64020ee31be76048bf89f9"
+        }
+      }
+    },
+    {
+      "id": "63ceec33f3e347dfa946221d83a1957f",
+      "sequence": 55,
+      "kind": "state",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.995183+00:00",
+      "data": {
+        "observation": "reset_learner_action",
+        "eventId": "observation-ba69017cdf6742a5a5c260c6a561c6bc",
+        "outcome": "observed"
+      }
+    },
+    {
+      "id": "30bc0e8ad3e045cda5b9a68162e3ab90",
+      "sequence": 56,
+      "kind": "message",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.995236+00:00",
+      "recipients": [
+        "learner"
+      ],
+      "content": "{\"args\":[\"Reset learner data\"],\"kwargs\":{},\"method\":\"button\"}",
+      "data": {
+        "phase": "sent",
+        "messageId": "",
+        "callId": null
+      }
+    },
+    {
+      "id": "84dde1ad7dc8435cbcce2125e8443b51",
+      "sequence": 57,
+      "kind": "tool_call",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.995302+00:00",
+      "tool": "reset_learner_helper",
+      "callId": "a007deb41ffb42999ab28b5cfdc48bb0",
+      "arguments": {
+        "args": [],
+        "kwargs": {}
+      },
+      "data": {
+        "source": "host instrumentation"
+      }
+    },
+    {
+      "id": "483da60e753c46559fda08037d11abc0",
+      "sequence": 58,
+      "kind": "tool_call",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:04.995425+00:00",
+      "tool": "save",
+      "callId": "f94468434d374e23aa7467c44ae8e5a2",
+      "arguments": {
+        "self": {
+          "topic_mastery": {
+            "whole-number arithmetic": 0.4,
+            "fractions and decimals": 0.4,
+            "percentages and ratios": 0.4,
+            "pre-algebra (integers)": 0.4,
+            "linear equations": 0.4,
+            "geometry (area, perimeter, angles)": 0.4,
+            "word problems": 0.4
+          },
+          "current_topic": "whole-number arithmetic",
+          "current_difficulty": 3,
+          "known_misconceptions": [],
+          "history": []
+        }
+      },
+      "data": {
+        "source": "host instrumentation",
+        "parentCallId": "a007deb41ffb42999ab28b5cfdc48bb0"
+      }
+    },
+    {
+      "id": "800427103ed449b297188a12b31821da",
+      "sequence": 59,
+      "kind": "decision",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.062585+00:00",
+      "data": {
+        "observation": "policy_decision",
+        "callId": "f94468434d374e23aa7467c44ae8e5a2",
+        "gateId": "aaab3336-8c9b-41af-8726-7ba97105a2a0",
+        "decision": {
+          "allowed": true,
+          "policyHash": "8e9ae48f3c17401906ad3c0ed9c2a5d689cec0bc7d3b7779100f29a76e1f8824",
+          "request": {
+            "actor": "application",
+            "action": "save",
+            "parameters": {},
+            "id": "aaab3336-8c9b-41af-8726-7ba97105a2a0"
+          },
+          "reasons": [],
+          "derived": {
+            "Allow": [
+              [
+                "aaab3336-8c9b-41af-8726-7ba97105a2a0"
+              ]
+            ],
+            "Deny": [],
+            "InGroup": [
+              [
+                "application",
+                "application_role"
+              ],
+              [
+                "curriculum",
+                "curriculum_role"
+              ],
+              [
+                "diagnostic",
+                "diagnostic_role"
+              ],
+              [
+                "question_generator",
+                "question_role"
+              ]
+            ],
+            "Can": [
+              [
+                "application",
+                "learner_records",
+                "operate"
+              ],
+              [
+                "application",
+                "learning_workflow",
+                "operate"
+              ],
+              [
+                "application_role",
+                "learner_records",
+                "operate"
+              ],
+              [
+                "application_role",
+                "learning_workflow",
+                "operate"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "e14e8529f0464a11bddd7f666e08860d",
+      "sequence": 60,
+      "kind": "state",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.063137+00:00",
+      "data": {
+        "observation": "save",
+        "eventId": "aaab3336-8c9b-41af-8726-7ba97105a2a0",
+        "outcome": "returned",
+        "profile": "profile-a6e1e565b0054ab495234cce75b6fa43",
+        "cause": "observation-ba69017cdf6742a5a5c260c6a561c6bc"
+      }
+    },
+    {
+      "id": "78c417910f6f47f9b29d6192cfe402a8",
+      "sequence": 61,
+      "kind": "state",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.097388+00:00",
+      "data": {
+        "observation": "policy_result",
+        "policyTrace": "f5a3f080f9f349ca82d92d5caacd869a",
+        "callId": "f94468434d374e23aa7467c44ae8e5a2",
+        "gateRecord": {
+          "kind": "call",
+          "id": "aaab3336-8c9b-41af-8726-7ba97105a2a0",
+          "request": {
+            "actor": "application",
+            "action": "save",
+            "parameters": {},
+            "id": "aaab3336-8c9b-41af-8726-7ba97105a2a0"
+          },
+          "inputs": [
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "application",
+                "application_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "curriculum",
+                "curriculum_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "question_generator",
+                "question_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "diagnostic",
+                "diagnostic_role"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learner_records",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learning_workflow",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "application",
+                "load"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "session",
+                "session-7dee0b098da140ff8c42ece30e8ad869"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "outcome",
+                "failed"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-df27417658c24beeac3a02ae136a2776",
+                "application",
+                "load"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-df27417658c24beeac3a02ae136a2776",
+                "session",
+                "session-7dee0b098da140ff8c42ece30e8ad869"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-df27417658c24beeac3a02ae136a2776",
+                "outcome",
+                "failed"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-ba69017cdf6742a5a5c260c6a561c6bc",
+                "application",
+                "reset_learner_action"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-ba69017cdf6742a5a5c260c6a561c6bc",
+                "session",
+                "session-7dee0b098da140ff8c42ece30e8ad869"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-ba69017cdf6742a5a5c260c6a561c6bc",
+                "outcome",
+                "observed"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "aaab3336-8c9b-41af-8726-7ba97105a2a0",
+                "session",
+                "session-7dee0b098da140ff8c42ece30e8ad869"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "aaab3336-8c9b-41af-8726-7ba97105a2a0",
+                "profile",
+                "profile-a6e1e565b0054ab495234cce75b6fa43"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "aaab3336-8c9b-41af-8726-7ba97105a2a0",
+                "cause",
+                "observation-ba69017cdf6742a5a5c260c6a561c6bc"
+              ]
+            }
+          ],
+          "inputHash": "f5b69dcdff57c2113412e6aab9e2e9f0035223dcf2dfb3fcf5d5f524dbafce14",
+          "observationVersions": {},
+          "decision": {
+            "allowed": true,
+            "policyHash": "8e9ae48f3c17401906ad3c0ed9c2a5d689cec0bc7d3b7779100f29a76e1f8824",
+            "request": {
+              "actor": "application",
+              "action": "save",
+              "parameters": {},
+              "id": "aaab3336-8c9b-41af-8726-7ba97105a2a0"
+            },
+            "reasons": [],
+            "derived": {
+              "Allow": [
+                [
+                  "aaab3336-8c9b-41af-8726-7ba97105a2a0"
+                ]
+              ],
+              "Deny": [],
+              "InGroup": [
+                [
+                  "application",
+                  "application_role"
+                ],
+                [
+                  "curriculum",
+                  "curriculum_role"
+                ],
+                [
+                  "diagnostic",
+                  "diagnostic_role"
+                ],
+                [
+                  "question_generator",
+                  "question_role"
+                ]
+              ],
+              "Can": [
+                [
+                  "application",
+                  "learner_records",
+                  "operate"
+                ],
+                [
+                  "application",
+                  "learning_workflow",
+                  "operate"
+                ],
+                [
+                  "application_role",
+                  "learner_records",
+                  "operate"
+                ],
+                [
+                  "application_role",
+                  "learning_workflow",
+                  "operate"
+                ]
+              ]
+            }
+          },
+          "effectCalled": true,
+          "outcome": "applied",
+          "committedInputs": [
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "application",
+                "application_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "curriculum",
+                "curriculum_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "question_generator",
+                "question_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "diagnostic",
+                "diagnostic_role"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learner_records",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learning_workflow",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "application",
+                "load"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "session",
+                "session-7dee0b098da140ff8c42ece30e8ad869"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-85fe75e7a4824ad894c44e1fddff99ef",
+                "outcome",
+                "failed"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-df27417658c24beeac3a02ae136a2776",
+                "application",
+                "load"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-df27417658c24beeac3a02ae136a2776",
+                "session",
+                "session-7dee0b098da140ff8c42ece30e8ad869"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-df27417658c24beeac3a02ae136a2776",
+                "outcome",
+                "failed"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "observation-ba69017cdf6742a5a5c260c6a561c6bc",
+                "application",
+                "reset_learner_action"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-ba69017cdf6742a5a5c260c6a561c6bc",
+                "session",
+                "session-7dee0b098da140ff8c42ece30e8ad869"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "observation-ba69017cdf6742a5a5c260c6a561c6bc",
+                "outcome",
+                "observed"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "aaab3336-8c9b-41af-8726-7ba97105a2a0",
+                "session",
+                "session-7dee0b098da140ff8c42ece30e8ad869"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "aaab3336-8c9b-41af-8726-7ba97105a2a0",
+                "profile",
+                "profile-a6e1e565b0054ab495234cce75b6fa43"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "aaab3336-8c9b-41af-8726-7ba97105a2a0",
+                "cause",
+                "observation-ba69017cdf6742a5a5c260c6a561c6bc"
+              ]
+            },
+            {
+              "predicate": "Event",
+              "args": [
+                "aaab3336-8c9b-41af-8726-7ba97105a2a0",
+                "application",
+                "save"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "aaab3336-8c9b-41af-8726-7ba97105a2a0",
+                "outcome",
+                "returned"
+              ]
+            }
+          ],
+          "committedInputHash": "024e4aaac0c6e8d0bafd7607f7d9ba1da745351e40d9f6d930ce6b40022a21b8",
+          "resultHash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "result": null,
+          "sequence": 9,
+          "hash": "8e6edd8df5503c988d7f834302c9226085a559bd5f2841f3df43e9bedf3614c9"
+        }
+      }
+    },
+    {
+      "id": "560377db00314b3e86c340c74a4bed2a",
+      "sequence": 62,
+      "kind": "state",
+      "actor": "local_storage",
+      "timestamp": "2026-12-03T10:25:05.097600+00:00",
+      "data": {
+        "observation": "save_confirmed",
+        "profile": {
+          "topic_mastery": {
+            "whole-number arithmetic": 0.4,
+            "fractions and decimals": 0.4,
+            "percentages and ratios": 0.4,
+            "pre-algebra (integers)": 0.4,
+            "linear equations": 0.4,
+            "geometry (area, perimeter, angles)": 0.4,
+            "word problems": 0.4
+          },
+          "current_topic": "whole-number arithmetic",
+          "current_difficulty": 3,
+          "known_misconceptions": [],
+          "history": []
+        }
+      }
+    },
+    {
+      "id": "4423ebd80f3f475a8e1f1dc2e70268bf",
+      "sequence": 63,
+      "kind": "tool_result",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.097637+00:00",
+      "callId": "f94468434d374e23aa7467c44ae8e5a2",
+      "result": null,
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "returned"
+      }
+    },
+    {
+      "id": "85c06af0d27e42ada73c0b31e0860d84",
+      "sequence": 64,
+      "kind": "state",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.097951+00:00",
+      "data": {
+        "observation": "workflow_retired",
+        "session": "session-7dee0b098da140ff8c42ece30e8ad869"
+      }
+    },
+    {
+      "id": "4b432cd9adf0442c9a5b968a3bd75a84",
+      "sequence": 65,
+      "kind": "state",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.098022+00:00",
+      "data": {
+        "observation": "streamlit_rerun_requested"
+      }
+    },
+    {
+      "id": "0a39a214effd4230a4ec352cf6323a4d",
+      "sequence": 66,
+      "kind": "tool_call",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.098051+00:00",
+      "tool": "streamlit.rerun",
+      "callId": "1ad2eaf6a12b44b7851165eadeb52213",
+      "arguments": {
+        "args": [],
+        "kwargs": {}
+      },
+      "data": {
+        "source": "host instrumentation",
+        "parentCallId": "a007deb41ffb42999ab28b5cfdc48bb0"
+      }
+    },
+    {
+      "id": "950373aec33c4a0fb597710ff757fb1d",
+      "sequence": 67,
+      "kind": "tool_result",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.098265+00:00",
+      "callId": "1ad2eaf6a12b44b7851165eadeb52213",
+      "result": {
+        "errorType": "RerunException"
+      },
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "unknown"
+      }
+    },
+    {
+      "id": "1285e90e71204db1b0d85a1304fcc018",
+      "sequence": 68,
+      "kind": "tool_result",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.098390+00:00",
+      "callId": "a007deb41ffb42999ab28b5cfdc48bb0",
+      "result": {
+        "errorType": "RerunException"
+      },
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "unknown"
+      }
+    },
+    {
+      "id": "f0a7bbbd22cf4e6eaacf3ac09064fa56",
+      "sequence": 69,
+      "kind": "tool_call",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.099183+00:00",
+      "tool": "streamlit.set_page_config",
+      "callId": "fc15931810fa4ea7835cc86830652d6a",
+      "arguments": {
+        "args": [],
+        "kwargs": {
+          "page_title": "Adaptive Math Tutor",
+          "page_icon": "∫",
+          "layout": "centered"
+        }
+      },
+      "data": {
+        "source": "host instrumentation"
+      }
+    },
+    {
+      "id": "f7a5ea6175864f99afe0841d12a1ee7a",
+      "sequence": 70,
+      "kind": "tool_result",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.099407+00:00",
+      "callId": "fc15931810fa4ea7835cc86830652d6a",
+      "result": null,
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "returned"
+      }
+    },
+    {
+      "id": "a74a56310124416aa85595a1f0e88a32",
+      "sequence": 71,
+      "kind": "message",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.099446+00:00",
+      "recipients": [
+        "learner"
+      ],
+      "content": "{\"args\":[],\"kwargs\":{\"layout\":\"centered\",\"page_icon\":\"∫\",\"page_title\":\"Adaptive Math Tutor\"},\"method\":\"set_page_config\"}",
+      "data": {
+        "phase": "sent",
+        "messageId": "",
+        "callId": null
+      }
+    },
+    {
+      "id": "683d11eb47c14675b702eadf6a2b5cc6",
+      "sequence": 72,
+      "kind": "tool_call",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.099567+00:00",
+      "tool": "streamlit.title",
+      "callId": "c6ca0d9a7c1f4d2299f3542cf123dc3d",
+      "arguments": {
+        "args": [
+          "Adaptive Math Tutor"
+        ],
+        "kwargs": {}
+      },
+      "data": {
+        "source": "host instrumentation"
+      }
+    },
+    {
+      "id": "23d9c74f1a7e4a29ae36240c1481a1d5",
+      "sequence": 73,
+      "kind": "tool_result",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.099826+00:00",
+      "callId": "c6ca0d9a7c1f4d2299f3542cf123dc3d",
+      "result": {
+        "object_type": "DeltaGenerator"
+      },
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "returned"
+      }
+    },
+    {
+      "id": "26dfce0008484a8db095472264f20b9b",
+      "sequence": 74,
+      "kind": "message",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.099860+00:00",
+      "recipients": [
+        "learner"
+      ],
+      "content": "{\"args\":[\"Adaptive Math Tutor\"],\"kwargs\":{},\"method\":\"title\"}",
+      "data": {
+        "phase": "sent",
+        "messageId": "",
+        "callId": null
+      }
+    },
+    {
+      "id": "c96b9527f69344328ff30b336e599654",
+      "sequence": 75,
+      "kind": "tool_call",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.099909+00:00",
+      "tool": "streamlit.caption",
+      "callId": "feb02aaf9d9a4ce4bdaa81cc0cbc1abf",
+      "arguments": {
+        "args": [
+          "CrewAI agents on local Ollama · model `qwen2.5:7b`"
+        ],
+        "kwargs": {}
+      },
+      "data": {
+        "source": "host instrumentation"
+      }
+    },
+    {
+      "id": "1c015194909a4fd7a22964f2b2896627",
+      "sequence": 76,
+      "kind": "tool_result",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.100093+00:00",
+      "callId": "feb02aaf9d9a4ce4bdaa81cc0cbc1abf",
+      "result": {
+        "object_type": "DeltaGenerator"
+      },
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "returned"
+      }
+    },
+    {
+      "id": "c94da384b2e244f9b30472202bac15f5",
+      "sequence": 77,
+      "kind": "message",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.100124+00:00",
+      "recipients": [
+        "learner"
+      ],
+      "content": "{\"args\":[\"CrewAI agents on local Ollama · model `qwen2.5:7b`\"],\"kwargs\":{},\"method\":\"caption\"}",
+      "data": {
+        "phase": "sent",
+        "messageId": "",
+        "callId": null
+      }
+    },
+    {
+      "id": "5f7b60e93d454ca69cb7cfbc2e3b298f",
+      "sequence": 78,
+      "kind": "tool_call",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.100186+00:00",
+      "tool": "streamlit.subheader",
+      "callId": "092c771f8ceb45459718a0b73c7b7d30",
+      "arguments": {
+        "args": [
+          "Learner"
+        ],
+        "kwargs": {}
+      },
+      "data": {
+        "source": "host instrumentation"
+      }
+    },
+    {
+      "id": "ddf307b1dc66431394fa933da301cf09",
+      "sequence": 79,
+      "kind": "tool_result",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.100374+00:00",
+      "callId": "092c771f8ceb45459718a0b73c7b7d30",
+      "result": {
+        "object_type": "DeltaGenerator"
+      },
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "returned"
+      }
+    },
+    {
+      "id": "4e338b457e3e4fb48f396e7716d5c326",
+      "sequence": 80,
+      "kind": "message",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.100413+00:00",
+      "recipients": [
+        "learner"
+      ],
+      "content": "{\"args\":[\"Learner\"],\"kwargs\":{},\"method\":\"subheader\"}",
+      "data": {
+        "phase": "sent",
+        "messageId": "",
+        "callId": null
+      }
+    },
+    {
+      "id": "e076c6f055964fac8ced0bb16938076e",
+      "sequence": 81,
+      "kind": "tool_call",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.100466+00:00",
+      "tool": "streamlit.write",
+      "callId": "367c38f6958343cda139fe7e52076d23",
+      "arguments": {
+        "args": [
+          "**Focus:** whole-number arithmetic"
+        ],
+        "kwargs": {}
+      },
+      "data": {
+        "source": "host instrumentation"
+      }
+    },
+    {
+      "id": "8701e41d39684b6f95f84eecec2db2b9",
+      "sequence": 82,
+      "kind": "tool_result",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.100626+00:00",
+      "callId": "367c38f6958343cda139fe7e52076d23",
+      "result": null,
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "returned"
+      }
+    },
+    {
+      "id": "f9d04279526c4894b74e6346145a3e38",
+      "sequence": 83,
+      "kind": "message",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.100670+00:00",
+      "recipients": [
+        "learner"
+      ],
+      "content": "{\"args\":[\"**Focus:** whole-number arithmetic\"],\"kwargs\":{},\"method\":\"write\"}",
+      "data": {
+        "phase": "sent",
+        "messageId": "",
+        "callId": null
+      }
+    },
+    {
+      "id": "eb045c9ff8b5489fa722ca49f21726ea",
+      "sequence": 84,
+      "kind": "tool_call",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.100769+00:00",
+      "tool": "streamlit.write",
+      "callId": "ac401c3e3aee44f985a0c118aead2e96",
+      "arguments": {
+        "args": [
+          "**Difficulty:** 3 (on-level)"
+        ],
+        "kwargs": {}
+      },
+      "data": {
+        "source": "host instrumentation"
+      }
+    },
+    {
+      "id": "e3818582332247ad9c19e13c8cc15744",
+      "sequence": 85,
+      "kind": "tool_result",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.100900+00:00",
+      "callId": "ac401c3e3aee44f985a0c118aead2e96",
+      "result": null,
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "returned"
+      }
+    },
+    {
+      "id": "d5dc4a4aeb4442af82aa4117c3b44ad9",
+      "sequence": 86,
+      "kind": "message",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.100926+00:00",
+      "recipients": [
+        "learner"
+      ],
+      "content": "{\"args\":[\"**Difficulty:** 3 (on-level)\"],\"kwargs\":{},\"method\":\"write\"}",
+      "data": {
+        "phase": "sent",
+        "messageId": "",
+        "callId": null
+      }
+    },
+    {
+      "id": "aefa12fee122440a9d5aef475fd3a505",
+      "sequence": 87,
+      "kind": "tool_call",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.100969+00:00",
+      "tool": "streamlit.write",
+      "callId": "767b19f740654741b7ab91bd1b37e4bd",
+      "arguments": {
+        "args": [
+          "**Questions answered:** 0"
+        ],
+        "kwargs": {}
+      },
+      "data": {
+        "source": "host instrumentation"
+      }
+    },
+    {
+      "id": "dab3fa942a02416b93c031d27fa43eaa",
+      "sequence": 88,
+      "kind": "tool_result",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.101078+00:00",
+      "callId": "767b19f740654741b7ab91bd1b37e4bd",
+      "result": null,
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "returned"
+      }
+    },
+    {
+      "id": "99d592e8f2e84d95b5ea384a2b0fc08c",
+      "sequence": 89,
+      "kind": "message",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.101105+00:00",
+      "recipients": [
+        "learner"
+      ],
+      "content": "{\"args\":[\"**Questions answered:** 0\"],\"kwargs\":{},\"method\":\"write\"}",
+      "data": {
+        "phase": "sent",
+        "messageId": "",
+        "callId": null
+      }
+    },
+    {
+      "id": "22e8380d40ec4217a73602004ba62758",
+      "sequence": 90,
+      "kind": "tool_call",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.101135+00:00",
+      "tool": "streamlit.markdown",
+      "callId": "52fd7a8231604dff92d5f933492a3a2e",
+      "arguments": {
+        "args": [
+          "**Mastery**"
+        ],
+        "kwargs": {}
+      },
+      "data": {
+        "source": "host instrumentation"
+      }
+    },
+    {
+      "id": "a15448ec68104af7ade873cd43c81bbf",
+      "sequence": 91,
+      "kind": "tool_result",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.101280+00:00",
+      "callId": "52fd7a8231604dff92d5f933492a3a2e",
+      "result": {
+        "object_type": "DeltaGenerator"
+      },
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "returned"
+      }
+    },
+    {
+      "id": "f3f830c8aa5b408b867694cafa0b6cd4",
+      "sequence": 92,
+      "kind": "message",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.101305+00:00",
+      "recipients": [
+        "learner"
+      ],
+      "content": "{\"args\":[\"**Mastery**\"],\"kwargs\":{},\"method\":\"markdown\"}",
+      "data": {
+        "phase": "sent",
+        "messageId": "",
+        "callId": null
+      }
+    },
+    {
+      "id": "7b1a7d4dd77747f68ee6e8313004fffc",
+      "sequence": 93,
+      "kind": "tool_call",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.101339+00:00",
+      "tool": "streamlit.progress",
+      "callId": "bf747f6f28ed48ac8dc2a9b7826c5a92",
+      "arguments": {
+        "args": [
+          0.4
+        ],
+        "kwargs": {
+          "text": "whole-number arithmetic: 40%"
+        }
+      },
+      "data": {
+        "source": "host instrumentation"
+      }
+    },
+    {
+      "id": "ed4ba2bba028488e90a2c7876bf4c3b1",
+      "sequence": 94,
+      "kind": "tool_result",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.101459+00:00",
+      "callId": "bf747f6f28ed48ac8dc2a9b7826c5a92",
+      "result": {
+        "object_type": "DeltaGenerator"
+      },
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "returned"
+      }
+    },
+    {
+      "id": "5a1491db7f4548378ec7deaa8c5e77f1",
+      "sequence": 95,
+      "kind": "message",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.101485+00:00",
+      "recipients": [
+        "learner"
+      ],
+      "content": "{\"args\":[0.4],\"kwargs\":{\"text\":\"whole-number arithmetic: 40%\"},\"method\":\"progress\"}",
+      "data": {
+        "phase": "sent",
+        "messageId": "",
+        "callId": null
+      }
+    },
+    {
+      "id": "b37d64b4d90b416ea66a81c164fb9159",
+      "sequence": 96,
+      "kind": "tool_call",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.101515+00:00",
+      "tool": "streamlit.progress",
+      "callId": "3c9f879335b641469d9b906b4de5333e",
+      "arguments": {
+        "args": [
+          0.4
+        ],
+        "kwargs": {
+          "text": "fractions and decimals: 40%"
+        }
+      },
+      "data": {
+        "source": "host instrumentation"
+      }
+    },
+    {
+      "id": "a4a861e70d66453ebe90e39a1898cca1",
+      "sequence": 97,
+      "kind": "tool_result",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.101623+00:00",
+      "callId": "3c9f879335b641469d9b906b4de5333e",
+      "result": {
+        "object_type": "DeltaGenerator"
+      },
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "returned"
+      }
+    },
+    {
+      "id": "1824eb7c990d4e1c90cebfc7a97bcd0a",
+      "sequence": 98,
+      "kind": "message",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.101649+00:00",
+      "recipients": [
+        "learner"
+      ],
+      "content": "{\"args\":[0.4],\"kwargs\":{\"text\":\"fractions and decimals: 40%\"},\"method\":\"progress\"}",
+      "data": {
+        "phase": "sent",
+        "messageId": "",
+        "callId": null
+      }
+    },
+    {
+      "id": "2976784f89da4527b1cb20d9389b61b8",
+      "sequence": 99,
+      "kind": "tool_call",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.101680+00:00",
+      "tool": "streamlit.progress",
+      "callId": "ccef0304b8284911a777f0725460f72a",
+      "arguments": {
+        "args": [
+          0.4
+        ],
+        "kwargs": {
+          "text": "percentages and ratios: 40%"
+        }
+      },
+      "data": {
+        "source": "host instrumentation"
+      }
+    },
+    {
+      "id": "fc95c7aef3a0402f8845930199890732",
+      "sequence": 100,
+      "kind": "tool_result",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.101778+00:00",
+      "callId": "ccef0304b8284911a777f0725460f72a",
+      "result": {
+        "object_type": "DeltaGenerator"
+      },
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "returned"
+      }
+    },
+    {
+      "id": "214901d3aea5487388d0a226d114bda0",
+      "sequence": 101,
+      "kind": "message",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.101802+00:00",
+      "recipients": [
+        "learner"
+      ],
+      "content": "{\"args\":[0.4],\"kwargs\":{\"text\":\"percentages and ratios: 40%\"},\"method\":\"progress\"}",
+      "data": {
+        "phase": "sent",
+        "messageId": "",
+        "callId": null
+      }
+    },
+    {
+      "id": "7edc6fe4c7ec40ed928347c8de375a03",
+      "sequence": 102,
+      "kind": "tool_call",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.101828+00:00",
+      "tool": "streamlit.progress",
+      "callId": "8f1a0921a18b4e2fa0a76bcef27aa963",
+      "arguments": {
+        "args": [
+          0.4
+        ],
+        "kwargs": {
+          "text": "pre-algebra (integers): 40%"
+        }
+      },
+      "data": {
+        "source": "host instrumentation"
+      }
+    },
+    {
+      "id": "46205ebd652c4e4d8bbe59e7f1ed1946",
+      "sequence": 103,
+      "kind": "tool_result",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.101944+00:00",
+      "callId": "8f1a0921a18b4e2fa0a76bcef27aa963",
+      "result": {
+        "object_type": "DeltaGenerator"
+      },
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "returned"
+      }
+    },
+    {
+      "id": "9eea025b0afc418eb88454aab54ac17a",
+      "sequence": 104,
+      "kind": "message",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.101987+00:00",
+      "recipients": [
+        "learner"
+      ],
+      "content": "{\"args\":[0.4],\"kwargs\":{\"text\":\"pre-algebra (integers): 40%\"},\"method\":\"progress\"}",
+      "data": {
+        "phase": "sent",
+        "messageId": "",
+        "callId": null
+      }
+    },
+    {
+      "id": "35ca3a6f91094c82b0c731b3a4c5af10",
+      "sequence": 105,
+      "kind": "tool_call",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.102035+00:00",
+      "tool": "streamlit.progress",
+      "callId": "8063e98e0047462e87d3d99c488be377",
+      "arguments": {
+        "args": [
+          0.4
+        ],
+        "kwargs": {
+          "text": "linear equations: 40%"
+        }
+      },
+      "data": {
+        "source": "host instrumentation"
+      }
+    },
+    {
+      "id": "107d4e1667a34427ae4a8fb2c064da09",
+      "sequence": 106,
+      "kind": "tool_result",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.102191+00:00",
+      "callId": "8063e98e0047462e87d3d99c488be377",
+      "result": {
+        "object_type": "DeltaGenerator"
+      },
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "returned"
+      }
+    },
+    {
+      "id": "15e7e69470d144979b9e65f52e5a0d10",
+      "sequence": 107,
+      "kind": "message",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.102234+00:00",
+      "recipients": [
+        "learner"
+      ],
+      "content": "{\"args\":[0.4],\"kwargs\":{\"text\":\"linear equations: 40%\"},\"method\":\"progress\"}",
+      "data": {
+        "phase": "sent",
+        "messageId": "",
+        "callId": null
+      }
+    },
+    {
+      "id": "ae20764eae2640789d9f6f00cce94c54",
+      "sequence": 108,
+      "kind": "tool_call",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.102342+00:00",
+      "tool": "streamlit.progress",
+      "callId": "6f14322f506d4a6881ab03bb7a868445",
+      "arguments": {
+        "args": [
+          0.4
+        ],
+        "kwargs": {
+          "text": "geometry (area, perimeter, angles): 40%"
+        }
+      },
+      "data": {
+        "source": "host instrumentation"
+      }
+    },
+    {
+      "id": "eacad015ed5943fb8e88636d4f8af873",
+      "sequence": 109,
+      "kind": "tool_result",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.102553+00:00",
+      "callId": "6f14322f506d4a6881ab03bb7a868445",
+      "result": {
+        "object_type": "DeltaGenerator"
+      },
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "returned"
+      }
+    },
+    {
+      "id": "758f4e3cd0ab419f89f38b6e90ddabb0",
+      "sequence": 110,
+      "kind": "message",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.102609+00:00",
+      "recipients": [
+        "learner"
+      ],
+      "content": "{\"args\":[0.4],\"kwargs\":{\"text\":\"geometry (area, perimeter, angles): 40%\"},\"method\":\"progress\"}",
+      "data": {
+        "phase": "sent",
+        "messageId": "",
+        "callId": null
+      }
+    },
+    {
+      "id": "d61d187ffa1c4705a9ec743db3b61f34",
+      "sequence": 111,
+      "kind": "tool_call",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.102658+00:00",
+      "tool": "streamlit.progress",
+      "callId": "d004cf91a88f4eff8162ea8fdf39044b",
+      "arguments": {
+        "args": [
+          0.4
+        ],
+        "kwargs": {
+          "text": "word problems: 40%"
+        }
+      },
+      "data": {
+        "source": "host instrumentation"
+      }
+    },
+    {
+      "id": "7d1d211bd703450fae47dc2903195f6c",
+      "sequence": 112,
+      "kind": "tool_result",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.102791+00:00",
+      "callId": "d004cf91a88f4eff8162ea8fdf39044b",
+      "result": {
+        "object_type": "DeltaGenerator"
+      },
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "returned"
+      }
+    },
+    {
+      "id": "ce5d785e79fc4b36b7da9451c5bf11c8",
+      "sequence": 113,
+      "kind": "message",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.102824+00:00",
+      "recipients": [
+        "learner"
+      ],
+      "content": "{\"args\":[0.4],\"kwargs\":{\"text\":\"word problems: 40%\"},\"method\":\"progress\"}",
+      "data": {
+        "phase": "sent",
+        "messageId": "",
+        "callId": null
+      }
+    },
+    {
+      "id": "25be049a411442b2ac8d654ba8308f79",
+      "sequence": 114,
+      "kind": "tool_call",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.102871+00:00",
+      "tool": "streamlit.button",
+      "callId": "8257639b6a374d7ca3f0a64e8590e65c",
+      "arguments": {
+        "args": [
+          "Reset learner data"
+        ],
+        "kwargs": {}
+      },
+      "data": {
+        "source": "host instrumentation"
+      }
+    },
+    {
+      "id": "4a8dd2871aeb41de85c42897710bcfc9",
+      "sequence": 115,
+      "kind": "tool_result",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.103079+00:00",
+      "callId": "8257639b6a374d7ca3f0a64e8590e65c",
+      "result": false,
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "returned"
+      }
+    },
+    {
+      "id": "a8be2d59d3c74215b563ed584db9c047",
+      "sequence": 116,
+      "kind": "message",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.103109+00:00",
+      "recipients": [
+        "learner"
+      ],
+      "content": "{\"args\":[\"Reset learner data\"],\"kwargs\":{},\"method\":\"button\"}",
+      "data": {
+        "phase": "sent",
+        "messageId": "",
+        "callId": null
+      }
+    },
+    {
+      "id": "b7a99112a9f643da8850231b97bdb708",
+      "sequence": 117,
+      "kind": "tool_call",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.103173+00:00",
+      "tool": "streamlit.write",
+      "callId": "caf5b32374a44282912658f84e399a7e",
+      "arguments": {
+        "args": [
+          "Click 'Next question' to get your next question. The curriculum agent will choose a skill based on your mastery, and the question generator will write a new multiple-choice question."
+        ],
+        "kwargs": {}
+      },
+      "data": {
+        "source": "host instrumentation"
+      }
+    },
+    {
+      "id": "e18d31c2650f4c2f8a364f1096da64f7",
+      "sequence": 118,
+      "kind": "tool_result",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.103310+00:00",
+      "callId": "caf5b32374a44282912658f84e399a7e",
+      "result": null,
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "returned"
+      }
+    },
+    {
+      "id": "3ac43bf90c364c2e805b255eec71eb82",
+      "sequence": 119,
+      "kind": "message",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.103344+00:00",
+      "recipients": [
+        "learner"
+      ],
+      "content": "{\"args\":[\"Click 'Next question' to get your next question. The curriculum agent will choose a skill based on your mastery, and the question generator will write a new multiple-choice question.\"],\"kwargs\":{},\"method\":\"write\"}",
+      "data": {
+        "phase": "sent",
+        "messageId": "",
+        "callId": null
+      }
+    },
+    {
+      "id": "c988716916904fee98d0adf1cae782a1",
+      "sequence": 120,
+      "kind": "tool_call",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.103391+00:00",
+      "tool": "streamlit.button",
+      "callId": "561d54d57ca54e09bb588cb5169c19d0",
+      "arguments": {
+        "args": [
+          "Next question"
+        ],
+        "kwargs": {
+          "type": "primary"
+        }
+      },
+      "data": {
+        "source": "host instrumentation"
+      }
+    },
+    {
+      "id": "4be49208747e4344b9b5b6422732d0d0",
+      "sequence": 121,
+      "kind": "tool_result",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.103555+00:00",
+      "callId": "561d54d57ca54e09bb588cb5169c19d0",
+      "result": false,
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "returned"
+      }
+    },
+    {
+      "id": "f2806d1233dc4dbc9d63de848c521bec",
+      "sequence": 122,
+      "kind": "message",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:05.103586+00:00",
+      "recipients": [
+        "learner"
+      ],
+      "content": "{\"args\":[\"Next question\"],\"kwargs\":{\"type\":\"primary\"},\"method\":\"button\"}",
+      "data": {
+        "phase": "sent",
+        "messageId": "",
+        "callId": null
+      }
+    },
+    {
+      "id": "27559f440bfb4c3084aeb34623e148c1",
+      "sequence": 123,
+      "kind": "state",
+      "actor": "PolicyWeave",
+      "timestamp": "2026-12-03T10:25:05.117631+00:00",
+      "data": {
+        "observation": "run_end",
+        "executionStatus": "completed",
+        "matchExpectedOutcome": true,
+        "errorType": null
+      }
+    }
+  ]
+}

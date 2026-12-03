@@ -9,3 +9,5 @@ data/
 .crewai/
 .DS_Store
 Thumbs.db
+# Raw gate logs; the trajectories are submitted instead
+runs/**/gate-*.json

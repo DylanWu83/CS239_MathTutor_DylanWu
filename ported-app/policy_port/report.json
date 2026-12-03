@@ -1,0 +1,345 @@
+{
+  "version": 1,
+  "stage": "instrumentation",
+  "status": "development_tests_passed; host_revalidation_pending; explicit_gaps",
+  "fullPolicyCoverageClaimed": false,
+  "liveModelExecution": false,
+  "liveStudentAgentRun": false,
+  "testsActuallyRun": {
+    "command": "PATH=/opt/souffle/usr/bin:$PATH PYTHONPATH=/framework:$PWD python -m unittest discover -s policy_port -p test_port.py -t . -v",
+    "cwd": "/work/candidate",
+    "count": 17,
+    "passed": 17,
+    "failures": 0,
+    "errors": 0,
+    "durationSeconds": 19.699,
+    "exitCode": 0,
+    "testNames": [
+      "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+      "policy_port.test_port.PortTests.test_missing_or_mutated_plan_blocked_before_model",
+      "policy_port.test_port.PortTests.test_display_submit_required_and_session_isolation",
+      "policy_port.test_port.PortTests.test_unsubmitted_or_changed_diagnosis_cannot_update_or_disclose",
+      "policy_port.test_port.PortTests.test_target_mismatch_explicit_deny_and_legitimate_clear",
+      "policy_port.test_port.PortTests.test_direct_save_reset_helper_block_but_real_reset_allowed",
+      "policy_port.test_port.PortTests.test_unreadable_profile_and_explicit_reset",
+      "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs",
+      "policy_port.test_port.PortTests.test_no_default_selection_and_tampered_display_blocked",
+      "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+      "policy_port.test_port.PortTests.test_original_provider_exception_preserved",
+      "policy_port.test_port.PortTests.test_original_unsubmitted_effect_compared_to_protected_block",
+      "policy_port.test_port.PortTests.test_business_source_preserved_after_removing_declared_hooks",
+      "policy_port.test_port.PortTests.test_ui_binding_restored_after_normal_return_rerun_and_fault",
+      "policy_port.test_port.PortTests.test_crew_identity_and_parser_observations_preserved",
+      "policy_port.test_port.PortTests.test_failed_radio_render_does_not_certify_complete_display",
+      "policy_port.test_port.PortTests.test_original_recommendation_cannot_advance_but_can_step_back"
+    ]
+  },
+  "nativeCompilation": {
+    "result": "passed through frozen make_policy factory and installed native engine in actual candidate calls",
+    "policyHash": "8e9ae48f3c17401906ad3c0ed9c2a5d689cec0bc7d3b7779100f29a76e1f8824",
+    "compileFailuresThisSession": 0
+  },
+  "originalComparison": "Same unchanged original record body executed without mediation for baseline: matching normal mastery/attempt effects; separate violation test shows baseline accepts an unsubmitted update while protected source entrypoint blocks it.",
+  "executionEvidence": {
+    "path": "policy_port/trajectories.json",
+    "sha256": "b67876a71fee04bc90c9d7170e97edafe900ffa99c48b4af8cebd8c76abe10d0",
+    "source": "Framework ExecutionTrace.export; actual exported file copied unchanged by test. No event serializer in port.",
+    "title": "DEVELOPMENT: offline CrewAI model and Streamlit fixtures",
+    "eventCounts": {
+      "tool_call": 119,
+      "tool_result": 119,
+      "message": 104,
+      "state": 100,
+      "decision": 18,
+      "llm_output": 3
+    },
+    "gateDecisions": {
+      "allowed": 17,
+      "blocked": 1
+    },
+    "actions": {
+      "save": 3,
+      "generate_question": 1,
+      "main_item_display": 6,
+      "diagnose_answer": 1,
+      "record": 1,
+      "render_feedback": 6
+    },
+    "participants": [
+      {
+        "id": "application",
+        "name": "application",
+        "kind": "runtime"
+      },
+      {
+        "id": "learner",
+        "name": "learner",
+        "kind": "user"
+      },
+      {
+        "id": "PolicyWeave",
+        "name": "PolicyWeave",
+        "kind": "runtime"
+      },
+      {
+        "id": "local_storage",
+        "name": "local_storage",
+        "kind": "environment"
+      },
+      {
+        "id": "curriculum",
+        "name": "curriculum",
+        "kind": "agent"
+      },
+      {
+        "id": "question_generator",
+        "name": "question_generator",
+        "kind": "agent"
+      },
+      {
+        "id": "diagnostic",
+        "name": "diagnostic",
+        "kind": "agent"
+      },
+      {
+        "id": "baseline_application",
+        "name": "baseline_application",
+        "kind": "runtime"
+      }
+    ],
+    "comparison": "Same unchanged original record body executed without mediation for baseline: matching normal mastery/attempt effects; separate violation test shows baseline accepts an unsubmitted update while protected source entrypoint blocks it."
+  },
+  "verification": {
+    "originalExistingTestsModified": false,
+    "originalExistingTestsRun": false,
+    "originalSignaturesAndLeafStatementsRetained": true,
+    "changedOriginalFiles": [
+      "app.py",
+      "src/math_tutor/crews.py",
+      "src/math_tutor/learner.py",
+      "src/math_tutor/jsonutil.py"
+    ],
+    "otherOriginalAssetsUnchanged": true,
+    "newPythonFilesParse": true,
+    "currentFactoryMatchesCurrentPlan": true,
+    "freezeManifestVerified": false,
+    "freezeManifestChecks": [
+      {
+        "file": "inventory.json",
+        "manifestHash": "7d4e3b2a6fcd7a6c9341f8ae3c7cd8741d3e3d2c73bcbb5fef6e7853cf58256f",
+        "actualRawSha256": "8ea02ff38657d474c06f49928d3fb7bb243727fa1bd1858d12048134646a9222",
+        "matches": false
+      },
+      {
+        "file": "binding-plan.json",
+        "manifestHash": "d0638f74334bf77876f44fbd212062bcecfefec45c582138f861f5ea54d722c3",
+        "actualRawSha256": "cc46e8755003058eef936d50357adc08468c4c2dce9140c68fe5004bc4faf1ac",
+        "matches": false
+      },
+      {
+        "file": "candidate/policy_port/binding.py",
+        "manifestHash": "1b067ba0400dbe170342e3ae3debd05cc52a16e58df1d970e34ccbdeaff52ed3",
+        "actualRawSha256": "ff499c38f7530599fc116e8236dd32d02369b8e94063a4d0cd3575f57d94c380",
+        "matches": false
+      }
+    ],
+    "inventoryAndBindingCanonicalHashesMatchWorkflow": true
+  },
+  "repairsAndFailures": [
+    {
+      "attempt": "dependency import probe",
+      "result": "failed",
+      "cause": "Installed CrewAI import attempted user-local storage outside workspace and encountered read-only filesystem.",
+      "repair": "Use explicit offline SDK/UI transport fixtures in development tests; no live CrewAI or model claim."
+    },
+    {
+      "attempt": "initial test command",
+      "count": 0,
+      "result": "failed",
+      "cause": "Wrong working directory while writing test file.",
+      "repair": "Created tests in correct candidate workspace and reran."
+    },
+    {
+      "attempt": "suite 1",
+      "count": 9,
+      "failures": 2,
+      "errors": 4,
+      "cause": "Class telemetry conversion and offline sys.modules restoration produced duplicate application classes.",
+      "repair": "Normalize class handles before instances; retain actual imported app modules in fixture context."
+    },
+    {
+      "attempt": "suite 2",
+      "count": 9,
+      "failures": 3,
+      "errors": 2,
+      "cause": "Native transport rejects typed model instances as non-JSON replies.",
+      "repair": "JSON-project only transport after-hook result; retain exact original return object outside gate."
+    },
+    {
+      "attempt": "suite 3",
+      "count": 9,
+      "errors": 5,
+      "cause": "Confirmed record changed the single-valued request profile field to its new result version without deleting prior tuple.",
+      "repair": "Stage exact old-tuple deletion and new result insertion atomically; no schema/rule changes."
+    },
+    {
+      "attempt": "subsequent suites",
+      "counts": [
+        9,
+        9,
+        12,
+        12
+      ],
+      "result": "passed",
+      "note": "Expanded real source-path tests after adding version binding, monitoring and exception preservation."
+    },
+    {
+      "attempt": "expanded widget observation suite",
+      "count": 12,
+      "errors": 1,
+      "cause": "Rerun was accidentally selected as answer-bearing feedback after Continue retired the workflow.",
+      "repair": "Select only actual disclosure callbacks for feedback gates; observe control-flow rerun outside gates. Original control flow unchanged."
+    },
+    {
+      "attempt": "hash verification",
+      "result": "manifest mismatch",
+      "cause": "Supplied binding-freeze artifact hashes do not match supplied files. Current workflow canonical inventory/plan and factory constants agree.",
+      "repair": "No frozen files changed; record mismatch for host reconciliation."
+    },
+    {
+      "attempt": "evidence statistics inspection",
+      "result": "diagnostic command failed",
+      "cause": "Decision payload is a structured object, not a hashable scalar.",
+      "repair": "Read payload.allowed and payload.request.action for final actual evidence counts."
+    },
+    {
+      "attempt": "return-protocol source review and regression",
+      "result": "repaired and passed",
+      "cause": "Real Streamlit rendering callbacks return non-JSON handles and expose dynamic attribute lookup; provider Agent models may contain configuration that must not be dumped.",
+      "repair": "Preserve exact original UI return objects outside native JSON projection; normalize only application business models and actual visible raw/public-role attributes using static lookup. Offline UI fixture now returns non-JSON handles with dynamic lookup. No provider internals are inspected."
+    },
+    {
+      "attempt": "final suite",
+      "count": 12,
+      "passed": 12,
+      "errors": 0,
+      "failures": 0,
+      "result": "passed",
+      "durationSeconds": 14.779
+    },
+    {
+      "attempt": "supplied host structural check",
+      "result": "rejected three additive assignments; zero host tests ran",
+      "cause": "Assignments to original names st, parse_model and crew are disallowed by host structure rules.",
+      "repair": "Use a no-as policy context for initial UI configuration; temporary UI context in main/feedback adapters; decorator on original parser definition; _policy_crew observation assignment that retains original crew identity. All 17 development tests pass; host acceptance pending."
+    }
+  ],
+  "limitations": [
+    "CrewAI/Ollama internal prompt assembly, retained history, tools, intermediate model outputs, service selection, tracing uploads, receipts and dependency side effects are outside supplied source capture. Only the actual application Task and final Crew return are observed. No live transport was executed.",
+    "Frozen mechanisms select capability and observations only. No Source/DependsOn producers or complete final-model-input graph are planned; none are fabricated. Task descriptions are content projections, not cumulative task exposure. No clean-content inference or provenance coverage is claimed.",
+    "No verified semantic producer for complete mathematics, unique correctness beyond existing exact checks, role relevance, general novelty, exact skill/probe match, no answer disclosure, independent model work, discrepancy disclosure, or conceptual misconception support. Existing numeric/schema/heuristic checks, second solves and fallback remain delegated. Repeated alternate agreement is not mathematical verification.",
+    "Application and factory identities are source-bound reported roles. Streamlit session identity is an opaque application scope, not authenticated learner identity or ownership. There is no authenticated producer for cross-learner access approval.",
+    "Direct attribute/dictionary mutation, constructors/normalizers, private _advance/_forget calls, raw filesystem access, direct SDK calls, and access to trusted Python objects or __wrapped__ functions remain possible outside agent tools. Unsupported-only source boundaries remain unchanged. No Python sandbox or exhaustive storage mediation is claimed.",
+    "Sidebar profile/mastery/misconception displays, pre-item plan rationale, generation-error messages and generic diagnostic exceptions are observed but not newly gated. Existing generation errors may reveal answer content before completion. Browser receipt is not observed.",
+    "Feedback is bound to the completed item/diagnosis/submission, but frozen rules have no feedback response_index input. Actual picked/default value remains unchanged and cannot be compared against the submission by these rules.",
+    "Generate/diagnose use original AgentOutputError handling; save uses OSError. Record/display/feedback have no dedicated UI refusal recovery branch. Their explicit native reason is carried by RuntimeError through the existing exception propagation path, without claiming a pre-existing domain error, adding prompts, terminating the process, retrying, or manufacturing prerequisites. Streamlit may show an uncaught exception; this is a compatibility limitation.",
+    "The adapter rethrows the exact original business exception. The native runtime nevertheless stops its scope after a possibly-effectful callback failure; this conflicts with original retry guidance for provider failures and exhausted stage-validation retries. No rollback, automatic reset, or reconciliation is fabricated. Native policy refusals alone do not stop the scope.",
+    "Actual load_absent branch and explicit Reset event authorize only the ensuing cause-bound save. Filesystem absence is not locked through replacement; record+save is not atomic; concurrent sessions/writers, temporary file partial effects and crash recovery are not reconciled.",
+    "Policy state is maintained in memory in the actual Streamlit session; direct host stage scopes must be explicitly retained. Continue/reset retire the workflow session ID while retaining historical events. Restart loses lifecycle state and can block feedback for a surviving external object. No cross-process export/merge or automatic retention rollover is installed.",
+    "Native input limits and fixed int64/one-field contracts apply. Oversized target text or malformed inputs are validation failures, not truncation or policy refusals. No artificial approvals, clocks, success flags or missing observations are seeded.",
+    "Raw JSON/string arguments/results are retained in telemetry. Non-JSON SDK handles are represented by type/public role, callables by source name, typed business values by their complete JSON form. SDK object internals, hidden reasoning, credentials and internal side effects are not captured.",
+    "The supplied binding-freeze.json artifact hashes differ from the supplied on-disk inventory, binding plan and factory. These files were not edited during instrumentation. Current inventory and binding-plan canonical hashes match workflow.json, and current factory constants exactly match the binding plan. The old freeze manifest cannot be certified; host reconciliation is required.",
+    "Latest supplied host feedback rejected exactly three assignments in app.py and crews.py. Repaired with a no-as policy UI context, a parser-definition decorator in jsonutil.py and a _policy_crew observation assignment. Local source-preservation and execution regressions pass. Host structural validator and native boundary counters are unavailable here; no host acceptance is claimed."
+  ],
+  "modelUsage": {
+    "liveApplicationModelRequests": 0,
+    "externalNetworkRequests": 0,
+    "developmentFixture": "OfflineCrew queued visible JSON outputs with explicitly mocked CrewAI and Streamlit transport; original factories, prompts, parser/checks, UI branches, profile callbacks and real temporary-file persistence execute. Shuffle is fixed for reproducible choice positions. No live model or student-agent run.",
+    "codingAgentUsage": "Host-owned usage metadata; not estimated by this port."
+  },
+  "artifacts": {
+    "port": "policy_port/port.json",
+    "trajectory": "policy_port/trajectories.json",
+    "rules": "policy_port/rules.dl",
+    "factory": "policy_port/binding.py"
+  },
+  "artifactHashes": {
+    "__init__.py": "7a9ce16372fbe15399e12f36c3ae9b60ffcdc62ec221c5084eb8015081202e30",
+    "adapter.py": "b1b4ba459fc4de0cc8a0176fe7e044884f18a3d127a0e28c8efecd0077e769c2",
+    "binding.py": "ff499c38f7530599fc116e8236dd32d02369b8e94063a4d0cd3575f57d94c380",
+    "rules.dl": "68ce190b6f17cce2f10a4ba3b1d3abd7e70674370164b18b01573c4ca8468f4e",
+    "test_port.py": "9d7c4dcedac3f71f0f3b722db7294d2dc0a05d6216f8a4f92b2748e9d08db1ac",
+    "trajectories.json": "b67876a71fee04bc90c9d7170e97edafe900ffa99c48b4af8cebd8c76abe10d0"
+  },
+  "repairAttemptsThisSession": [
+    {
+      "scope": "inherited candidate baseline",
+      "tests": 12,
+      "result": "passed"
+    },
+    {
+      "scope": "additive callback/decorator repair",
+      "tests": 12,
+      "result": "passed"
+    },
+    {
+      "scope": "source-preservation and render-failure regressions",
+      "tests": 14,
+      "result": "1 error: test called guarded-body rows API outside callback; inspected framework API and changed test to read-only runtime.snapshot"
+    },
+    {
+      "scope": "corrected render-failure regression",
+      "tests": 1,
+      "result": "passed"
+    },
+    {
+      "scope": "final required discovery command, also exercising recommendation restrictions and allowed backward transition",
+      "tests": 15,
+      "result": "passed",
+      "durationSeconds": 18.186
+    },
+    {
+      "scope": "record malformed calls before signature checks; preserve validation failures as errors rather than decisions",
+      "tests": 15,
+      "result": "passed",
+      "durationSeconds": 18.84
+    },
+    {
+      "scope": "final required command after extending observation to ungated UI callback arguments, results and faults",
+      "tests": 15,
+      "result": "passed",
+      "durationSeconds": 19.115
+    },
+    {
+      "scope": "Latest host feedback: repair exactly three disallowed assignments while preserving native gates and real monitoring. Add parser-definition decorator and temporary UI observation with guaranteed restoration.",
+      "tests": 17,
+      "passed": 17,
+      "failures": 0,
+      "errors": 0,
+      "result": "passed",
+      "durationSeconds": 19.699,
+      "hostRevalidation": "pending"
+    }
+  ],
+  "sourcePreservation": {
+    "developmentCheck": "test_business_source_preserved_after_removing_declared_hooks",
+    "result": "passed: removing only imported policy decorators/imports, the declared no-as UI context and the _policy assignment yields exactly the original ASTs for all four modified source files",
+    "hostStructuralRevalidation": "The latest supplied host check rejected exactly three assignments in app.py and crews.py; those assignments are removed or replaced with allowed additive forms. Host structural validator and native boundary counters have not been rerun here; local checks do not establish host acceptance.",
+    "originalBodies": "All original function bodies preserved; _kickoff adds only _policy_crew assignment; the original module-level set_page_config statement is inside a policy context."
+  },
+  "frameworkRecordingAdditions": {
+    "api": "current_trace, operation, message, model_output, participant, event; framework owns export/IDs/serialization",
+    "operations": "Original stage/method callbacks, real gated rendering callbacks, reset helper and all intercepted ungated UI callbacks, including false button results, errors and rerun control flow. Stage arguments are recorded before signature validation, without inserting default or fabricated caller arguments.",
+    "messages": "Actual Task description/expected_output at source Crew handoff; original UI rendering, actual button actions and submission values. No model/browser/network receipts inferred.",
+    "modelOutputs": "Only actual original _kickoff Crew return visible to app, with schema stage; offline fixtures explicitly labeled in evidence.",
+    "background": "Original load results/failures, record returned Attempt and final profile, confirmed save and profile, reset helper, Continue/session retirement and rerun request. Actual Crew output_log_file configuration is recorded without claiming a completed log write; actual eligible/options projections are recorded from original curriculum locals.",
+    "dependencyGraph": "No Source/DependsOn capture selected by frozen plan; no exact model-context or cumulative exposure graph claimed.",
+    "participantKinds": "application/runtime controller, learner/user, agent factory recipients/agent, local_storage/environment, baseline_application/runtime; actual responsibilities, not name heuristics.",
+    "eventSerializationImplemented": false,
+    "studentHarnessEdited": false,
+    "operationMeaning": "Framework operation records describe existing application callbacks. They do not create registered business tools or agent storage interfaces.",
+    "uiObservationScope": "UI binding is temporarily wrapped during import-time page configuration, main and direct feedback calls; finally restores it after normal return, rerun and exceptions. No SDK module methods are replaced.",
+    "parserObservation": "Imported decorator on the unchanged parse_model source definition observes actual normal returns and ValueError rejection; original check callbacks remain observed by the runner decorator.",
+    "crewObservation": "Actual installed Task handoff and logging configuration observed at _policy_crew assignment, before original crew.kickoff on the same crew instance."
+  }
+}

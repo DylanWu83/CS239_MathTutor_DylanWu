@@ -1,0 +1,1 @@
+AgentOutputError: {"decision": "blocked", "reasonCodes": ["missing_accepted_plan"], "reasonType": "explicit_deny", "requestId": "e564e1a8-178d-4ab9-a028-f13a769e5b26"}

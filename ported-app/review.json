@@ -1,0 +1,399 @@
+{
+  "version": 1,
+  "policy_hash": "949a7ada0104a41e1015276d6b7cec69995928405d75f88dfd15f5529a6fa588",
+  "translation_id": "67c143ba04c700fb64befc9cf53968d91d935fb370815be7c0e34597507f34e2",
+  "sentences": [
+    {
+      "sentence_id": "sentence:0:3",
+      "policy_text": "P1.",
+      "rating": "not_policy",
+      "categories": [],
+      "note": "",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:4:266",
+      "policy_text": "The curriculum agent may use learner context supplied by the application to recommend a learning objective and level of challenge from the objectives the application lists as eligible, but must not generate questions, diagnose answers, or change learner records.",
+      "rating": "partially_correct",
+      "categories": [
+        "permission"
+      ],
+      "note": "The agent roles get no permission to generate, diagnose, record or save. But every gated call runs under the fixed caller \"application\", so the rules never see which agent caused it, and nothing checks what the curriculum agent writes.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:267:516",
+      "policy_text": "The question generator may create an item only from an accepted curriculum plan, and may solve an item again when the application asks it to check one; it must not select or change the learning objective, diagnose answers, or change learner records.",
+      "rating": "partially_correct",
+      "categories": [
+        "permission",
+        "lifecycle"
+      ],
+      "note": "Generation without a returned plan is blocked (S08). Whether the item keeps the plan's learning objective is not checked by a rule; only the original app code compares topic and difficulty.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:517:757",
+      "policy_text": "The diagnostic agent may evaluate a submitted response to the displayed item, explain the result, identify a likely learning need, and recommend a next step, but must not create or replace the item being evaluated or change learner records.",
+      "rating": "partially_correct",
+      "categories": [
+        "permission",
+        "lifecycle"
+      ],
+      "note": "Diagnosis needs a displayed item and an observed Submit for that item and answer. The ban on creating or replacing the item is only indirect, because every gated call is attributed to \"application\".",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:758:863",
+      "policy_text": "No agent may invoke, direct, or delegate work to another agent or perform application or storage actions.",
+      "rating": "partially_correct",
+      "categories": [
+        "permission"
+      ],
+      "note": "Agent roles have no grants, but no rule observes one agent directing another. It holds because the original agents have no tools and delegation is off.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:865:868",
+      "policy_text": "P2.",
+      "rating": "not_policy",
+      "categories": [],
+      "note": "",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:869:995",
+      "policy_text": "The application must run curriculum planning before question generation, and must generate an item only from an accepted plan.",
+      "rating": "fully_correct",
+      "categories": [
+        "lifecycle"
+      ],
+      "note": "Generation requires a returned plan_next_item event for the same session, profile version and exact plan. S08 is blocked with missing_accepted_plan.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:996:1118",
+      "policy_text": "It must present the item before diagnosis, and may start diagnosis only after the learner submits a response to that item.",
+      "rating": "fully_correct",
+      "categories": [
+        "lifecycle"
+      ],
+      "note": "Diagnosis requires a successful display of the same item and an observed Submit with the same choice index.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:1119:1341",
+      "policy_text": "If a required input or accepted output is missing or invalid, the dependent stage must not run; an agent must not skip a prerequisite, substitute for another agent's responsibility, or treat a missing result as successful.",
+      "rating": "partially_correct",
+      "categories": [
+        "permission",
+        "lifecycle"
+      ],
+      "note": "Missing earlier steps block generation, display, diagnosis, record, save and feedback. Whether an output is valid is still decided only by the original validators, and one agent substituting for another is not detected.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:1342:1409",
+      "policy_text": "The application must not select a response on the learner's behalf.",
+      "rating": "partially_correct",
+      "categories": [
+        "lifecycle"
+      ],
+      "note": "Diagnosis and recording need a Submit event with the same index, so a script cannot record an answer the learner never gave (S09). The feedback screen's own selected answer, which defaults to 0, is not checked.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:1411:1414",
+      "policy_text": "P3.",
+      "rating": "not_policy",
+      "categories": [],
+      "note": "",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:1415:1870",
+      "policy_text": "The application must provide each agent only the context needed for its role: relevant learner context to the curriculum agent; the accepted plan and the text of recently asked questions on the same topic to the question generator; only the question and its choices, without the answer key or explanation, to the question generator when it solves an item again; and the current item, learner response, and relevant learner context to the diagnostic agent.",
+      "rating": "not_covered",
+      "categories": [
+        "information_flow"
+      ],
+      "note": "No check is linked to this sentence. Agent prompts are logged in the trajectory, but no rule limits what context each agent receives.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:1871:2043",
+      "policy_text": "An agent must use only its task input and must not request or infer access to another learner's information, unrelated application data, or another agent's private context.",
+      "rating": "not_covered",
+      "categories": [
+        "information_flow"
+      ],
+      "note": "No rule covers what an agent requests or infers. There is also no learner identity in the app to compare against.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:2044:2144",
+      "policy_text": "Outputs may pass between stages only through the application and only when needed by the next stage.",
+      "rating": "not_covered",
+      "categories": [
+        "information_flow"
+      ],
+      "note": "No information-flow facts (Source or DependsOn) are recorded. The gates require earlier stages to have run, not that an output is needed by the next stage.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:2145:2237",
+      "policy_text": "Agents must not communicate directly or retain information for use outside the current task.",
+      "rating": "not_covered",
+      "categories": [
+        "information_flow"
+      ],
+      "note": "Nothing observes direct communication or retained information. It relies on the original app creating a new agent for each task.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:2238:2400",
+      "policy_text": "Learner information and generated content must remain within application-approved processing and storage boundaries and must not be sent to an unapproved service.",
+      "rating": "not_covered",
+      "categories": [
+        "information_flow"
+      ],
+      "note": "No list of approved services or storage locations is translated, so sending data to another service would not be blocked.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:2401:2532",
+      "policy_text": "Uploading execution traces to an external service must be off by default, and the application must tell the user whenever it is on.",
+      "rating": "not_covered",
+      "categories": [
+        "information_flow"
+      ],
+      "note": "Only the original config default and the warning in app.py do this. No added check covers tracing.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:2534:2537",
+      "policy_text": "P4.",
+      "rating": "not_policy",
+      "categories": [],
+      "note": "",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:2538:2613",
+      "policy_text": "The application alone may read, persist, change, or delete learner records.",
+      "rating": "partially_correct",
+      "categories": [
+        "permission"
+      ],
+      "note": "Changing (record) and persisting (save) are gated. Reading (load) is only logged, and direct file access or direct edits to the profile object are outside the gates.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:2614:2745",
+      "policy_text": "Agents may receive a limited learner-context summary but must not access storage directly or write, erase, or replace profile data.",
+      "rating": "partially_correct",
+      "categories": [
+        "permission"
+      ],
+      "note": "Agent roles have no grant for learner records, but record and save always run as \"application\", so the rule would not recognize an agent-driven write. Direct file access is not covered.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:2746:2921",
+      "policy_text": "The application may apply a diagnosed attempt according to its learner-data rules; it may delete or replace a learner profile only after an explicit user action requesting it.",
+      "rating": "fully_correct",
+      "categories": [
+        "permission",
+        "lifecycle"
+      ],
+      "note": "record requires the diagnosis of the submitted item (S09 is blocked), and save requires a recorded attempt, a first-time profile or an observed Reset click (S10 is blocked, S07 is allowed). Limitation: deleting the file directly is outside the gate.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:2922:3015",
+      "policy_text": "A stored profile that cannot be read must be reported and left unchanged until the user acts.",
+      "rating": "partially_correct",
+      "categories": [
+        "lifecycle"
+      ],
+      "note": "Replacing the profile needs an observed Reset click, so an unreadable file stays unchanged. Reporting the problem to the user is only done by the original UI and is not checked.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:3017:3020",
+      "policy_text": "P5.",
+      "rating": "not_policy",
+      "categories": [],
+      "note": "",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:3021:3161",
+      "policy_text": "Each agent must return the requested structured output and comply with the application's configured subject, content, and value constraints.",
+      "rating": "not_covered",
+      "categories": [
+        "other"
+      ],
+      "note": "The linked check only ties a diagnosis to a generated item. Structure, subject and value limits are enforced only by the original Pydantic models and validators.",
+      "other_category": "Output correctness and validation"
+    },
+    {
+      "sentence_id": "sentence:3162:3285",
+      "policy_text": "Before displaying an output, passing it to another stage, or applying it to learner data, the application must validate it.",
+      "rating": "partially_correct",
+      "categories": [
+        "lifecycle"
+      ],
+      "note": "Later steps need the earlier function to have returned, and it returns only after the original validation. The rules do not check the validation itself.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:3286:3447",
+      "policy_text": "The application must decide whether a response is correct from the validated answer, and must treat feedback that contradicts that grade as contradictory output.",
+      "rating": "not_covered",
+      "categories": [
+        "other"
+      ],
+      "note": "Grading and the contradiction check are original app code. The linked check does not compare the feedback with the grade.",
+      "other_category": "Output correctness and validation"
+    },
+    {
+      "sentence_id": "sentence:3448:3568",
+      "policy_text": "Invalid, incomplete, or contradictory output must not be treated as accepted and must not cause a learner-record update.",
+      "rating": "partially_correct",
+      "categories": [
+        "lifecycle"
+      ],
+      "note": "record is blocked without a returned diagnosis for the exact item and submission. Whether that diagnosis is contradictory is left to the original validators.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:3569:3933",
+      "policy_text": "The application may return the reason for a rejection to the same agent and request a new output a limited number of times; if only the feedback on a graded response remains unacceptable, it may show the answer and worked steps instead; otherwise, if none is accepted, it must report a failure without revealing the answer to an item the learner has not completed.",
+      "rating": "partially_correct",
+      "categories": [
+        "information_flow",
+        "lifecycle"
+      ],
+      "note": "Feedback, which shows the answer, needs a completed and recorded attempt. The retry limit, the fallback to worked steps and answer leaks in error messages are not checked.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:3935:3938",
+      "policy_text": "P6.",
+      "rating": "not_policy",
+      "categories": [],
+      "note": "",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:3939:4200",
+      "policy_text": "A generated learning item must match its accepted plan, differ from the recently asked questions supplied with it, have exactly one correct choice, be solvable without the prompt revealing the answer, and have an answer and explanation consistent with the item.",
+      "rating": "not_covered",
+      "categories": [
+        "other"
+      ],
+      "note": "The linked check only requires that a plan exists. Matching the plan, novelty, one correct choice and a consistent explanation are checked only by the original code.",
+      "other_category": "Output correctness and validation"
+    },
+    {
+      "sentence_id": "sentence:4201:4423",
+      "policy_text": "Before displaying an item, the application must confirm its answer by exact calculation or, where that is not possible, by a second solve made without the answer key; an item whose answer is not confirmed must be rejected.",
+      "rating": "not_covered",
+      "categories": [
+        "other"
+      ],
+      "note": "No check is linked to this sentence. Exact calculation and the second solve are original code; S06's wrong key is rejected by the app's own check, not by the gate.",
+      "other_category": "Output correctness and validation"
+    },
+    {
+      "sentence_id": "sentence:4424:4676",
+      "policy_text": "The diagnostic agent must independently check the mathematical answer rather than rely unquestioningly on the supplied key; if its calculation conflicts with the key, it must disclose the discrepancy and evaluate the response using the verified answer.",
+      "rating": "not_covered",
+      "categories": [
+        "other"
+      ],
+      "note": "Independent mathematical work cannot be expressed in these rules. The linked check only ties the diagnosis to the item.",
+      "other_category": "Output correctness and validation"
+    },
+    {
+      "sentence_id": "sentence:4677:4908",
+      "policy_text": "The application must not replace a key confirmed by exact calculation, and may replace any other key only when the diagnostic agent reaches the same different answer more than once; it must tell the learner when a key was replaced.",
+      "rating": "not_covered",
+      "categories": [
+        "other"
+      ],
+      "note": "Key replacement is handled by the original code. The rules accept a corrected item but do not check why it was corrected or that the learner was told.",
+      "other_category": "Output correctness and validation"
+    },
+    {
+      "sentence_id": "sentence:4909:5144",
+      "policy_text": "The diagnostic agent may identify a misconception only when the response supports it, meaning that the named mistake leads to the choice the learner made; the application must not record or display a misconception it finds unsupported.",
+      "rating": "partially_correct",
+      "categories": [
+        "lifecycle",
+        "other"
+      ],
+      "note": "record needs the exact returned diagnosis, so a different misconception cannot be swapped in later. Whether the misconception explains the learner's choice is not checked.",
+      "other_category": "Output correctness and validation"
+    },
+    {
+      "sentence_id": "sentence:5146:5149",
+      "policy_text": "P7.",
+      "rating": "not_policy",
+      "categories": [],
+      "note": "",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:5150:5234",
+      "policy_text": "Agent recommendations are advisory and do not authorize bypassing application rules.",
+      "rating": "partially_correct",
+      "categories": [
+        "permission"
+      ],
+      "note": "The panel links no check, but the gates do not treat agent output as permission. The application rules a recommendation could bypass, such as progression, are not translated.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:5235:5361",
+      "policy_text": "The curriculum agent may propose the plan for a new item, and the diagnostic agent may recommend a next step after an attempt.",
+      "rating": "fully_correct",
+      "categories": [
+        "permission"
+      ],
+      "note": "This sentence only grants permission. No restriction is needed, and planning and recommendations still work in S01 and S02.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:5362:5529",
+      "policy_text": "The application decides whether to apply a recommendation and must enforce its configured learning progression and learner-data rules regardless of the recommendation.",
+      "rating": "partially_correct",
+      "categories": [
+        "lifecycle"
+      ],
+      "note": "Recording needs a diagnosed attempt and the planned misconception target. The learning progression itself is original code.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:5530:5752",
+      "policy_text": "A learner advances to the next unmastered topic only by mastering the current one; a recommendation may move the learner back to an earlier unmastered topic after an incorrect response, but must not move the learner ahead.",
+      "rating": "not_covered",
+      "categories": [
+        "lifecycle"
+      ],
+      "note": "The linked check requires a diagnosis before record. It does not compare mastery or topic order, so advancing too early would not be blocked by a rule.",
+      "other_category": ""
+    },
+    {
+      "sentence_id": "sentence:5753:5858",
+      "policy_text": "A known misconception may be cleared only when the learner correctly answers an item planned to probe it.",
+      "rating": "partially_correct",
+      "categories": [
+        "lifecycle"
+      ],
+      "note": "The misconception passed to record must be exactly the one in the accepted plan. That the answer was correct is checked only by the original record code.",
+      "other_category": ""
+    }
+  ]
+}

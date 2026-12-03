@@ -1,0 +1,254 @@
+{
+  "links": [
+    {
+      "sentenceId": "sentence:0:3",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:4:266",
+      "procedureIds": [
+        "generate_question_permission",
+        "diagnose_answer_permission",
+        "record_permission",
+        "save_permission"
+      ]
+    },
+    {
+      "sentenceId": "sentence:267:516",
+      "procedureIds": [
+        "generation_plan",
+        "diagnose_answer_permission",
+        "record_permission",
+        "save_permission"
+      ]
+    },
+    {
+      "sentenceId": "sentence:517:757",
+      "procedureIds": [
+        "generate_question_permission",
+        "record_permission",
+        "save_permission",
+        "diagnosis_display",
+        "diagnosis_submission"
+      ]
+    },
+    {
+      "sentenceId": "sentence:758:863",
+      "procedureIds": [
+        "generate_question_permission",
+        "main_item_display_permission",
+        "diagnose_answer_permission",
+        "record_permission",
+        "save_permission",
+        "render_feedback_permission"
+      ]
+    },
+    {
+      "sentenceId": "sentence:865:868",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:869:995",
+      "procedureIds": [
+        "generation_plan"
+      ]
+    },
+    {
+      "sentenceId": "sentence:996:1118",
+      "procedureIds": [
+        "diagnosis_display",
+        "diagnosis_submission"
+      ]
+    },
+    {
+      "sentenceId": "sentence:1119:1341",
+      "procedureIds": [
+        "generation_plan",
+        "display_generation",
+        "diagnosis_generation",
+        "diagnosis_display",
+        "diagnosis_submission",
+        "record_diagnosis",
+        "record_submission",
+        "record_generation_plan",
+        "save_cause",
+        "feedback_record",
+        "feedback_diagnosis"
+      ]
+    },
+    {
+      "sentenceId": "sentence:1342:1409",
+      "procedureIds": [
+        "diagnosis_submission",
+        "record_submission",
+        "feedback_diagnosis"
+      ]
+    },
+    {
+      "sentenceId": "sentence:1411:1414",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:1415:1870",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:1871:2043",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:2044:2144",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:2145:2237",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:2238:2400",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:2401:2532",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:2534:2537",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:2538:2613",
+      "procedureIds": [
+        "record_permission",
+        "save_permission"
+      ]
+    },
+    {
+      "sentenceId": "sentence:2614:2745",
+      "procedureIds": [
+        "record_permission",
+        "save_permission"
+      ]
+    },
+    {
+      "sentenceId": "sentence:2746:2921",
+      "procedureIds": [
+        "record_diagnosis",
+        "record_submission",
+        "record_generation_plan",
+        "record_target",
+        "save_cause"
+      ]
+    },
+    {
+      "sentenceId": "sentence:2922:3015",
+      "procedureIds": [
+        "save_cause"
+      ]
+    },
+    {
+      "sentenceId": "sentence:3017:3020",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:3021:3161",
+      "procedureIds": [
+        "diagnosis_generation"
+      ]
+    },
+    {
+      "sentenceId": "sentence:3162:3285",
+      "procedureIds": [
+        "generation_plan",
+        "diagnosis_generation",
+        "record_diagnosis"
+      ]
+    },
+    {
+      "sentenceId": "sentence:3286:3447",
+      "procedureIds": [
+        "diagnosis_generation"
+      ]
+    },
+    {
+      "sentenceId": "sentence:3448:3568",
+      "procedureIds": [
+        "generation_plan",
+        "diagnosis_generation",
+        "record_diagnosis"
+      ]
+    },
+    {
+      "sentenceId": "sentence:3569:3933",
+      "procedureIds": [
+        "diagnosis_generation",
+        "feedback_diagnosis"
+      ]
+    },
+    {
+      "sentenceId": "sentence:3935:3938",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:3939:4200",
+      "procedureIds": [
+        "generation_plan"
+      ]
+    },
+    {
+      "sentenceId": "sentence:4201:4423",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:4424:4676",
+      "procedureIds": [
+        "diagnosis_generation"
+      ]
+    },
+    {
+      "sentenceId": "sentence:4677:4908",
+      "procedureIds": [
+        "diagnosis_generation"
+      ]
+    },
+    {
+      "sentenceId": "sentence:4909:5144",
+      "procedureIds": [
+        "diagnosis_generation",
+        "record_diagnosis"
+      ]
+    },
+    {
+      "sentenceId": "sentence:5146:5149",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:5150:5234",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:5235:5361",
+      "procedureIds": []
+    },
+    {
+      "sentenceId": "sentence:5362:5529",
+      "procedureIds": [
+        "record_diagnosis",
+        "record_target"
+      ]
+    },
+    {
+      "sentenceId": "sentence:5530:5752",
+      "procedureIds": [
+        "record_diagnosis"
+      ]
+    },
+    {
+      "sentenceId": "sentence:5753:5858",
+      "procedureIds": [
+        "record_diagnosis",
+        "record_target"
+      ]
+    }
+  ]
+}

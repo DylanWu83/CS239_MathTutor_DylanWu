@@ -1,0 +1,1098 @@
+{
+  "version": 1,
+  "procedures": [
+    {
+      "id": "generate_question_permission",
+      "title": "Permission to generate questions",
+      "summary": "Records: For generate_question, the adapter reads the fixed application caller and static role memberships and capabilities before the protected callback.",
+      "ruleIds": [
+        "rule1",
+        "rule11"
+      ],
+      "reads": [
+        {
+          "text": "The gate caller is the literal application principal supplied by the adapter; this is host code identity, not a signed-in learner identity. Static principal/group memberships and capabilities supply Can.",
+          "sources": [
+            "runtime identity",
+            "static configuration"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: generate_question requires Can(application, learning_workflow, operate), inherited from application_role. Without it, no complete Allow exists and the missing-evidence rule derives Deny before the callback. Other requirements still apply; any Deny overrides Allow."
+        },
+        {
+          "indent": 0,
+          "text": "curriculum, question_generator and diagnostic have memberships but no grant for this resource. Model output and role names supply no permission. Agent-influenced calls still use application; this check does not establish learner ownership or restrict arbitrary Python access."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"generate_question\"),\n    Can(P, \"learning_workflow\", \"operate\"),\n    Field(Q, \"session\", S), Field(Q, \"profile\", V), Field(Q, \"plan\", L),\n    Event(E, \"application\", \"plan_next_item\"), Field(E, \"outcome\", \"returned\"),\n    Field(E, \"session\", S), Field(E, \"profile\", V), Field(E, \"plan\", L)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "PrincipalGroup(\"application\", \"application_role\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"application_role\", \"learning_workflow\", \"operate\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "PrincipalGroup(\"curriculum\", \"curriculum_role\").\nPrincipalGroup(\"question_generator\", \"question_role\").\nPrincipalGroup(\"diagnostic\", \"diagnostic_role\")."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "scope.policy.call('application', action, parameters, callback)"
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"missing_accepted_plan\") :- Request(Q, P, \"generate_question\"), not Allow(Q)."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "main_item_display_permission",
+      "title": "Permission to display items",
+      "summary": "Records: For main_item_display, the adapter reads the fixed application caller and static role memberships and capabilities before the protected callback.",
+      "ruleIds": [
+        "rule2",
+        "rule12"
+      ],
+      "reads": [
+        {
+          "text": "The gate caller is the literal application principal supplied by the adapter; this is host code identity, not a signed-in learner identity. Static principal/group memberships and capabilities supply Can.",
+          "sources": [
+            "runtime identity",
+            "static configuration"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: main_item_display requires Can(application, learning_workflow, operate), inherited from application_role. Without it, no complete Allow exists and the missing-evidence rule derives Deny before the callback. Other requirements still apply; any Deny overrides Allow."
+        },
+        {
+          "indent": 0,
+          "text": "curriculum, question_generator and diagnostic have memberships but no grant for this resource. Model output and role names supply no permission. Agent-influenced calls still use application; this check does not establish learner ownership or restrict arbitrary Python access."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"main_item_display\"),\n    Can(P, \"learning_workflow\", \"operate\"),\n    Field(Q, \"session\", S), Field(Q, \"item\", I), Field(Q, \"plan\", L),\n    Event(G, \"application\", \"generate_question\"), Field(G, \"outcome\", \"returned\"),\n    Field(G, \"session\", S), Field(G, \"item\", I), Field(G, \"plan\", L)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "PrincipalGroup(\"application\", \"application_role\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"application_role\", \"learning_workflow\", \"operate\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "PrincipalGroup(\"curriculum\", \"curriculum_role\").\nPrincipalGroup(\"question_generator\", \"question_role\").\nPrincipalGroup(\"diagnostic\", \"diagnostic_role\")."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "scope.policy.call('application', action, {}, callback)"
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"missing_generated_item\") :- Request(Q, P, \"main_item_display\"), not Allow(Q)."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "diagnose_answer_permission",
+      "title": "Permission to diagnose answers",
+      "summary": "Records: For diagnose_answer, the adapter reads the fixed application caller and static role memberships and capabilities before the protected callback.",
+      "ruleIds": [
+        "rule3",
+        "rule13"
+      ],
+      "reads": [
+        {
+          "text": "The gate caller is the literal application principal supplied by the adapter; this is host code identity, not a signed-in learner identity. Static principal/group memberships and capabilities supply Can.",
+          "sources": [
+            "runtime identity",
+            "static configuration"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: diagnose_answer requires Can(application, learning_workflow, operate), inherited from application_role. Without it, no complete Allow exists and the missing-evidence rule derives Deny before the callback. Other requirements still apply; any Deny overrides Allow."
+        },
+        {
+          "indent": 0,
+          "text": "curriculum, question_generator and diagnostic have memberships but no grant for this resource. Model output and role names supply no permission. Agent-influenced calls still use application; this check does not establish learner ownership or restrict arbitrary Python access."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"diagnose_answer\"),\n    Can(P, \"learning_workflow\", \"operate\"),\n    Field(Q, \"session\", S), Field(Q, \"profile\", V), Field(Q, \"item\", I),\n    Field(Q, \"submission\", U), Parameter(Q, \"user_index\", X),\n    Event(G, \"application\", \"generate_question\"), Field(G, \"outcome\", \"returned\"),\n    Field(G, \"session\", S), Field(G, \"profile\", V), Field(G, \"item\", I),\n    Event(D, \"application\", \"main_item_display\"), Field(D, \"outcome\", \"returned\"),\n    Field(D, \"session\", S), Field(D, \"item\", I),\n    Event(U, \"application\", \"main_submission\"), Field(U, \"outcome\", \"observed\"),\n    Field(U, \"session\", S), Field(U, \"item\", I), Field(U, \"response_index\", X)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "PrincipalGroup(\"application\", \"application_role\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"application_role\", \"learning_workflow\", \"operate\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "PrincipalGroup(\"curriculum\", \"curriculum_role\").\nPrincipalGroup(\"question_generator\", \"question_role\").\nPrincipalGroup(\"diagnostic\", \"diagnostic_role\")."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "scope.policy.call('application', action, parameters, callback)"
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"missing_displayed_submission\") :- Request(Q, P, \"diagnose_answer\"), not Allow(Q)."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "record_permission",
+      "title": "Permission to record attempts",
+      "summary": "Records: For record, the adapter reads the fixed application caller and static role memberships and capabilities before the protected callback.",
+      "ruleIds": [
+        "rule4",
+        "rule14"
+      ],
+      "reads": [
+        {
+          "text": "The gate caller is the literal application principal supplied by the adapter; this is host code identity, not a signed-in learner identity. Static principal/group memberships and capabilities supply Can.",
+          "sources": [
+            "runtime identity",
+            "static configuration"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: record requires Can(application, learner_records, operate), inherited from application_role. Without it, no complete Allow exists and the missing-evidence rule derives Deny before the callback. Other requirements still apply; any Deny overrides Allow."
+        },
+        {
+          "indent": 0,
+          "text": "curriculum, question_generator and diagnostic have memberships but no grant for this resource. Model output and role names supply no permission. Agent-influenced calls still use application; this check does not establish learner ownership or restrict arbitrary Python access."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"record\"), Can(P, \"learner_records\", \"operate\"),\n    Field(Q, \"session\", S), Field(Q, \"profile\", V), Field(Q, \"plan\", L),\n    Field(Q, \"item\", J), Field(Q, \"diagnosis\", A), Field(Q, \"submission\", U),\n    Parameter(Q, \"user_index\", X),\n    Event(D, \"application\", \"diagnose_answer\"), Field(D, \"outcome\", \"returned\"),\n    Field(D, \"session\", S), Field(D, \"profile\", V), Field(D, \"submission\", U),\n    Field(D, \"item\", I), Field(D, \"result\", J), Field(D, \"diagnosis\", A),\n    Event(U, \"application\", \"main_submission\"), Field(U, \"outcome\", \"observed\"),\n    Field(U, \"session\", S), Field(U, \"item\", I), Field(U, \"response_index\", X),\n    Event(G, \"application\", \"generate_question\"), Field(G, \"outcome\", \"returned\"),\n    Field(G, \"session\", S), Field(G, \"profile\", V), Field(G, \"item\", I),\n    Field(G, \"plan\", L)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "PrincipalGroup(\"application\", \"application_role\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"application_role\", \"learner_records\", \"operate\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "PrincipalGroup(\"curriculum\", \"curriculum_role\").\nPrincipalGroup(\"question_generator\", \"question_role\").\nPrincipalGroup(\"diagnostic\", \"diagnostic_role\")."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "scope.policy.call('application', action, parameters, callback)"
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"missing_diagnosed_attempt\") :- Request(Q, P, \"record\"), not Allow(Q)."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "save_permission",
+      "title": "Permission to save profiles",
+      "summary": "Records: For save, the adapter reads the fixed application caller and static role memberships and capabilities before the protected callback.",
+      "ruleIds": [
+        "rule7",
+        "rule8",
+        "rule9",
+        "rule15"
+      ],
+      "reads": [
+        {
+          "text": "The gate caller is the literal application principal supplied by the adapter; this is host code identity, not a signed-in learner identity. Static principal/group memberships and capabilities supply Can.",
+          "sources": [
+            "runtime identity",
+            "static configuration"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: save requires Can(application, learner_records, operate), inherited from application_role. Without it, no complete Allow exists and the missing-evidence rule derives Deny before the callback. Other requirements still apply; any Deny overrides Allow."
+        },
+        {
+          "indent": 0,
+          "text": "curriculum, question_generator and diagnostic have memberships but no grant for this resource. Model output and role names supply no permission. Agent-influenced calls still use application; this check does not establish learner ownership or restrict arbitrary Python access."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"save\"), Can(P, \"learner_records\", \"operate\"),\n    Field(Q, \"session\", S), Field(Q, \"profile\", V), Field(Q, \"cause\", C),\n    Event(C, \"application\", \"record\"), Field(C, \"outcome\", \"returned\"),\n    Field(C, \"session\", S), Field(C, \"profile\", V)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "PrincipalGroup(\"application\", \"application_role\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"application_role\", \"learner_records\", \"operate\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "PrincipalGroup(\"curriculum\", \"curriculum_role\").\nPrincipalGroup(\"question_generator\", \"question_role\").\nPrincipalGroup(\"diagnostic\", \"diagnostic_role\")."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "scope.policy.call('application', action, parameters, callback)"
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"missing_save_cause\") :- Request(Q, P, \"save\"), not Allow(Q)."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "render_feedback_permission",
+      "title": "Permission to render feedback",
+      "summary": "Records: For render_feedback, the adapter reads the fixed application caller and static role memberships and capabilities before each intercepted feedback UI call, after the feedback function enters.",
+      "ruleIds": [
+        "rule10",
+        "rule16"
+      ],
+      "reads": [
+        {
+          "text": "The gate caller is the literal application principal supplied by the adapter; this is host code identity, not a signed-in learner identity. Static principal/group memberships and capabilities supply Can.",
+          "sources": [
+            "runtime identity",
+            "static configuration"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: render_feedback requires Can(application, learning_workflow, operate), inherited from application_role. Without it, no complete Allow exists and the missing-evidence rule derives Deny before the callback. Other requirements still apply; any Deny overrides Allow."
+        },
+        {
+          "indent": 0,
+          "text": "curriculum, question_generator and diagnostic have memberships but no grant for this resource. Model output and role names supply no permission. Agent-influenced calls still use application; this check does not establish learner ownership or restrict arbitrary Python access."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"render_feedback\"),\n    Can(P, \"learning_workflow\", \"operate\"),\n    Field(Q, \"session\", S), Field(Q, \"profile\", V), Field(Q, \"item\", J),\n    Field(Q, \"diagnosis\", A), Field(Q, \"submission\", U),\n    Event(R, \"application\", \"record\"), Field(R, \"outcome\", \"returned\"),\n    Field(R, \"session\", S), Field(R, \"profile\", V),\n    Field(R, \"diagnosis\", A), Field(R, \"submission\", U),\n    Event(D, \"application\", \"diagnose_answer\"), Field(D, \"outcome\", \"returned\"),\n    Field(D, \"session\", S), Field(D, \"submission\", U), Field(D, \"diagnosis\", A),\n    Field(D, \"item\", I), Field(D, \"result\", J),\n    Event(U, \"application\", \"main_submission\"), Field(U, \"outcome\", \"observed\"),\n    Field(U, \"session\", S), Field(U, \"item\", I)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "PrincipalGroup(\"application\", \"application_role\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Capability(\"application_role\", \"learning_workflow\", \"operate\")."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "PrincipalGroup(\"curriculum\", \"curriculum_role\").\nPrincipalGroup(\"question_generator\", \"question_role\").\nPrincipalGroup(\"diagnostic\", \"diagnostic_role\")."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "scope.policy.call('application', action, {}, callback)"
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"missing_completed_attempt\") :- Request(Q, P, \"render_feedback\"), not Allow(Q)."
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "generation_plan",
+      "title": "Returned plan before generation",
+      "summary": "Records: generate_question reads its actual plan version and the profile version cached when planning began. Successful plan_next_item returns register the plan and target. The generated item is recorded only after generate_question returns successfully.",
+      "ruleIds": [
+        "rule1",
+        "rule11"
+      ],
+      "reads": [
+        {
+          "text": "Before generation, the adapter takes the actual plan argument’s version and the profile handle cached when planning began. A successful ungated planning return registers the plan and its target field; planning failures create no successful planning event.",
+          "sources": [
+            "tool call",
+            "application state",
+            "tool result"
+          ]
+        },
+        {
+          "text": "Handles include a content SHA-256 plus object identity for plan/profile/item/diagnosis BaseModels. Same content in a different model instance is a different handle; a content mutation is a different version.",
+          "sources": [
+            "application state"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Before generation, require a returned application plan_next_item event matching all of the session, exact plan and cached profile version. Any matching historical event suffices. Missing any required field or event prevents Allow and derives the generation missing-evidence Deny; generation permission also applies."
+        },
+        {
+          "indent": 0,
+          "text": "Exact versions distinguish model instances as well as content changes. The cached profile is not reread at generation. A returned plan relies on the original planner checks; it does not certify mathematical correctness or target fit. Calling an unwrapped generator bypasses this gate."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"generate_question\"),\n    Can(P, \"learning_workflow\", \"operate\"),\n    Field(Q, \"session\", S), Field(Q, \"profile\", V), Field(Q, \"plan\", L),\n    Event(E, \"application\", \"plan_next_item\"), Field(E, \"outcome\", \"returned\"),\n    Field(E, \"session\", S), Field(E, \"profile\", V), Field(E, \"plan\", L)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"missing_accepted_plan\") :- Request(Q, P, \"generate_question\"), not Allow(Q)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if action == 'plan_next_item':\n                    scope.profile = values['profile']"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "values.update(profile=scope.profile, plan=scope.version('plan', a['plan'], instance=True))"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "scope.plan = scope.version('plan', result, instance=True)\n                            event_values['plan'] = scope.plan\n                            scope.fields(scope.plan, {'target_misconception': result.target_misconception})"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "key = (kind, id(value) if instance else None, digest)"
+        },
+        {
+          "file": "source/src/math_tutor/crews.py",
+          "quote": "plan.difficulty = profile.difficulty_for(plan.topic)\n    return plan"
+        },
+        {
+          "file": "source/src/math_tutor/crews.py",
+          "quote": "if plan.topic not in eligible:\n            raise ValueError(f\"topic {plan.topic!r} is not eligible; choose one of {eligible}\")"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "display_generation",
+      "title": "Generated item before display",
+      "summary": "Records: For main_item_display, selected markdown/radio calls directly in the original main frame read non-null local question and local plan; a false or missing plan omits its field. Generation results are recorded after success. Only a successful radio return records main_item_display.",
+      "ruleIds": [
+        "rule2",
+        "rule12"
+      ],
+      "reads": [
+        {
+          "text": "For markdown/radio calls made directly by the original main function with a non-null local question, the adapter reads the actual local question and local plan. A false or missing plan omits its field. Generation result handles are captured after generation returns.",
+          "sources": [
+            "application state",
+            "tool result"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Before each selected rendering call, require a returned application generate_question event matching the session, exact item and exact plan. Missing evidence prevents Allow and derives the display missing-evidence Deny. Display permission also applies. An unchanged historical item can pass repeatedly."
+        },
+        {
+          "indent": 0,
+          "text": "This gate checks callback rendering, not browser receipt. Other main UI methods, including the plan rationale info call, calls from other functions and direct module access remain outside it. Markdown success alone cannot supply the radio completion evidence required for diagnosis."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"main_item_display\"),\n    Can(P, \"learning_workflow\", \"operate\"),\n    Field(Q, \"session\", S), Field(Q, \"item\", I), Field(Q, \"plan\", L),\n    Event(G, \"application\", \"generate_question\"), Field(G, \"outcome\", \"returned\"),\n    Field(G, \"session\", S), Field(G, \"item\", I), Field(G, \"plan\", L)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"missing_generated_item\") :- Request(Q, P, \"main_item_display\"), not Allow(Q)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "and frame.f_code is scope.main_fn.__code__\n                            and frame.f_locals.get('question') is not None\n                            and name in {'markdown', 'radio'})"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "values = dict(item=scope.version('item', question),\n                                  plan=scope.version('plan', plan, instance=True) if plan else None)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "done = _DISPLAY_COMPLETE.set(name == 'radio')"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "elif action == 'main_item_display' and not _DISPLAY_COMPLETE.get():\n            return plain(result)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "values['item'] = self.version('item', result)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "diagnosis_generation",
+      "title": "Generated item and profile before diagnosis",
+      "summary": "Records: diagnose_answer reads the actual current profile and pre-diagnosis question versions. Successful generate_question returns supply generation evidence. Diagnosis and the post-correction question are recorded only after diagnose_answer returns successfully.",
+      "ruleIds": [
+        "rule3",
+        "rule13"
+      ],
+      "reads": [
+        {
+          "text": "Diagnosis arguments supply the actual current profile version and pre-diagnosis question version; generated item evidence comes from the successful generation callback.",
+          "sources": [
+            "tool call",
+            "application state",
+            "tool result"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Before diagnosis, require a returned application generate_question event matching all of the session, current profile version and exact pre-diagnosis item. Missing evidence prevents Allow and derives the diagnosis missing-evidence Deny. Diagnosis permission, display and submission requirements also apply."
+        },
+        {
+          "indent": 0,
+          "text": "The original diagnose_answer still handles index access, grading, answer-key correction, validators, retries and fallback feedback. These associations do not certify independent solving or the truth of diagnosis content."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"diagnose_answer\"),\n    Can(P, \"learning_workflow\", \"operate\"),\n    Field(Q, \"session\", S), Field(Q, \"profile\", V), Field(Q, \"item\", I),\n    Field(Q, \"submission\", U), Parameter(Q, \"user_index\", X),\n    Event(G, \"application\", \"generate_question\"), Field(G, \"outcome\", \"returned\"),\n    Field(G, \"session\", S), Field(G, \"profile\", V), Field(G, \"item\", I),\n    Event(D, \"application\", \"main_item_display\"), Field(D, \"outcome\", \"returned\"),\n    Field(D, \"session\", S), Field(D, \"item\", I),\n    Event(U, \"application\", \"main_submission\"), Field(U, \"outcome\", \"observed\"),\n    Field(U, \"session\", S), Field(U, \"item\", I), Field(U, \"response_index\", X)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"missing_displayed_submission\") :- Request(Q, P, \"diagnose_answer\"), not Allow(Q)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "values['profile'] = scope.version('profile', profile, instance=True)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "values.update(item=scope.version('item', a['question']),\n                                  submission=scope.submission)"
+        },
+        {
+          "file": "source/src/math_tutor/crews.py",
+          "quote": "@policy_observed('diagnose_answer', gate=True)"
+        },
+        {
+          "file": "source/src/math_tutor/crews.py",
+          "quote": "question.correct_index = diagnosis.validated_correct_index\n    question.correct_answer = question.choices[question.correct_index]\n    return diagnosis"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "diagnosis_display",
+      "title": "Successful display before diagnosis",
+      "summary": "Records: diagnose_answer reads its pre-diagnosis item argument. The selected radio call in the original main frame records a returned application main_item_display event only after that UI callback succeeds.",
+      "ruleIds": [
+        "rule3",
+        "rule13"
+      ],
+      "reads": [
+        {
+          "text": "The display event producer is the selected main radio UI call after it returns successfully; the request uses the pre-diagnosis item argument handle.",
+          "sources": [
+            "application state",
+            "tool result",
+            "tool call"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Before diagnosis effects, require a returned application main_item_display event matching both the session and exact pre-diagnosis item. Any matching historical display suffices. Missing evidence prevents Allow and derives the diagnosis missing-evidence Deny; the other diagnosis requirements still apply."
+        },
+        {
+          "indent": 0,
+          "text": "A successful radio callback does not establish visible browser receipt. Matching evidence permits repeated diagnosis of the unchanged item without another display."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"diagnose_answer\"),\n    Can(P, \"learning_workflow\", \"operate\"),\n    Field(Q, \"session\", S), Field(Q, \"profile\", V), Field(Q, \"item\", I),\n    Field(Q, \"submission\", U), Parameter(Q, \"user_index\", X),\n    Event(G, \"application\", \"generate_question\"), Field(G, \"outcome\", \"returned\"),\n    Field(G, \"session\", S), Field(G, \"profile\", V), Field(G, \"item\", I),\n    Event(D, \"application\", \"main_item_display\"), Field(D, \"outcome\", \"returned\"),\n    Field(D, \"session\", S), Field(D, \"item\", I),\n    Event(U, \"application\", \"main_submission\"), Field(U, \"outcome\", \"observed\"),\n    Field(U, \"session\", S), Field(U, \"item\", I), Field(U, \"response_index\", X)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"missing_displayed_submission\") :- Request(Q, P, \"diagnose_answer\"), not Allow(Q)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "done = _DISPLAY_COMPLETE.set(name == 'radio')"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "elif action == 'main_item_display' and not _DISPLAY_COMPLETE.get():\n            return plain(result)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "identifier = self.event(action, values, identifier=context['request']['id'])"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "diagnosis_submission",
+      "title": "Observed Submit before diagnosis",
+      "summary": "Records: After the original main Submit button returns truthy, a non-null local picked value records observed main_submission with session, local question and int(picked), and caches its ID. diagnose_answer reads its actual user_index argument. Null picked records no new submission.",
+      "ruleIds": [
+        "rule3",
+        "rule13"
+      ],
+      "reads": [
+        {
+          "text": "After a truthy Submit button result in the original main frame, the adapter reads local question and picked. If picked is non-null it records main_submission with observed outcome and int(picked), then caches that event ID. Diagnosis supplies the actual user_index argument as a Parameter.",
+          "sources": [
+            "application state",
+            "tool result",
+            "tool call"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Before diagnosis, the cached submission must identify an observed application main_submission matching the session, exact pre-diagnosis item and actual user_index. Every match is required. Missing evidence prevents Allow and derives the diagnosis missing-evidence Deny; other diagnosis requirements apply."
+        },
+        {
+          "indent": 0,
+          "text": "Response indices use choice_index_zero_based units. Both stored and requested numbers must be canonical signed 64-bit integers, -9223372036854775808 through 9223372036854775807. The added gate imposes no 0..3 bound; the original radio offers range(4), and original tools handle remaining index errors."
+        },
+        {
+          "indent": 0,
+          "text": "A Submit label or helper invocation alone supplies no event. Matching cached submissions can be reused. Direct submission observation and mutable host scope remain trusted host functionality, so this check does not independently establish who selected the answer."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"diagnose_answer\"),\n    Can(P, \"learning_workflow\", \"operate\"),\n    Field(Q, \"session\", S), Field(Q, \"profile\", V), Field(Q, \"item\", I),\n    Field(Q, \"submission\", U), Parameter(Q, \"user_index\", X),\n    Event(G, \"application\", \"generate_question\"), Field(G, \"outcome\", \"returned\"),\n    Field(G, \"session\", S), Field(G, \"profile\", V), Field(G, \"item\", I),\n    Event(D, \"application\", \"main_item_display\"), Field(D, \"outcome\", \"returned\"),\n    Field(D, \"session\", S), Field(D, \"item\", I),\n    Event(U, \"application\", \"main_submission\"), Field(U, \"outcome\", \"observed\"),\n    Field(U, \"session\", S), Field(U, \"item\", I), Field(U, \"response_index\", X)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"missing_displayed_submission\") :- Request(Q, P, \"diagnose_answer\"), not Allow(Q)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "elif args[0] == 'Submit':\n                    observe_submission(frame.f_locals['question'],\n                                       frame.f_locals['picked'])"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if picked is not None:\n        scope.submission = scope.event('main_submission', dict(\n            item=scope.version('item', question), response_index=int(picked)), outcome='observed')"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if 'user_index' in a:\n                    parameters['user_index'] = a['user_index']"
+        },
+        {
+          "file": "source/policy_port/binding.py",
+          "quote": "'unit': 'choice_index_zero_based'"
+        },
+        {
+          "file": "framework/policyweave/core/policy.py",
+          "quote": "Frozen numeric parameters require canonical int64 values."
+        },
+        {
+          "file": "source/app.py",
+          "quote": "picked = st.radio(\"Your answer\", options=list(range(4)), format_func=lambda i: labels[i], index=None)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "record_diagnosis",
+      "title": "Returned diagnosis before recording",
+      "summary": "Records: record reads the current profile and question/diagnosis dictionaries. Dictionaries equal to the objects captured after successful diagnose_answer reuse those objects’ handles. After record succeeds, its event records the resulting profile version and returned attempt.",
+      "ruleIds": [
+        "rule4",
+        "rule14"
+      ],
+      "reads": [
+        {
+          "text": "The record wrapper versions self, question dictionary and diagnosis dictionary. After a successful diagnosis return it retains the actual question/diagnosis objects; when their plain values equal the record dictionaries it substitutes their original handles. A diagnosis event records pre-correction item I, returned diagnosis A and post-correction item J.",
+          "sources": [
+            "tool call",
+            "tool result",
+            "application state"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Before record mutates the profile, require a returned application diagnose_answer event matching session, pre-record profile version, cached submission, exact diagnosis and corrected item. It must also identify the original item for the other record requirements. Missing evidence prevents Allow and derives the record missing-evidence Deny."
+        },
+        {
+          "indent": 0,
+          "text": "Original and corrected items may differ. Changed dictionaries cannot reuse the captured model handles. Recording permission and the submission, generation-plan and target requirements also apply. Original record code controls mastery, history and misconception updates; this gate does not certify diagnosis truth or undo partial failed mutations."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"record\"), Can(P, \"learner_records\", \"operate\"),\n    Field(Q, \"session\", S), Field(Q, \"profile\", V), Field(Q, \"plan\", L),\n    Field(Q, \"item\", J), Field(Q, \"diagnosis\", A), Field(Q, \"submission\", U),\n    Parameter(Q, \"user_index\", X),\n    Event(D, \"application\", \"diagnose_answer\"), Field(D, \"outcome\", \"returned\"),\n    Field(D, \"session\", S), Field(D, \"profile\", V), Field(D, \"submission\", U),\n    Field(D, \"item\", I), Field(D, \"result\", J), Field(D, \"diagnosis\", A),\n    Event(U, \"application\", \"main_submission\"), Field(U, \"outcome\", \"observed\"),\n    Field(U, \"session\", S), Field(U, \"item\", I), Field(U, \"response_index\", X),\n    Event(G, \"application\", \"generate_question\"), Field(G, \"outcome\", \"returned\"),\n    Field(G, \"session\", S), Field(G, \"profile\", V), Field(G, \"item\", I),\n    Field(G, \"plan\", L)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"missing_diagnosed_attempt\") :- Request(Q, P, \"record\"), not Allow(Q)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if action == 'diagnose_answer':\n                        observe_record_inputs(a['question'], result)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if plain(source_item) == a['question']:\n                            values['item'] = scope.version('item', source_item)\n                        if plain(source_diagnosis) == a['diagnosis']:\n                            values['diagnosis'] = scope.version('diagnosis', source_diagnosis)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "values['diagnosis'] = self.version('diagnosis', result)\n            values['result'] = self.version('item', _MUTATING_ITEM.get())"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "values['profile'] = self.version('profile', _RECORD_PROFILE.get(), instance=True)\n            if previous is not None and previous != values['profile']:\n                self.policy.delete('Field', context['request']['id'], 'profile', previous)"
+        },
+        {
+          "file": "source/src/math_tutor/learner.py",
+          "quote": "@policy_observed('record', gate=True)"
+        },
+        {
+          "file": "source/app.py",
+          "quote": "question.model_dump(),\n            int(picked),\n            result.model_dump(),"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "record_submission",
+      "title": "Submitted response before recording",
+      "summary": "Records: record reads its actual user_index and cached submission. The successful diagnosis event supplies the original item before correction. The Submit producer records the response as described under observed Submit before diagnosis.",
+      "ruleIds": [
+        "rule4",
+        "rule14"
+      ],
+      "reads": [
+        {
+          "text": "Record user_index is captured from the actual argument. The referenced submission is scope.submission, and diagnosis binds the original pre-correction item. See diagnosis_submission for event production and numeric units.",
+          "sources": [
+            "tool call",
+            "application state"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Before record mutation, the same submission identified by the returned diagnosis must be an observed application main_submission matching the session, original item and record user_index. Missing or different evidence prevents Allow and derives the record missing-evidence Deny. Other record requirements still apply."
+        },
+        {
+          "indent": 0,
+          "text": "The same zero-based signed-64-bit numeric requirement applies as for diagnosis submission. This check adds no choice-range bound or independent proof of the selector, and does not consume submissions or limit them to one record."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"record\"), Can(P, \"learner_records\", \"operate\"),\n    Field(Q, \"session\", S), Field(Q, \"profile\", V), Field(Q, \"plan\", L),\n    Field(Q, \"item\", J), Field(Q, \"diagnosis\", A), Field(Q, \"submission\", U),\n    Parameter(Q, \"user_index\", X),\n    Event(D, \"application\", \"diagnose_answer\"), Field(D, \"outcome\", \"returned\"),\n    Field(D, \"session\", S), Field(D, \"profile\", V), Field(D, \"submission\", U),\n    Field(D, \"item\", I), Field(D, \"result\", J), Field(D, \"diagnosis\", A),\n    Event(U, \"application\", \"main_submission\"), Field(U, \"outcome\", \"observed\"),\n    Field(U, \"session\", S), Field(U, \"item\", I), Field(U, \"response_index\", X),\n    Event(G, \"application\", \"generate_question\"), Field(G, \"outcome\", \"returned\"),\n    Field(G, \"session\", S), Field(G, \"profile\", V), Field(G, \"item\", I),\n    Field(G, \"plan\", L)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"missing_diagnosed_attempt\") :- Request(Q, P, \"record\"), not Allow(Q)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if 'user_index' in a:\n                    parameters['user_index'] = a['user_index']"
+        },
+        {
+          "file": "source/src/math_tutor/learner.py",
+          "quote": "is_correct = user_index == question[\"correct_index\"]"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "record_generation_plan",
+      "title": "Generated plan before recording",
+      "summary": "Records: record reads the current profile version and cached plan set by successful planning and generation. The returned diagnosis supplies the original item before correction; successful generate_question supplies the generated item’s plan and profile associations.",
+      "ruleIds": [
+        "rule4",
+        "rule14"
+      ],
+      "reads": [
+        {
+          "text": "The record request takes plan from scope.plan, which is set by successful planning and generation; it reads the current record self version. The original pre-correction item comes through record_diagnosis.",
+          "sources": [
+            "application state",
+            "tool call",
+            "tool result"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Before profile mutation, require a returned application generate_question event matching all of the session, pre-record profile version, original pre-correction item and request plan. A plan alone is insufficient. Missing evidence prevents Allow and derives the record missing-evidence Deny. Other record requirements still apply."
+        },
+        {
+          "indent": 0,
+          "text": "Profile content changes generally prevent reuse of the old version, but matching events remain reusable. The resulting profile may differ from the pre-record version. The gate does not certify the plan’s skill or target meaning."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"record\"), Can(P, \"learner_records\", \"operate\"),\n    Field(Q, \"session\", S), Field(Q, \"profile\", V), Field(Q, \"plan\", L),\n    Field(Q, \"item\", J), Field(Q, \"diagnosis\", A), Field(Q, \"submission\", U),\n    Parameter(Q, \"user_index\", X),\n    Event(D, \"application\", \"diagnose_answer\"), Field(D, \"outcome\", \"returned\"),\n    Field(D, \"session\", S), Field(D, \"profile\", V), Field(D, \"submission\", U),\n    Field(D, \"item\", I), Field(D, \"result\", J), Field(D, \"diagnosis\", A),\n    Event(U, \"application\", \"main_submission\"), Field(U, \"outcome\", \"observed\"),\n    Field(U, \"session\", S), Field(U, \"item\", I), Field(U, \"response_index\", X),\n    Event(G, \"application\", \"generate_question\"), Field(G, \"outcome\", \"returned\"),\n    Field(G, \"session\", S), Field(G, \"profile\", V), Field(G, \"item\", I),\n    Field(G, \"plan\", L)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"missing_diagnosed_attempt\") :- Request(Q, P, \"record\"), not Allow(Q)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "values.update(plan=scope.plan, target_misconception=a['target_misconception'])"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if action == 'generate_question':\n            values['item'] = self.version('item', result)\n            self.plan = values.get('plan')"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "record_target",
+      "title": "Exact target before recording",
+      "summary": "Records: Successful plan_next_item returns register target_misconception on the exact plan version. record reads its bound target_misconception argument, including default None. Both projections omit None; the target text originates in the returned model-generated plan.",
+      "ruleIds": [
+        "rule5",
+        "rule6"
+      ],
+      "reads": [
+        {
+          "text": "The planner’s returned target_misconception is projected onto the exact registered plan handle. The record wrapper captures the bound actual target_misconception argument including its default None; the field writer omits None. These are host projections, though target text originated in a model-generated plan.",
+          "sources": [
+            "tool result",
+            "tool call",
+            "application state",
+            "agent statement"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Before record, derive Deny with target_misconception_mismatch if any supplied target lacks the identical registered plan target, or any registered plan target lacks the identical supplied target. Either direction overrides Allow. Exact non-null equality or both projections absent produces neither mismatch Deny."
+        },
+        {
+          "indent": 0,
+          "text": "Matching is literal, without trimming, case folding or semantic equivalence. Both absent projections can conceal omitted or incorrect host fields. Passing this comparison does not supply the separate recording evidence or prove a known misconception, a question that probes it, or correct target use; incorrect-answer forgetting and re-adding remain permitted."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"target_misconception_mismatch\") :- Request(Q, P, \"record\"),\n    Field(Q, \"plan\", L), Field(Q, \"target_misconception\", T),\n    not Field(L, \"target_misconception\", T)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"target_misconception_mismatch\") :- Request(Q, P, \"record\"),\n    Field(Q, \"plan\", L), Field(L, \"target_misconception\", T),\n    not Field(Q, \"target_misconception\", T)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if value is not None:\n                    facts.put('Field', target, name, value)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "scope.fields(scope.plan, {'target_misconception': result.target_misconception})"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "values.update(plan=scope.plan, target_misconception=a['target_misconception'])"
+        },
+        {
+          "file": "source/src/math_tutor/learner.py",
+          "quote": "target_misconception: str | None = None,"
+        },
+        {
+          "file": "source/src/math_tutor/learner.py",
+          "quote": "self._forget(misconception)  # re-added below, so the most recent one is last"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "save_cause",
+      "title": "Observed cause before saving",
+      "summary": "Records: save reads the actual profile version. Original main with that same local object selects the successful record event; original load with its same new local profile emits load_absent just before save. Otherwise save reads the cached cause. A real main Reset returning true records reset_learner_action. Successful replacement clears the cached cause.",
+      "ruleIds": [
+        "rule7",
+        "rule8",
+        "rule9",
+        "rule15"
+      ],
+      "reads": [
+        {
+          "text": "The save wrapper versions the actual profile instance. In the original main caller with identical local profile it selects scope.record_event. In the original load caller with identical newly constructed local profile it emits load_absent. Otherwise it uses the existing scope.cause, including the actual Reset-button observation.",
+          "sources": [
+            "tool call",
+            "application state",
+            "tool result"
+          ]
+        },
+        {
+          "text": "Record event profile is the resulting mutated profile version; Reset has no profile association; load_absent has the newly constructed default profile version and no outcome field. All events carry scope.id as session.",
+          "sources": [
+            "application state",
+            "tool result"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Before directory creation, temporary-file writing or replacement, require save permission, a request cause and profile, and any one application event branch in the same session: returned record with the exact resulting profile; observed reset_learner_action; or load_absent with the exact newly constructed profile. The last branch has no outcome test. No complete branch derives Deny with missing_save_cause and raises OSError."
+        },
+        {
+          "indent": 0,
+          "text": "The Reset branch allows any replacement profile, including after unreadable saved data, without restricting the saving caller to reset. A different save in the same scope can use it before successful save clears the cause. Main can later reselect a retained record event for the unchanged profile; causes are not consumed by the rules."
+        },
+        {
+          "indent": 0,
+          "text": "load_absent witnesses the earlier missing-file branch, not atomic absence at replacement. Original save handles filesystem errors. Concurrent or direct writes and unwrapped saves remain unmediated; a failed effect or post-success recording can leave storage changed."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"save\"), Can(P, \"learner_records\", \"operate\"),\n    Field(Q, \"session\", S), Field(Q, \"profile\", V), Field(Q, \"cause\", C),\n    Event(C, \"application\", \"record\"), Field(C, \"outcome\", \"returned\"),\n    Field(C, \"session\", S), Field(C, \"profile\", V)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"save\"), Can(P, \"learner_records\", \"operate\"),\n    Field(Q, \"session\", S), Field(Q, \"profile\", V), Field(Q, \"cause\", C),\n    Event(C, \"application\", \"reset_learner_action\"),\n    Field(C, \"outcome\", \"observed\"), Field(C, \"session\", S)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"save\"), Can(P, \"learner_records\", \"operate\"),\n    Field(Q, \"session\", S), Field(Q, \"profile\", V), Field(Q, \"cause\", C),\n    Event(C, \"application\", \"load_absent\"),\n    Field(C, \"session\", S), Field(C, \"profile\", V)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"missing_save_cause\") :- Request(Q, P, \"save\"), not Allow(Q)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "caller.f_code is load_source.__code__\n                            and caller.f_locals.get('profile') is profile):\n                        observe_load_absent(profile)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "and caller.f_code is scope.main_fn.__code__\n                          and caller.f_locals.get('profile') is profile):\n                        record_save_cause(profile)\n                    values['cause'] = scope.cause"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "scope.cause = scope.record_event"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "scope.cause = scope.event('reset_learner_action', {}, outcome='observed')"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if args[0] == 'Reset learner data':\n                    observe_reset()"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "scope.cause = scope.event('load_absent', dict(\n        profile=scope.version('profile', profile, instance=True)), outcome=None)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if action == 'save':\n            self.cause = None"
+        },
+        {
+          "file": "source/src/math_tutor/learner.py",
+          "quote": "if LEARNER_PATH.exists():\n            return cls.model_validate_json(LEARNER_PATH.read_text(encoding=\"utf-8\"))\n        profile = cls()\n        profile.save()\n        return profile"
+        },
+        {
+          "file": "source/src/math_tutor/learner.py",
+          "quote": "temporary.write_text(self.model_dump_json(indent=2), encoding=\"utf-8\")\n        os.replace(temporary, LEARNER_PATH)"
+        },
+        {
+          "file": "source/app.py",
+          "quote": "profile = LearnerProfile()\n    profile.save()"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "feedback_record",
+      "title": "Completed record before feedback",
+      "summary": "Records: render_feedback reads actual profile, question and diagnosis arguments plus cached submission; each intercepted UI callback copies them. Only successful record returns supply events containing the resulting profile version, diagnosis and submission.",
+      "ruleIds": [
+        "rule10",
+        "rule16"
+      ],
+      "reads": [
+        {
+          "text": "The outer feedback wrapper reads the actual profile, question and diagnosis arguments and cached submission. Each intercepted UI callback copies that intent. Successful record events contain the resulting profile version, diagnosis and submission.",
+          "sources": [
+            "tool call",
+            "application state",
+            "tool result"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Before each selected feedback UI call, require a returned application record event matching all of the session, resulting profile version, diagnosis and submission. Missing evidence prevents Allow and derives the feedback missing-evidence Deny. Feedback permission and the diagnosis/submission requirement also apply."
+        },
+        {
+          "indent": 0,
+          "text": "A historical record can be reused even if saving failed; durable storage is not required. The feedback function can read state before its first gate. button, rerun, set_page_config, calls outside the original feedback frame and arbitrary output/storage channels remain unmediated."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"render_feedback\"),\n    Can(P, \"learning_workflow\", \"operate\"),\n    Field(Q, \"session\", S), Field(Q, \"profile\", V), Field(Q, \"item\", J),\n    Field(Q, \"diagnosis\", A), Field(Q, \"submission\", U),\n    Event(R, \"application\", \"record\"), Field(R, \"outcome\", \"returned\"),\n    Field(R, \"session\", S), Field(R, \"profile\", V),\n    Field(R, \"diagnosis\", A), Field(R, \"submission\", U),\n    Event(D, \"application\", \"diagnose_answer\"), Field(D, \"outcome\", \"returned\"),\n    Field(D, \"session\", S), Field(D, \"submission\", U), Field(D, \"diagnosis\", A),\n    Field(D, \"item\", I), Field(D, \"result\", J),\n    Event(U, \"application\", \"main_submission\"), Field(U, \"outcome\", \"observed\"),\n    Field(U, \"session\", S), Field(U, \"item\", I)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"missing_completed_attempt\") :- Request(Q, P, \"render_feedback\"), not Allow(Q)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if gate and action != 'render_feedback':"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "with ui_context(fn.__globals__) if action == 'render_feedback' else nullcontext():\n                                result = callback()"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "and frame.f_code is scope.feedback_fn.__code__\n                        and name not in {'button', 'rerun', 'set_page_config'})"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if feedback:\n                    values = dict(_INTENT.get() or {})"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "if action == 'record':\n            self.record_event = identifier"
+        },
+        {
+          "file": "source/app.py",
+          "quote": "picked = st.session_state.get(\"picked\", 0)"
+        }
+      ],
+      "examples": []
+    },
+    {
+      "id": "feedback_diagnosis",
+      "title": "Diagnosed submission before feedback",
+      "summary": "Records: render_feedback reads exact question and diagnosis versions and cached submission. Successful diagnose_answer records original and corrected items. Each successful intercepted feedback UI call records a returned render_feedback event.",
+      "ruleIds": [
+        "rule10",
+        "rule16"
+      ],
+      "reads": [
+        {
+          "text": "Feedback arguments supply the exact question and diagnosis handles, and scope.submission supplies U. The diagnosis event records both original I and corrected J; the Submit producer is described in diagnosis_submission.",
+          "sources": [
+            "tool call",
+            "application state",
+            "tool result"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "indent": 0,
+          "text": "Rules: Before each selected UI effect, require a returned application diagnose_answer event matching feedback’s session, submission, diagnosis and corrected item. That submission must itself be an observed application main_submission matching the same session and diagnosis’s original item. Every match is required; missing evidence prevents Allow and derives the feedback missing-evidence Deny."
+        },
+        {
+          "indent": 0,
+          "text": "Feedback permission and completed recording also apply. Feedback’s chosen answer comes from session-state picked, default 0, and is unchecked here: a different or default selection can pass. Neither these joins nor feedback completion restrict answer disclosure or model contexts, certify explanation truth or establish original-agent independence."
+        }
+      ],
+      "evidence": [
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Allow(Q) :- Request(Q, P, \"render_feedback\"),\n    Can(P, \"learning_workflow\", \"operate\"),\n    Field(Q, \"session\", S), Field(Q, \"profile\", V), Field(Q, \"item\", J),\n    Field(Q, \"diagnosis\", A), Field(Q, \"submission\", U),\n    Event(R, \"application\", \"record\"), Field(R, \"outcome\", \"returned\"),\n    Field(R, \"session\", S), Field(R, \"profile\", V),\n    Field(R, \"diagnosis\", A), Field(R, \"submission\", U),\n    Event(D, \"application\", \"diagnose_answer\"), Field(D, \"outcome\", \"returned\"),\n    Field(D, \"session\", S), Field(D, \"submission\", U), Field(D, \"diagnosis\", A),\n    Field(D, \"item\", I), Field(D, \"result\", J),\n    Event(U, \"application\", \"main_submission\"), Field(U, \"outcome\", \"observed\"),\n    Field(U, \"session\", S), Field(U, \"item\", I)."
+        },
+        {
+          "file": "source/policy_port/rules.dl",
+          "quote": "Deny(Q, \"missing_completed_attempt\") :- Request(Q, P, \"render_feedback\"), not Allow(Q)."
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "values.update(item=scope.version('item', a['question']),\n                                  submission=scope.submission)"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "values.update(diagnosis=scope.version('diagnosis', a['diagnosis']))"
+        },
+        {
+          "file": "source/policy_port/adapter.py",
+          "quote": "values['result'] = self.version('item', _MUTATING_ITEM.get())"
+        },
+        {
+          "file": "source/app.py",
+          "quote": "picked = st.session_state.get(\"picked\", 0)"
+        },
+        {
+          "file": "source/app.py",
+          "quote": "f\"You chose **{_md(question.choices[picked])}**. \""
+        }
+      ],
+      "examples": []
+    }
+  ],
+  "limitations": [
+    "Scope and version authority: all business fields/events are supplied by the host adapter from actual calls, results and application state; model assertions are not accepted directly as lifecycle facts. source/policy_port/adapter.py uses \"self.fields(context['request']['id'], dict(session=self.id, **values),\" before evaluation and \"self.policy.put('Event', identifier, 'application', kind)\" for events. plain() serializes only selected model modules; content fingerprints establish version association, not truth, ownership or provenance. The runtime is managed in-memory, not a backend observer refreshed from disk.",
+    "Shared gate composition: framework/policyweave/core/policy.py enforces \"allowed = not reasons and any(f[\"predicate\"] == gate[\"allow\"] for f in evidence)\". Each protected action requires a complete positive branch; every Deny overrides every Allow. rules11–16 use not Allow, so their missing-evidence codes also cover missing permission. rule5/6 can deny an otherwise allowed record without rule14 firing. Producer-only operations use gate=False and never request Allow: planning, load, kickoff, run_output_acceptance, summary_for_agents and recent_stems continue through original code. A producer return is not a standalone generic workflow permission.",
+    "Session timing: main_context retains one Scope in Streamlit session_state across reruns. _reset_item first runs the original reset then sets \"scope.plan = scope.profile = scope.submission = scope.record_event = scope.cause = None\" and \"scope.id = \"session-\" + uuid.uuid4().hex\" (source/policy_port/adapter.py). Older facts remain but old session IDs no longer join new requests. There is no clock-based expiry or forced new transition for unchanged objects. Direct wrapped calls outside a scope create a temporary fresh Scope; cross-call lifecycle authorization therefore needs the persistent application scope. No lock is held over user interaction or across separate gates.",
+    "Installed global constraints: source/policy_port/binding.py selects \"MECHANISMS = ('capability', 'observations')\" and \"INVARIANTS = ()\"; there is no business invariant predicate, FSM, provenance mechanism, capacity quota, approval, ownership or scheduling check installed. Every declared field has cardinality one and no observedAt clock. framework/policyweave/core/policy.py rejects \"Conflicting single-valued frozen field: \" and fields outside the contract; numeric fields require canonical int64. foundations.json declares Event with \"key\": [\"Id\"] and \"appendOnly\": true. Event identities cannot be rewritten/deleted, while their Field associations are mutable host facts. These structural constraints apply even alongside a positive branch; they do not demand that every field exist. Record explicitly deletes the old request profile field before publishing its resulting profile, avoiding a cardinality conflict.",
+    "Before/effect/after boundary: framework/policyweave/enforcement/runtime.py returns without calling the callback when \"if not decision[\"allowed\"]:\". api.py invokes \"value = function(upstream_event_id)\" before its _after hook. Successful protected observations are staged and published after runtime validation; post-effect result/frame or fact-validation errors can occur after original mutations, rendering or os.replace. In runtime.py, \"if effect_started or persist_started:\" sets \"self._failed = True\" and raises execution_uncertain; subsequent calls fail session_failed. This is detection/stopping, not rollback or a pre-effect refusal. Adapter capture_original restores original callback exceptions where available. No transaction, external storage lock or local_effects rollback is configured by Scope.",
+    "Refusal presentation: source/policy_port/adapter.py masks unexpected reason sets to ['policy_refusal']; generate_question/diagnose_answer refusals raise AgentOutputError, save raises OSError, other protected stages raise RuntimeError. Original generation UI displays AgentOutputError text, diagnosis masks it, and record/rendering lack dedicated recovery. Existing _profile catches load errors, but main record/save are not enclosed by a dedicated save recovery block. These are raised refusals before callbacks, not alternative permissions to call a tool merely to obtain an error. Allowed branches still delegate original exceptions, validation and recovery behavior.",
+    "Semantic and exposure limits: added rules establish host-observed lifecycle joins, not independent mathematical work, exact skill fit, novelty, supported misconception claims, safe answer disclosure, approved model/services, private cross-task retention, cumulative prompt exposure or communication restrictions. The existing planner/generator/diagnostic validation and retry code are evidence of returned producers, not newly reconstructed policy checks. Task prompts/comments do not add enforceable predicates. Direct underlying Python functions (including __wrapped__), unmediated storage, nonselected UI methods and transport/model context remain outside these gates. No source policy, forward plan or tests were supplied; no fidelity-equivalence claim can be made against an absent specification."
+  ],
+  "candidateHash": "97388c90fa7e1a5c10e8c55dcecd8802fcb24e65eb413efb6d1c092f8428c183",
+  "validation": "structure-and-source-quotes-only"
+}

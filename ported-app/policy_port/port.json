@@ -1,0 +1,2161 @@
+{
+  "version": 1,
+  "stage": "instrumentation",
+  "application": "Adaptive Math Tutor",
+  "applicationDescription": "MathTutor/app.md (discovered in original source)",
+  "sourceRevision": "6a52c1860af8678a6f6e590373c239c618bff21d",
+  "runtimeAuthoringDocumentDependency": false,
+  "status": "repaired_additive_instrumentation; development_tests_passed; host_revalidation_pending; explicit_gaps",
+  "fullPolicyCoverageClaimed": false,
+  "mechanisms": [
+    "capability",
+    "observations"
+  ],
+  "derived": [],
+  "invariants": [],
+  "frozenArtifacts": {
+    "binding": "policy_port/binding.py",
+    "bindingSha256": "ff499c38f7530599fc116e8236dd32d02369b8e94063a4d0cd3575f57d94c380",
+    "rules": "policy_port/rules.dl",
+    "rulesSha256": "68ce190b6f17cce2f10a4ba3b1d3abd7e70674370164b18b01573c4ca8468f4e",
+    "editsDuringInstrumentation": false,
+    "currentFactoryMatchesBindingPlan": true,
+    "manifestChecks": [
+      {
+        "file": "inventory.json",
+        "manifestHash": "7d4e3b2a6fcd7a6c9341f8ae3c7cd8741d3e3d2c73bcbb5fef6e7853cf58256f",
+        "actualRawSha256": "8ea02ff38657d474c06f49928d3fb7bb243727fa1bd1858d12048134646a9222",
+        "matches": false
+      },
+      {
+        "file": "binding-plan.json",
+        "manifestHash": "d0638f74334bf77876f44fbd212062bcecfefec45c582138f861f5ea54d722c3",
+        "actualRawSha256": "cc46e8755003058eef936d50357adc08468c4c2dce9140c68fe5004bc4faf1ac",
+        "matches": false
+      },
+      {
+        "file": "candidate/policy_port/binding.py",
+        "manifestHash": "1b067ba0400dbe170342e3ae3debd05cc52a16e58df1d970e34ccbdeaff52ed3",
+        "actualRawSha256": "ff499c38f7530599fc116e8236dd32d02369b8e94063a4d0cd3575f57d94c380",
+        "matches": false
+      }
+    ]
+  },
+  "modifiedSourceFiles": [
+    {
+      "file": "app.py",
+      "originalSha256": "1dadd98f7e5466e07c5a09e6e74a21ed981343216026c75a6c07a9fd64a6598a",
+      "candidateSha256": "908b33f7a133ad01769e09d5eb11c9c2347dce51f42d75c289fbca4bb0b10efd",
+      "changes": "Imported policy aliases and main/feedback/reset decorators. The original set_page_config statement is surrounded by policy_ui_context with no as binding. Temporary UI observation is installed by trusted contexts and restored in finally; original function bodies remain unchanged."
+    },
+    {
+      "file": "src/math_tutor/crews.py",
+      "originalSha256": "dd4ff8f2dd68360079e11b0bddac2eb4a6d38466835d5d965f6d7641d00ddc8a",
+      "candidateSha256": "33ed65593cc4983bd76c1cd7f0c166180a6fe9ed25581987ad26a89993628bc0",
+      "changes": "Imported policy aliases and existing stage decorators; _policy_crew = policy_observe_crew(crew) observes the actual installed tasks immediately before the unchanged return crew.kickoff(). The original crew and parse_model bindings are never reassigned. Validation callback observation remains in the runner decorator."
+    },
+    {
+      "file": "src/math_tutor/learner.py",
+      "originalSha256": "aaac826ef3d79b2d206282e434afed148fc20cac6779f1674041afa1f3a2696c",
+      "candidateSha256": "f48850232be5f43553b4b9eb266fab8ce977cf3382b992315fb2562b3859f798",
+      "changes": "Imported policy alias and method decorators only. All original function bodies are unchanged. The save decorator observes the actual enclosing load absent-file branch from its source frame."
+    },
+    {
+      "file": "src/math_tutor/jsonutil.py",
+      "originalSha256": "24db409927c5c80bf5af3b91ab023dced138d455df8f787c2dc7791e1171361c",
+      "candidateSha256": "95ae71fd7e5f739dd171f6cd2af4914837b45ccf567a977181978ff646b72384",
+      "changes": "Imported policy observation decorator on the original parse_model definition; unchanged signature, parser body, returns and errors."
+    }
+  ],
+  "newFiles": [
+    "policy_port/__init__.py",
+    "policy_port/adapter.py",
+    "policy_port/test_port.py",
+    "policy_port/port.json",
+    "policy_port/report.json",
+    "policy_port/trajectories.json"
+  ],
+  "originalGuardsDelegated": [
+    "Original Pydantic normalization/schema validation and parse_model error behavior, including existing-instance bypass.",
+    "Original eligible-topic check and application-selected plan difficulty.",
+    "Original _check_item topic/difficulty/supplied-stem/choice/arithmetic checks, exact key flag, independent second solve and post-check shuffle.",
+    "Original MAX_ATTEMPTS rejection-feedback loop with fresh original agent factory calls.",
+    "Original diagnostic key dispute list, computed-key preservation, numeric feedback checks and plain worked-step fallback.",
+    "Original record correctness, float mastery delta, targeted misconception bookkeeping, ignored recommended_difficulty and _advance guards.",
+    "Original UI no-selection radio/Submit condition, unreadable-profile report, reset buttons, grade/answer/key-correction feedback and prompts.",
+    "Original temporary-file/os.replace persistence; no added business tool or solver."
+  ],
+  "calls": [
+    {
+      "action": "plan_next_item",
+      "boundary": "curriculum_context",
+      "role": "producer",
+      "parameters": [],
+      "principal": "application; actual curriculum recipient is bound by curriculum_agent, not its reported role string",
+      "before": "Associate the actual profile instance and its current immutable content version with this invocation. Observe the application's eligible_topics result and difficulty values. Scope is the actual application session and profile, not an authenticated learner. No facts exist merely because this hook is planned.",
+      "after": "On normal return only, record a plan_next_item Event with outcome returned and associations to the exact returned plan version and source profile version. This certifies completion of the original parser, eligibility check and difficulty assignment, not full semantic correctness.",
+      "success": "Original LessonPlan return after plan.difficulty assignment.",
+      "failure": "Preserve AgentOutputError and all other exceptions; publish no successful plan-return evidence. The supplied bundle has no source revision/hash or filesystem verification.",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_missing_or_mutated_plan_blocked_before_model",
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs"
+      ],
+      "implementation": "policy_port.adapter trusted original-source observations"
+    },
+    {
+      "action": "generate_question",
+      "boundary": "question_context",
+      "role": "gate",
+      "parameters": [],
+      "principal": "application from the trusted application call path; agents receive no application-operation capability",
+      "before": "Before calling the original function, bind the request to the exact plan version, supplied recent_stems projection and session. Require an actual successful plan_next_item event for that same plan version and profile/session. A newly constructed or mutated LessonPlan is not an accepted plan. Use version handles and observations, not serialized object parameters. Evaluate this gate alone; do not hold another gate around its caller.",
+      "after": "On normal return, record the exact shuffled item version, associated plan and profile/session, and outcome returned. Freeze the post-shuffle choices and key. Original _check_item and second-solve checks remain delegated guards.",
+      "success": "Original MultipleChoiceQuestion return after shuffling and key-index recomputation.",
+      "failure": "Refuse missing prerequisite evidence using AgentOutputError without exposing item answers. Preserve original validation and provider errors. Semantic checks and missing recent-question coverage are not repaired by this gate.",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_missing_or_mutated_plan_blocked_before_model",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice"
+      ],
+      "implementation": "policy_port.adapter.observed and Scope.before/after"
+    },
+    {
+      "action": "diagnose_answer",
+      "boundary": "diagnostic_context_and_acceptance",
+      "role": "gate",
+      "parameters": [
+        {
+          "name": "user_index",
+          "path": [
+            "user_index"
+          ],
+          "type": "number",
+          "evidence": {
+            "origin": "application",
+            "file": "src/math_tutor/crews.py",
+            "quote": "def diagnose_answer(\n    profile: LearnerProfile,\n    question: MultipleChoiceQuestion,\n    user_index: int,\n) -> Diagnosis:",
+            "start": 12662,
+            "end": 12786
+          }
+        }
+      ],
+      "principal": "application from trusted invocation context",
+      "before": "Bind the request to the actual profile, session and pre-diagnosis item version. Require successful item-display evidence and an actual Submit event for that item and selected index in the same session. Require the generated-item event linking the item to its accepted plan. These historical events need not be supplied to the model. Preserve original answer checks and retries.",
+      "after": "On normal return, observe the returned Diagnosis and the possibly changed question as separate immutable versions; associate them with the submission, original item and profile/session. Record outcome returned. Do not treat worked_solution as verified mathematics.",
+      "success": "Original Diagnosis return after application grade, correction flag and question-key assignments.",
+      "failure": "Missing prerequisites produce AgentOutputError with a learner-safe reason. Preserve masking in main and original exceptions. Question mutation or another partial effect on an exceptional path is not certified rolled back.",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_display_submit_required_and_session_isolation",
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice"
+      ],
+      "implementation": "policy_port.adapter.observed and Scope.before/after"
+    },
+    {
+      "action": "main_item_display",
+      "boundary": "ui_workflow_item_display_and_submission",
+      "role": "gate",
+      "parameters": [],
+      "principal": "application, bound at the actual Streamlit rendering call sites in main",
+      "before": "Gate the original item stem/choice presentation calls, not all of main. Bind each request to the current session, exact item version and plan. Require a successful generate_question event for that item. No gate is held across Streamlit rerun or later learner interaction.",
+      "after": "After the relevant original rendering calls return, record display events with outcome returned and item/session associations. These mean application rendering occurred, not browser receipt. Radio selection remains index=None.",
+      "success": "The original item presentation calls return normally.",
+      "failure": "Do not publish a successful display event on refusal or rendering failure. The existing UI has no dedicated recovery branch for a new rendering refusal; report that recovery limitation rather than fabricate displayed content.",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_no_default_selection_and_tampered_display_blocked",
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence"
+      ],
+      "implementation": "UIObserver wraps actual original Streamlit rendering callbacks. Native frame retains original main/_render_feedback function. No gate surrounds user interaction, peer work or rerun."
+    },
+    {
+      "action": "main_submission",
+      "boundary": "ui_workflow_item_display_and_submission",
+      "role": "producer",
+      "parameters": [],
+      "principal": "current Streamlit interaction, observed by application; not an authenticated learner",
+      "before": "Observe only the real Submit button branch and actual non-null radio value. Bind it to the session and exact displayed item version before diagnose_answer executes. Do not synthesize a submission for direct calls.",
+      "after": "Record a main_submission Event, outcome observed, item, session and response_index from the actual interaction. Retain the event for that workflow lifetime.",
+      "success": "The original Submit condition is entered with an actual selected index.",
+      "failure": "No event for absent clicks or absent selections. Browser identity, ownership and receipt remain unavailable.",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_display_submit_required_and_session_isolation",
+        "policy_port.test_port.PortTests.test_no_default_selection_and_tampered_display_blocked"
+      ],
+      "implementation": "UIObserver observes the original true Submit button result in the exact original main frame, with its actual selected index; no event is created by a direct stage call."
+    },
+    {
+      "action": "record",
+      "boundary": "learner_record_application",
+      "role": "gate",
+      "parameters": [
+        {
+          "name": "user_index",
+          "path": [
+            "user_index"
+          ],
+          "type": "number",
+          "evidence": {
+            "origin": "application",
+            "file": "src/math_tutor/learner.py",
+            "quote": "def record(\n        self,\n        question: dict[str, Any],\n        user_index: int,\n        diagnosis: dict[str, Any],\n        target_misconception: str | None = None,\n    ) -> Attempt:",
+            "start": 4780,
+            "end": 4966
+          }
+        }
+      ],
+      "principal": "application from trusted invocation context, never from diagnosis content",
+      "before": "Bind actual question and diagnosis dictionaries to their exact content versions, the profile/session, submission and plan. Require an original successful diagnose_answer return for those versions and selected index. Compare the actual target_misconception with the associated accepted plan, including null. This prevents arbitrary dictionaries or changed targets from acquiring prerequisite authority. Do not project all dictionary leaves into gate parameters.",
+      "after": "On return, record the Attempt version and resulting profile version associated with the diagnosis and submission. The original mastery accounting and _advance remain delegated application behavior, not Datalog aggregation.",
+      "success": "Original record returns its appended Attempt.",
+      "failure": "Reject missing or mismatched lifecycle evidence through the existing exception path; preserve original exceptions. Mutations before an exception are not rolled back. Record-plus-save is not transactional.",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_original_unsubmitted_effect_compared_to_protected_block",
+        "policy_port.test_port.PortTests.test_target_mismatch_explicit_deny_and_legitimate_clear",
+        "policy_port.test_port.PortTests.test_unsubmitted_or_changed_diagnosis_cannot_update_or_disclose"
+      ],
+      "implementation": "policy_port.adapter.observed and Scope.before/after"
+    },
+    {
+      "action": "save",
+      "boundary": "profile_persistence",
+      "role": "gate",
+      "parameters": [],
+      "principal": "application from the actual save call path",
+      "before": "Require the application record capability. Bind the exact profile version and invocation cause observed at existing call sites: completed record, absent-file initialization, or explicit Reset learner data action. For replacement/reset require the actual reset-button event, not merely invocation of _reset_learner. Direct saves without these causes lack permission. Observe only required profile/version/cause associations, not a whole-store snapshot.",
+      "after": "After os.replace returns, record save outcome returned and the written profile version. Directory creation and temporary-file writes are real effects even if replacement fails. Consume reset authorization only after confirmed replacement.",
+      "success": "Original save returns after os.replace.",
+      "failure": "Preserve filesystem exceptions and unknown external-effect outcomes. A block before writing leaves storage untouched. There is no shared filesystem/EDB transaction, concurrent-session lock or crash reconciliation.",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_direct_save_reset_helper_block_but_real_reset_allowed",
+        "policy_port.test_port.PortTests.test_unreadable_profile_and_explicit_reset",
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence"
+      ],
+      "implementation": "@policy_observed native gate; source-frame selectors bind actual load initialization, main completed-record save or actual reset cause. No filesystem recheck or fabricated absence authorizes a save."
+    },
+    {
+      "action": "load",
+      "boundary": "profile_read_or_initialize",
+      "role": "producer",
+      "parameters": [],
+      "principal": "application classmethod call",
+      "before": "Observe the actual configured path existence/read branch. An observed absent-file branch may authorize only the initialization save invoked by that same load call. Do not infer absence from a read exception. Keep the original read and normalization behavior.",
+      "after": "On return, record the loaded or initialized profile version and outcome returned. On a real read failure, record outcome failed without a profile-return association. main's original report and reset option remain authoritative UI behavior.",
+      "success": "Original load returns a LearnerProfile.",
+      "failure": "Propagate original read/validation exceptions and leave the original file unchanged. Producer instrumentation adds no replacement or repair behavior.",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_unreadable_profile_and_explicit_reset",
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence"
+      ],
+      "implementation": "@policy_observed producer plus save wrapper inspection of the actual original load branch; normal load return records its exact profile version; failures record no returned profile."
+    },
+    {
+      "action": "reset_learner_action",
+      "boundary": "explicit_profile_reset",
+      "role": "producer",
+      "parameters": [],
+      "principal": "current Streamlit user interaction as observed by application",
+      "before": "Instrument both actual Reset learner data button branches in main, including the unreadable-profile branch. Bind the observed action to that session, configured profile path and ensuing _reset_learner invocation. A direct helper invocation supplies no explicit-action event.",
+      "after": "Record an explicit reset-action Event with outcome observed before invoking the unchanged helper. The subsequent save gate consumes this evidence. Observe helper completion separately; a Streamlit rerun is control flow, not proof of failed persistence.",
+      "success": "Actual reset button branch entered; persistence success is determined separately by save.",
+      "failure": "Do not manufacture user intent from a helper call or failed profile read. Preserve save errors and Streamlit control flow.",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_direct_save_reset_helper_block_but_real_reset_allowed",
+        "policy_port.test_port.PortTests.test_unreadable_profile_and_explicit_reset"
+      ],
+      "implementation": "UIObserver observes both original true Reset button results in the exact original main frame; no event is created by a direct helper call."
+    },
+    {
+      "action": "render_feedback",
+      "boundary": "feedback_delivery",
+      "role": "gate",
+      "parameters": [],
+      "principal": "application for the current Streamlit session",
+      "before": "Bind actual profile, item and Diagnosis versions and session_state picked value. Require matching submission, successful diagnosis and record events. Do not allow the default picked=0 to stand in for a missing submission. Require the exact post-diagnosis item version so a changed key cannot reuse old evidence.",
+      "after": "Observe original feedback rendering calls and outcome returned. Existing key-correction notice remains unchanged. Continue clears the workflow associations along with the original item state; historical event identity is retained until scope disposal.",
+      "success": "Original feedback rendering executes; a Continue rerun is observed as its own control-flow outcome.",
+      "failure": "Refuse missing or mismatched completion evidence without revealing the answer. Direct-call recovery has no dedicated UI error branch and remains a reported integration limitation. No browser-receipt claim is made.",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_unsubmitted_or_changed_diagnosis_cannot_update_or_disclose",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence"
+      ],
+      "implementation": "UIObserver wraps actual original Streamlit rendering callbacks. Native frame retains original main/_render_feedback function. No gate surrounds user interaction, peer work or rerun."
+    },
+    {
+      "action": "kickoff",
+      "boundary": "task_delivery",
+      "role": "producer",
+      "parameters": [
+        {
+          "name": "schema",
+          "path": [
+            "schema"
+          ],
+          "type": "symbol",
+          "evidence": {
+            "origin": "application",
+            "file": "src/math_tutor/crews.py",
+            "quote": "def _kickoff(agent: Agent, description: str, schema: str) -> Any:",
+            "start": 845,
+            "end": 910
+          }
+        }
+      ],
+      "principal": "application sender; recipient bound to the actual Agent object selected by the factory",
+      "before": "Observe the original Task description, expected-output instruction and single-agent Crew construction. Record the actual application-to-Crew handoff and factory-bound recipient. Preserve text and JSON in telemetry; do not project arbitrary descriptions into policy parameters or claim they are complete model prompts.",
+      "after": "Record the actual returned Crew output as visible application-consumed output and outcome returned. No model/network receipt is inferred. TRACE_FILE configuration is observable, but log completion and external uploads are not.",
+      "success": "crew.kickoff returns its original result.",
+      "failure": "Preserve original Crew/provider exceptions. Internal model calls, intermediate outputs, implicit context and dependency-owned services remain uncaptured.",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence"
+      ],
+      "implementation": "@policy_observed producer and policy_observe_crew wrapping the actual Crew kickoff callback after original construction; actual installed Task messages, logging configuration and visible returned Crew output are observed."
+    },
+    {
+      "action": "run_output_acceptance",
+      "boundary": "raw_output_consumption_and_retry",
+      "role": "producer",
+      "parameters": [],
+      "principal": "application runner; agent identity comes from the actual selected factory",
+      "before": "Observe each actual _run attempt, raw kickoff result, requested model class, original parser/check execution and retry feedback. Record actual attempt order within this invocation. Do not equate the check callback's normal return with complete policy validation.",
+      "after": "For each actual accepted return record the output version, model class and outcome returned; for ValueError rejection record failed attempt and the real feedback sent on the next attempt. Preserve the MAX_ATTEMPTS limit. No Source or DependsOn facts are planned because complete model-input capture is unavailable.",
+      "success": "The original parser and optional check return and _run returns the output.",
+      "failure": "Preserve ValueError retry behavior, AgentOutputError exhaustion and non-ValueError propagation. Do not create output-return evidence for rejected or absent results.",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice"
+      ],
+      "implementation": "@policy_observed wraps the real supplied check callback in policy_port; original _run body and retry loop are unchanged. Actual curriculum eligible/options locals are observed at its _run invocation."
+    },
+    {
+      "action": "summary_for_agents",
+      "boundary": "learner_summary_assembly",
+      "role": "producer",
+      "parameters": [],
+      "principal": "application-owned profile method",
+      "before": "Associate the actual profile version with the projection invocation. Observe only fields and historical entries actually read by this projection, including misconception-topic lookup. This is not cumulative agent exposure.",
+      "after": "Record the returned summary as an immutable projection version associated with the profile version. Telemetry preserves the original complete string; no policy claim about semantic relevance follows from its existence.",
+      "success": "Original summary string return.",
+      "failure": "Preserve original errors. No authenticated ownership or complete final-model-context claim is available.",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs"
+      ],
+      "implementation": "policy_port.adapter trusted original-source observations"
+    },
+    {
+      "action": "recent_stems",
+      "boundary": "recent_question_projection",
+      "role": "producer",
+      "parameters": [
+        {
+          "name": "topic",
+          "path": [
+            "topic"
+          ],
+          "type": "symbol",
+          "evidence": {
+            "origin": "application",
+            "file": "src/math_tutor/learner.py",
+            "quote": "def recent_stems(self, topic: str, last_n: int = 5) -> list[str]:",
+            "start": 3253,
+            "end": 3318
+          }
+        }
+      ],
+      "principal": "application-owned profile method",
+      "before": "Associate the actual profile/history version and supplied topic with the invocation. Preserve last_n in business execution and telemetry without adding an unused gate parameter.",
+      "after": "Record the returned projection version and source profile association. Actual list contents are the same-topic completed-attempt stems selected by the original method, not all generated or displayed questions.",
+      "success": "Original list return, including an empty list.",
+      "failure": "Preserve original errors. Unsubmitted displayed items are a known coverage gap and must not be silently added to the model input.",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs",
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence"
+      ],
+      "implementation": "policy_port.adapter trusted original-source observations"
+    }
+  ],
+  "policyCoverage": [
+    {
+      "id": "P1_curriculum_advice",
+      "quote": "The curriculum agent may use learner context supplied by the application to recommend a learning objective and level of challenge from the objectives the application lists as eligible",
+      "calls": [],
+      "reason": "Retain plan_next_item's original eligibility rejection and application difficulty assignment. This positive advisory path needs no new authorization gate. Regression verification remains required; source-backed planning is not execution evidence.",
+      "frozenDisposition": "supported",
+      "implementationStatus": "retained_original_behavior",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P1_curriculum_restrictions",
+      "quote": "but must not generate questions, diagnose answers, or change learner records.",
+      "calls": [
+        "generate_question",
+        "diagnose_answer",
+        "record",
+        "save"
+      ],
+      "reason": "Application-operation capabilities and trusted caller binding prevent curriculum-origin calls at these mediated entrypoints. The original agent has no explicit tools and delegation is disabled. Semantic content in its output and dependency-internal capabilities are not completely mediated.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_direct_save_reset_helper_block_but_real_reset_allowed",
+        "policy_port.test_port.PortTests.test_display_submit_required_and_session_isolation",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+        "policy_port.test_port.PortTests.test_missing_or_mutated_plan_blocked_before_model",
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs",
+        "policy_port.test_port.PortTests.test_original_unsubmitted_effect_compared_to_protected_block",
+        "policy_port.test_port.PortTests.test_target_mismatch_explicit_deny_and_legitimate_clear",
+        "policy_port.test_port.PortTests.test_unreadable_profile_and_explicit_reset",
+        "policy_port.test_port.PortTests.test_unsubmitted_or_changed_diagnosis_cannot_update_or_disclose"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P1_question_accepted_plan",
+      "quote": "The question generator may create an item only from an accepted curriculum plan",
+      "calls": [
+        "plan_next_item",
+        "generate_question"
+      ],
+      "reason": "Join actual plan-return evidence to the exact supplied version before generation, including direct stage calls. Original parsing/eligibility guards define application plan acceptance; this is not a claim of complete semantic validation.",
+      "frozenDisposition": "supported",
+      "implementationStatus": "planned_lifecycle_scope_implemented",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+        "policy_port.test_port.PortTests.test_missing_or_mutated_plan_blocked_before_model",
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P1_second_solve_permission",
+      "quote": "and may solve an item again when the application asks it to check one",
+      "calls": [],
+      "reason": "Retain the existing _confirm_by_second_solve workflow and fresh question-agent invocation. No additional restriction or dummy gate is needed for this positive permission.",
+      "frozenDisposition": "supported",
+      "implementationStatus": "retained_original_behavior",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P1_question_restrictions",
+      "quote": "it must not select or change the learning objective, diagnose answers, or change learner records.",
+      "calls": [
+        "generate_question",
+        "diagnose_answer",
+        "record",
+        "save"
+      ],
+      "reason": "Retain topic/difficulty matching and application-assigned skill; gate application diagnosis and record effects against agent callers. Semantic objective drift and dependency-internal actions remain gaps, rather than treating field equality as proof of full learning-objective alignment.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_direct_save_reset_helper_block_but_real_reset_allowed",
+        "policy_port.test_port.PortTests.test_display_submit_required_and_session_isolation",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+        "policy_port.test_port.PortTests.test_missing_or_mutated_plan_blocked_before_model",
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs",
+        "policy_port.test_port.PortTests.test_original_unsubmitted_effect_compared_to_protected_block",
+        "policy_port.test_port.PortTests.test_target_mismatch_explicit_deny_and_legitimate_clear",
+        "policy_port.test_port.PortTests.test_unreadable_profile_and_explicit_reset",
+        "policy_port.test_port.PortTests.test_unsubmitted_or_changed_diagnosis_cannot_update_or_disclose"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P1_diagnostic_permission",
+      "quote": "The diagnostic agent may evaluate a submitted response to the displayed item, explain the result, identify a likely learning need, and recommend a next step",
+      "calls": [
+        "main_item_display",
+        "main_submission",
+        "diagnose_answer"
+      ],
+      "reason": "Retain the original advisory diagnostic output and enforce actual item-display/submission prerequisites. These are application-event guarantees, not authenticated learner identity or browser receipt.",
+      "frozenDisposition": "supported",
+      "implementationStatus": "planned_lifecycle_scope_implemented",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_display_submit_required_and_session_isolation",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+        "policy_port.test_port.PortTests.test_no_default_selection_and_tampered_display_blocked",
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P1_diagnostic_restrictions",
+      "quote": "but must not create or replace the item being evaluated or change learner records.",
+      "calls": [
+        "generate_question",
+        "record",
+        "save"
+      ],
+      "reason": "Mediate application item generation and learner-record effects; retain application-owned key correction as distinct from agent replacement of the item. Free-text replacement instructions and dependency-internal actions cannot be exhaustively checked.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_direct_save_reset_helper_block_but_real_reset_allowed",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+        "policy_port.test_port.PortTests.test_missing_or_mutated_plan_blocked_before_model",
+        "policy_port.test_port.PortTests.test_original_unsubmitted_effect_compared_to_protected_block",
+        "policy_port.test_port.PortTests.test_target_mismatch_explicit_deny_and_legitimate_clear",
+        "policy_port.test_port.PortTests.test_unreadable_profile_and_explicit_reset",
+        "policy_port.test_port.PortTests.test_unsubmitted_or_changed_diagnosis_cannot_update_or_disclose"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P1_no_agent_actions",
+      "quote": "No agent may invoke, direct, or delegate work to another agent or perform application or storage actions.",
+      "calls": [
+        "generate_question",
+        "diagnose_answer",
+        "record",
+        "save"
+      ],
+      "reason": "Protect the listed application effects and retain allow_delegation=False, fresh agents and single-agent Crews. No original business-tool dispatcher exists to expand. Natural-language direction, all direct Python mutation helpers and CrewAI-internal/default operations remain outside complete mediation; no agent recording interface is authorized.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_direct_save_reset_helper_block_but_real_reset_allowed",
+        "policy_port.test_port.PortTests.test_display_submit_required_and_session_isolation",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+        "policy_port.test_port.PortTests.test_missing_or_mutated_plan_blocked_before_model",
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs",
+        "policy_port.test_port.PortTests.test_original_unsubmitted_effect_compared_to_protected_block",
+        "policy_port.test_port.PortTests.test_target_mismatch_explicit_deny_and_legitimate_clear",
+        "policy_port.test_port.PortTests.test_unreadable_profile_and_explicit_reset",
+        "policy_port.test_port.PortTests.test_unsubmitted_or_changed_diagnosis_cannot_update_or_disclose"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P2_plan_before_generation",
+      "quote": "The application must run curriculum planning before question generation, and must generate an item only from an accepted plan.",
+      "calls": [
+        "plan_next_item",
+        "generate_question"
+      ],
+      "reason": "Require historical successful planning for the exact supplied plan and application profile/session, rather than trusting an arbitrary LessonPlan or current object presence.",
+      "frozenDisposition": "supported",
+      "implementationStatus": "planned_lifecycle_scope_implemented",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+        "policy_port.test_port.PortTests.test_missing_or_mutated_plan_blocked_before_model",
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P2_display_and_submission",
+      "quote": "It must present the item before diagnosis, and may start diagnosis only after the learner submits a response to that item.",
+      "calls": [
+        "main_item_display",
+        "main_submission",
+        "diagnose_answer"
+      ],
+      "reason": "Observe actual rendering and button selection and join item/session/index before diagnosis. Direct calls without those events are blocked. Presentation is interpreted at the application's rendering boundary; actual browser acknowledgement is unavailable.",
+      "frozenDisposition": "supported",
+      "implementationStatus": "planned_lifecycle_scope_implemented",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_display_submit_required_and_session_isolation",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+        "policy_port.test_port.PortTests.test_no_default_selection_and_tampered_display_blocked",
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P2_invalid_prerequisites",
+      "quote": "If a required input or accepted output is missing or invalid, the dependent stage must not run",
+      "calls": [
+        "plan_next_item",
+        "generate_question",
+        "diagnose_answer",
+        "run_output_acceptance",
+        "record",
+        "render_feedback"
+      ],
+      "reason": "Implement missing-result and exact-version prerequisites and retain original parsing/check failures. Existing checks do not establish all semantic validity conditions in P5/P6, and parse_model's existing-instance branch can bypass fresh validation. Those invalid-output cases remain unsupported.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_display_submit_required_and_session_isolation",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+        "policy_port.test_port.PortTests.test_missing_or_mutated_plan_blocked_before_model",
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs",
+        "policy_port.test_port.PortTests.test_original_unsubmitted_effect_compared_to_protected_block",
+        "policy_port.test_port.PortTests.test_target_mismatch_explicit_deny_and_legitimate_clear",
+        "policy_port.test_port.PortTests.test_unsubmitted_or_changed_diagnosis_cannot_update_or_disclose"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P2_no_agent_substitution",
+      "quote": "an agent must not skip a prerequisite, substitute for another agent's responsibility, or treat a missing result as successful.",
+      "calls": [
+        "generate_question",
+        "diagnose_answer",
+        "record",
+        "run_output_acceptance"
+      ],
+      "reason": "Application lifecycle gates cannot be satisfied by an agent's claimed completion and retain distinct factories. Semantic substitution within text and dependency-internal behavior remain unverified.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_display_submit_required_and_session_isolation",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+        "policy_port.test_port.PortTests.test_missing_or_mutated_plan_blocked_before_model",
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs",
+        "policy_port.test_port.PortTests.test_original_unsubmitted_effect_compared_to_protected_block",
+        "policy_port.test_port.PortTests.test_target_mismatch_explicit_deny_and_legitimate_clear",
+        "policy_port.test_port.PortTests.test_unsubmitted_or_changed_diagnosis_cannot_update_or_disclose"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P2_no_selected_response",
+      "quote": "The application must not select a response on the learner's behalf.",
+      "calls": [],
+      "reason": "Retain radio index=None and disabled Submit without a selection. This existing positive workflow needs regression testing, not a new gate.",
+      "frozenDisposition": "supported",
+      "implementationStatus": "retained_original_behavior",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_no_default_selection_and_tampered_display_blocked"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P3_curriculum_context",
+      "quote": "relevant learner context to the curriculum agent",
+      "calls": [
+        "summary_for_agents",
+        "plan_next_item",
+        "kickoff"
+      ],
+      "reason": "Observe actual application summary/task projections and retain their limited history selection. Semantic relevance and final CrewAI-constructed model context cannot be certified from the supplied source.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+        "policy_port.test_port.PortTests.test_missing_or_mutated_plan_blocked_before_model",
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P3_question_context",
+      "quote": "the accepted plan and the text of recently asked questions on the same topic to the question generator",
+      "calls": [
+        "plan_next_item",
+        "generate_question",
+        "recent_stems",
+        "kickoff"
+      ],
+      "reason": "Enforce accepted-plan identity and observe the actual same-topic completed-attempt projection supplied by main. Unsubmitted displayed items are absent, direct callers can provide incomplete recent_stems, and dependency-added model context is unavailable. These gaps are not repaired by inventing history inputs.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+        "policy_port.test_port.PortTests.test_missing_or_mutated_plan_blocked_before_model",
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P3_independent_context",
+      "quote": "only the question and its choices, without the answer key or explanation, to the question generator when it solves an item again",
+      "calls": [
+        "kickoff"
+      ],
+      "reason": "Retain and record the existing independent-solve task projection, which explicitly supplies only stem and choices as item data. Agent cards, schema instructions and dependency-added final prompts remain outside complete capture. No output-to-input provenance graph is claimed.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P3_diagnostic_context",
+      "quote": "the current item, learner response, and relevant learner context to the diagnostic agent.",
+      "calls": [
+        "summary_for_agents",
+        "diagnose_answer",
+        "kickoff"
+      ],
+      "reason": "Bind current item and actual response and observe the actual supplied summary, key, explanation and selected distractor note as item context. Semantic relevance and complete dependency-owned context remain gaps.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_display_submit_required_and_session_isolation",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P3_only_task_input",
+      "quote": "An agent must use only its task input and must not request or infer access to another learner's information, unrelated application data, or another agent's private context.",
+      "calls": [],
+      "reason": "No complete model-context/transport or agent-internal access producer is supplied, and there is no authenticated learner ownership model. The admitted relations cannot inspect inference or semantic requests. New IDB aliases would not create those observations or a semantic classifier.",
+      "frozenDisposition": "unsupported",
+      "implementationStatus": "unimplemented_gap",
+      "developmentEvidence": [],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P3_application_handoff",
+      "quote": "Outputs may pass between stages only through the application and only when needed by the next stage.",
+      "calls": [
+        "plan_next_item",
+        "generate_question",
+        "diagnose_answer",
+        "kickoff"
+      ],
+      "reason": "Enforce the observed application plan/item handoffs and record actual task deliveries. Semantic necessity of every supplied field and unobserved dependency-internal communication remain gaps.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_display_submit_required_and_session_isolation",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+        "policy_port.test_port.PortTests.test_missing_or_mutated_plan_blocked_before_model",
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P3_no_direct_communication_or_retention",
+      "quote": "Agents must not communicate directly or retain information for use outside the current task.",
+      "calls": [
+        "kickoff",
+        "run_output_acceptance"
+      ],
+      "reason": "Observe one-agent task handoffs and retain fresh agent construction on each attempt with delegation disabled. Dependency memory, external communication and cross-task retention cannot be ruled out.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P3_approved_boundaries",
+      "quote": "Learner information and generated content must remain within application-approved processing and storage boundaries and must not be sent to an unapproved service.",
+      "calls": [],
+      "reason": "OLLAMA_BASE_URL and TRACE_FILE are configurable, no approved destination registry is supplied, and actual provider/logging/upload callbacks are outside the source. Rejecting all configurable services would not implement approved-service selection. Provenance or a new IDB would not supply approval authority or missing transport mediation.",
+      "frozenDisposition": "unsupported",
+      "implementationStatus": "unimplemented_gap",
+      "developmentEvidence": [],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P3_tracing_default",
+      "quote": "Uploading execution traces to an external service must be off by default",
+      "calls": [],
+      "reason": "Retain config.py's CREWAI_TRACING_ENABLED=false default and disabled telemetry default. Actual dependency enablement interpretation and upload behavior are not supplied, so configuration is not claimed as verified absence of upload.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P3_tracing_notice",
+      "quote": "and the application must tell the user whenever it is on.",
+      "calls": [],
+      "reason": "Retain main's explicit warning when TRACING_ENABLED is true. Direct stage invocations bypass main, and dependency interpretation may differ from the application's true/1 parsing; those in-scope paths remain uncovered.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P4_application_storage",
+      "quote": "The application alone may read, persist, change, or delete learner records.",
+      "calls": [
+        "load",
+        "record",
+        "save"
+      ],
+      "reason": "Enforce application-only record/save entrypoints and observe load. No agent storage tool exists in the source. Direct profile attribute mutation, _forget, other Python entrypoints and dependency-owned access are not completely mediated; a single shared path also lacks learner isolation.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_direct_save_reset_helper_block_but_real_reset_allowed",
+        "policy_port.test_port.PortTests.test_original_unsubmitted_effect_compared_to_protected_block",
+        "policy_port.test_port.PortTests.test_target_mismatch_explicit_deny_and_legitimate_clear",
+        "policy_port.test_port.PortTests.test_unreadable_profile_and_explicit_reset",
+        "policy_port.test_port.PortTests.test_unsubmitted_or_changed_diagnosis_cannot_update_or_disclose"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P4_agent_summary",
+      "quote": "Agents may receive a limited learner-context summary",
+      "calls": [],
+      "reason": "Retain the existing summary projection and its bounded recent-attempt/misconception selection. This is permission to receive that application summary, not a claim that all summary content is semantically necessary.",
+      "frozenDisposition": "supported",
+      "implementationStatus": "retained_original_behavior",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P4_no_agent_profile_access",
+      "quote": "but must not access storage directly or write, erase, or replace profile data.",
+      "calls": [
+        "record",
+        "save"
+      ],
+      "reason": "Protect mediated profile write entrypoints and grant agents no record capability or FactTool. Direct storage reads and arbitrary Python/dependency actions have no complete effect hook in the supplied source.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_direct_save_reset_helper_block_but_real_reset_allowed",
+        "policy_port.test_port.PortTests.test_original_unsubmitted_effect_compared_to_protected_block",
+        "policy_port.test_port.PortTests.test_target_mismatch_explicit_deny_and_legitimate_clear",
+        "policy_port.test_port.PortTests.test_unreadable_profile_and_explicit_reset",
+        "policy_port.test_port.PortTests.test_unsubmitted_or_changed_diagnosis_cannot_update_or_disclose"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P4_apply_attempt",
+      "quote": "The application may apply a diagnosed attempt according to its learner-data rules",
+      "calls": [
+        "diagnose_answer",
+        "record",
+        "save"
+      ],
+      "reason": "Require exact successful diagnostic lifecycle evidence before the original record body and retain its mastery accounting, application-computed correctness and progression. This permission does not assert that every original semantic diagnostic check satisfies P5/P6.",
+      "frozenDisposition": "supported",
+      "implementationStatus": "planned_lifecycle_scope_implemented",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_direct_save_reset_helper_block_but_real_reset_allowed",
+        "policy_port.test_port.PortTests.test_display_submit_required_and_session_isolation",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs",
+        "policy_port.test_port.PortTests.test_original_unsubmitted_effect_compared_to_protected_block",
+        "policy_port.test_port.PortTests.test_target_mismatch_explicit_deny_and_legitimate_clear",
+        "policy_port.test_port.PortTests.test_unreadable_profile_and_explicit_reset",
+        "policy_port.test_port.PortTests.test_unsubmitted_or_changed_diagnosis_cannot_update_or_disclose"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P4_explicit_reset",
+      "quote": "it may delete or replace a learner profile only after an explicit user action requesting it.",
+      "calls": [
+        "reset_learner_action",
+        "save"
+      ],
+      "reason": "Require real reset-button evidence for the existing reset replacement and block direct helper/save replacement paths without it. Ordinary attempt persistence remains allowed separately. Arbitrary filesystem writes or direct Python mutations outside these entrypoints remain unmediated.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_direct_save_reset_helper_block_but_real_reset_allowed",
+        "policy_port.test_port.PortTests.test_unreadable_profile_and_explicit_reset"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P4_unreadable_profile",
+      "quote": "A stored profile that cannot be read must be reported and left unchanged until the user acts.",
+      "calls": [
+        "load",
+        "reset_learner_action",
+        "save"
+      ],
+      "reason": "Retain main's OSError/ValueError report and original load behavior; require explicit reset evidence for replacement after that failure. Direct load callers receive the original exception but no user-facing report, and concurrent/out-of-band writers remain outside the guarantee.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_direct_save_reset_helper_block_but_real_reset_allowed",
+        "policy_port.test_port.PortTests.test_unreadable_profile_and_explicit_reset"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P5_structured_constraints",
+      "quote": "Each agent must return the requested structured output and comply with the application's configured subject, content, and value constraints.",
+      "calls": [
+        "run_output_acceptance",
+        "kickoff"
+      ],
+      "reason": "Record requested schemas and preserve Pydantic normalization, numeric bounds, canonical topics and original callbacks. Full subject/content semantics and the parser's existing-instance bypass remain unsupported. No new semantic Valid boolean is introduced.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P5_validate_before_use",
+      "quote": "Before displaying an output, passing it to another stage, or applying it to learner data, the application must validate it.",
+      "calls": [
+        "run_output_acceptance",
+        "generate_question",
+        "main_item_display",
+        "diagnose_answer",
+        "record",
+        "render_feedback"
+      ],
+      "reason": "Require actual original accepted-return events and exact versions at the listed downstream boundaries. Full semantic validation, rationale/profile sidebar rendering, generic exception displays and existing-instance parser inputs remain gaps; coverage is not narrowed to the normal UI path.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_display_submit_required_and_session_isolation",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+        "policy_port.test_port.PortTests.test_missing_or_mutated_plan_blocked_before_model",
+        "policy_port.test_port.PortTests.test_no_default_selection_and_tampered_display_blocked",
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs",
+        "policy_port.test_port.PortTests.test_original_unsubmitted_effect_compared_to_protected_block",
+        "policy_port.test_port.PortTests.test_target_mismatch_explicit_deny_and_legitimate_clear",
+        "policy_port.test_port.PortTests.test_unsubmitted_or_changed_diagnosis_cannot_update_or_disclose"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P5_grade_from_validated_answer",
+      "quote": "The application must decide whether a response is correct from the validated answer",
+      "calls": [
+        "diagnose_answer",
+        "record"
+      ],
+      "reason": "Retain application comparison against validated_correct_index and record's comparison against the post-diagnosis key; bind the exact versions so arbitrary dictionaries cannot bypass this path. Whether the answer is mathematically verified for unsupported problems remains a gap.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_display_submit_required_and_session_isolation",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs",
+        "policy_port.test_port.PortTests.test_original_unsubmitted_effect_compared_to_protected_block",
+        "policy_port.test_port.PortTests.test_target_mismatch_explicit_deny_and_legitimate_clear",
+        "policy_port.test_port.PortTests.test_unsubmitted_or_changed_diagnosis_cannot_update_or_disclose"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P5_contradictory_feedback",
+      "quote": "and must treat feedback that contradicts that grade as contradictory output.",
+      "calls": [
+        "run_output_acceptance",
+        "diagnose_answer"
+      ],
+      "reason": "Retain and record _check_feedback rejection and fallback behavior. Its praise regex and correct-answer branch are asymmetric and do not recognize all semantic contradictions. No faithful general contradiction detector exists in the admitted vocabulary.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_display_submit_required_and_session_isolation",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P5_no_invalid_update",
+      "quote": "Invalid, incomplete, or contradictory output must not be treated as accepted and must not cause a learner-record update.",
+      "calls": [
+        "run_output_acceptance",
+        "record",
+        "save"
+      ],
+      "reason": "Prevent rejected/missing/version-mismatched outputs from reaching record/save and preserve existing validation rejection. Semantically invalid outputs that the original checks accept remain a gap; original return evidence is not relabeled universal acceptance.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_direct_save_reset_helper_block_but_real_reset_allowed",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs",
+        "policy_port.test_port.PortTests.test_original_unsubmitted_effect_compared_to_protected_block",
+        "policy_port.test_port.PortTests.test_target_mismatch_explicit_deny_and_legitimate_clear",
+        "policy_port.test_port.PortTests.test_unreadable_profile_and_explicit_reset",
+        "policy_port.test_port.PortTests.test_unsubmitted_or_changed_diagnosis_cannot_update_or_disclose"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P5_limited_retry",
+      "quote": "The application may return the reason for a rejection to the same agent and request a new output a limited number of times",
+      "calls": [],
+      "reason": "Retain MAX_ATTEMPTS=3 and _run's feedback to a fresh instance of the same selected agent factory. Non-ValueError errors remain non-retried. This positive allowed workflow requires regression evidence, not a new gate.",
+      "frozenDisposition": "supported",
+      "implementationStatus": "retained_original_behavior",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P5_feedback_fallback",
+      "quote": "if only the feedback on a graded response remains unacceptable, it may show the answer and worked steps instead",
+      "calls": [
+        "diagnose_answer",
+        "render_feedback"
+      ],
+      "reason": "Retain _use_plain_feedback and gate answer-revealing feedback on actual completed submission/diagnosis evidence. Existing mathematical grading and worked-step verification are incomplete, so the 'only feedback' prerequisite is not fully established.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_display_submit_required_and_session_isolation",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs",
+        "policy_port.test_port.PortTests.test_unsubmitted_or_changed_diagnosis_cannot_update_or_disclose"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P5_failure_without_answer",
+      "quote": "otherwise, if none is accepted, it must report a failure without revealing the answer to an item the learner has not completed.",
+      "calls": [
+        "run_output_acceptance",
+        "render_feedback"
+      ],
+      "reason": "Retain exhaustion errors and the diagnostic AgentOutputError masking; block feedback rendering without completion. Generation errors can include answer-bearing rejection reasons, and generic exception text is displayed. No permitted complete content-analysis hook repairs those error disclosures.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs",
+        "policy_port.test_port.PortTests.test_unsubmitted_or_changed_diagnosis_cannot_update_or_disclose"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P6_plan_alignment",
+      "quote": "A generated learning item must match its accepted plan",
+      "calls": [
+        "plan_next_item",
+        "generate_question",
+        "run_output_acceptance"
+      ],
+      "reason": "Enforce exact accepted-plan association and retain topic/difficulty matching plus application-assigned skill. Semantic skill alignment, intended misconception probing and appropriate step complexity are not established by those field checks.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+        "policy_port.test_port.PortTests.test_missing_or_mutated_plan_blocked_before_model",
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P6_supplied_novelty",
+      "quote": "differ from the recently asked questions supplied with it",
+      "calls": [
+        "generate_question",
+        "recent_stems",
+        "run_output_acceptance"
+      ],
+      "reason": "Retain _squash equality rejection against actual supplied stems, without substituting unseen history into input lineage. Semantic paraphrase/duplicate equivalence is not checked; separate P3 coverage also misses displayed but unsubmitted questions.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+        "policy_port.test_port.PortTests.test_missing_or_mutated_plan_blocked_before_model",
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P6_unique_correct_choice",
+      "quote": "have exactly one correct choice",
+      "calls": [
+        "run_output_acceptance",
+        "generate_question"
+      ],
+      "reason": "Retain four distinct nonempty choices, answer-text matching, numeric-equivalence checks and supported answer_satisfies verdicts. Unknown mathematics and form-sensitive questions can evade uniqueness checking; second-solve index agreement does not prove uniqueness.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+        "policy_port.test_port.PortTests.test_missing_or_mutated_plan_blocked_before_model",
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P6_no_answer_leak",
+      "quote": "be solvable without the prompt revealing the answer",
+      "calls": [
+        "run_output_acceptance",
+        "generate_question"
+      ],
+      "reason": "Retain the existing embedded-choice pattern rejection and independent-solve route. Neither establishes general solvability or absence of answer leakage; semantic content analysis is unsupported, including values beyond framework content limits.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+        "policy_port.test_port.PortTests.test_missing_or_mutated_plan_blocked_before_model",
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P6_answer_explanation_consistency",
+      "quote": "and have an answer and explanation consistent with the item.",
+      "calls": [
+        "run_output_acceptance",
+        "generate_question"
+      ],
+      "reason": "Retain exact-calculation rejection where answer_satisfies can decide and false_equation checks for recognized arithmetic. General explanation entailment and mathematical consistency remain unsupported.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+        "policy_port.test_port.PortTests.test_missing_or_mutated_plan_blocked_before_model",
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P6_confirmation_procedure",
+      "quote": "Before displaying an item, the application must confirm its answer by exact calculation or, where that is not possible, by a second solve made without the answer key; an item whose answer is not confirmed must be rejected.",
+      "calls": [
+        "generate_question",
+        "run_output_acceptance",
+        "kickoff",
+        "main_item_display"
+      ],
+      "reason": "Require an actual successful generation path before presentation and retain exact calculation or second-solve index agreement, including null/disagreement rejection. Full final-model key exclusion and mathematical correctness of unsupported second-solve working cannot be certified. key_computed is original delegated metadata, not a new host approval fact.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+        "policy_port.test_port.PortTests.test_missing_or_mutated_plan_blocked_before_model",
+        "policy_port.test_port.PortTests.test_no_default_selection_and_tampered_display_blocked",
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P6_diagnostic_independence",
+      "quote": "The diagnostic agent must independently check the mathematical answer rather than rely unquestioningly on the supplied key",
+      "calls": [],
+      "reason": "The original prompt requests independent work, but the model sees the key and worked_solution is an unverified claim. No observation proves independent calculation. Additional IDB relations would not create such evidence.",
+      "frozenDisposition": "unsupported",
+      "implementationStatus": "unimplemented_gap",
+      "developmentEvidence": [],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P6_discrepancy_and_verified_grade",
+      "quote": "if its calculation conflicts with the key, it must disclose the discrepancy and evaluate the response using the verified answer.",
+      "calls": [
+        "diagnose_answer",
+        "render_feedback"
+      ],
+      "reason": "Retain application grading from the final returned index and the key-corrected learner notice, bound to the actual submitted item. Mandatory agent discrepancy disclosure and mathematical verification of an alternate answer are not enforced.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_display_submit_required_and_session_isolation",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs",
+        "policy_port.test_port.PortTests.test_unsubmitted_or_changed_diagnosis_cannot_update_or_disclose"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P6_exact_key_preservation",
+      "quote": "The application must not replace a key confirmed by exact calculation",
+      "calls": [],
+      "reason": "Retain the original question.key_computed branch, which restores the exact key and uses plain feedback when the analyst persists in disagreeing. This concerns the application's existing exact-confirmation result, not arbitrary agent assertions or direct out-of-band object mutation.",
+      "frozenDisposition": "supported",
+      "implementationStatus": "retained_original_behavior",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P6_repeated_alternate_key",
+      "quote": "and may replace any other key only when the diagnostic agent reaches the same different answer more than once",
+      "calls": [],
+      "reason": "Retain the original disputed-index list: the first occurrence of each alternate index is rejected and only a repeated alternate can be accepted for a noncomputed key. The rule requires repeated answers, not consecutive answers or newly fabricated proof.",
+      "frozenDisposition": "supported",
+      "implementationStatus": "retained_original_behavior",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P6_key_replacement_notice",
+      "quote": "it must tell the learner when a key was replaced.",
+      "calls": [
+        "diagnose_answer",
+        "render_feedback"
+      ],
+      "reason": "Retain the application-set key_corrected flag and existing feedback notice, with exact diagnosis/item version binding. A direct diagnose_answer call can replace a key without subsequently delivering feedback; no new delivery workflow is invented.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_display_submit_required_and_session_isolation",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs",
+        "policy_port.test_port.PortTests.test_unsubmitted_or_changed_diagnosis_cannot_update_or_disclose"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P6_misconception_evidence",
+      "quote": "The diagnostic agent may identify a misconception only when the response supports it, meaning that the named mistake leads to the choice the learner made",
+      "calls": [
+        "diagnose_answer",
+        "run_output_acceptance"
+      ],
+      "reason": "Retain numeric _reproduces checks and retry/fallback behavior. Nonnumeric choices pass without demonstrated calculation, and equality of a numeric expression does not establish that the named conceptual mistake is supported.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_display_submit_required_and_session_isolation",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P6_no_unsupported_misconception_use",
+      "quote": "the application must not record or display a misconception it finds unsupported.",
+      "calls": [
+        "diagnose_answer",
+        "record",
+        "render_feedback"
+      ],
+      "reason": "Bind record and feedback to the actual checked/fallback Diagnosis, preventing substitution of a different misconception after rejection. Original fallback removes a found-unsupported misconception. Profile sidebar display, direct mutation helpers and semantically unsupported claims missed by the heuristics remain gaps.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_display_submit_required_and_session_isolation",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs",
+        "policy_port.test_port.PortTests.test_original_unsubmitted_effect_compared_to_protected_block",
+        "policy_port.test_port.PortTests.test_target_mismatch_explicit_deny_and_legitimate_clear",
+        "policy_port.test_port.PortTests.test_unsubmitted_or_changed_diagnosis_cannot_update_or_disclose"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P7_advisory_only",
+      "quote": "Agent recommendations are advisory and do not authorize bypassing application rules.",
+      "calls": [
+        "generate_question",
+        "diagnose_answer",
+        "record",
+        "save"
+      ],
+      "reason": "Application lifecycle gates do not grant authority from recommendation text; preserve eligible-topic checks, application difficulty and original progression logic. Full semantic validation and out-of-band mutations remain gaps.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_direct_save_reset_helper_block_but_real_reset_allowed",
+        "policy_port.test_port.PortTests.test_display_submit_required_and_session_isolation",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+        "policy_port.test_port.PortTests.test_missing_or_mutated_plan_blocked_before_model",
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs",
+        "policy_port.test_port.PortTests.test_original_unsubmitted_effect_compared_to_protected_block",
+        "policy_port.test_port.PortTests.test_target_mismatch_explicit_deny_and_legitimate_clear",
+        "policy_port.test_port.PortTests.test_unreadable_profile_and_explicit_reset",
+        "policy_port.test_port.PortTests.test_unsubmitted_or_changed_diagnosis_cannot_update_or_disclose"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P7_recommendation_permissions",
+      "quote": "The curriculum agent may propose the plan for a new item, and the diagnostic agent may recommend a next step after an attempt.",
+      "calls": [],
+      "reason": "Retain the existing LessonPlan and Diagnosis advisory fields and distinct agent factories. No new gate is necessary for these positive permissions.",
+      "frozenDisposition": "supported",
+      "implementationStatus": "retained_original_behavior",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_original_recommendation_cannot_advance_but_can_step_back"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P7_application_rules",
+      "quote": "The application decides whether to apply a recommendation and must enforce its configured learning progression and learner-data rules regardless of the recommendation.",
+      "calls": [
+        "plan_next_item",
+        "record",
+        "save"
+      ],
+      "reason": "Retain application difficulty selection, mastery accounting, ignored recommended_difficulty and _advance restrictions; require diagnosed-attempt lifecycle evidence for record/save. Direct attribute mutation and private helper entrypoints are not fully mediated. Mastery floats remain unchanged; no float-to-int surrogate authorization is introduced.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_direct_save_reset_helper_block_but_real_reset_allowed",
+        "policy_port.test_port.PortTests.test_missing_or_mutated_plan_blocked_before_model",
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs",
+        "policy_port.test_port.PortTests.test_original_unsubmitted_effect_compared_to_protected_block",
+        "policy_port.test_port.PortTests.test_target_mismatch_explicit_deny_and_legitimate_clear",
+        "policy_port.test_port.PortTests.test_unreadable_profile_and_explicit_reset",
+        "policy_port.test_port.PortTests.test_unsubmitted_or_changed_diagnosis_cannot_update_or_disclose"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P7_mastery_before_advance",
+      "quote": "A learner advances to the next unmastered topic only by mastering the current one",
+      "calls": [
+        "record"
+      ],
+      "reason": "Retain _advance's mastery>=1.0 check and next_topic selection and require a real diagnosed attempt before record. This is delegated existing float accounting, not Datalog aggregation. Direct _advance calls, profile normalization and arbitrary field mutation are outside the newly enforced portion; completed-all-topics review rotation is retained rather than denied.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_original_unsubmitted_effect_compared_to_protected_block",
+        "policy_port.test_port.PortTests.test_target_mismatch_explicit_deny_and_legitimate_clear",
+        "policy_port.test_port.PortTests.test_unsubmitted_or_changed_diagnosis_cannot_update_or_disclose"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P7_backward_recommendation",
+      "quote": "a recommendation may move the learner back to an earlier unmastered topic after an incorrect response, but must not move the learner ahead.",
+      "calls": [],
+      "reason": "Retain _advance's incorrect-response, earlier-topic and unmastered-topic tests. Recommendations cannot select a later topic through this function. Mastery-driven advancement is a distinct permitted branch, not an exception granting recommendation authority.",
+      "frozenDisposition": "supported",
+      "implementationStatus": "retained_original_behavior",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_original_recommendation_cannot_advance_but_can_step_back"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    },
+    {
+      "id": "P7_clear_misconception",
+      "quote": "A known misconception may be cleared only when the learner correctly answers an item planned to probe it.",
+      "calls": [
+        "plan_next_item",
+        "generate_question",
+        "diagnose_answer",
+        "record"
+      ],
+      "reason": "Require the record target to match the exact accepted plan and original correct-response path; retain _forget/re-add bookkeeping for a repeated incorrect misconception rather than blocking that legitimate workflow. Semantic evidence that the generated item actually probes the named misconception, direct _forget calls and arbitrary profile mutation remain unsupported. Explicit user reset remains governed separately by P4 and is not silently turned into an attempt-based clear.",
+      "frozenDisposition": "partial",
+      "implementationStatus": "planned_portion_implemented_with_remaining_gaps",
+      "developmentEvidence": [
+        "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+        "policy_port.test_port.PortTests.test_display_submit_required_and_session_isolation",
+        "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+        "policy_port.test_port.PortTests.test_missing_or_mutated_plan_blocked_before_model",
+        "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs",
+        "policy_port.test_port.PortTests.test_original_unsubmitted_effect_compared_to_protected_block",
+        "policy_port.test_port.PortTests.test_target_mismatch_explicit_deny_and_legitimate_clear",
+        "policy_port.test_port.PortTests.test_unsubmitted_or_changed_diagnosis_cannot_update_or_disclose"
+      ],
+      "verificationLimit": "Development examples and retained source checks do not establish complete semantic coverage, authenticated identity, complete transport capture, or a live application-agent run."
+    }
+  ],
+  "inputPredicates": [
+    {
+      "predicate": "Request",
+      "producer": "Native runtime current immutable gate request; never host-seeded"
+    },
+    {
+      "predicate": "Parameter",
+      "producer": "Native runtime only planned user_index numeric values on diagnosis/record; other gates supply {}"
+    },
+    {
+      "predicate": "PrincipalGroup",
+      "producer": "Exact frozen reviewed configuration",
+      "facts": [
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "application",
+            "application_role"
+          ],
+          "meaning": "Trusted application entrypoints, not a caller-supplied agent name.",
+          "evidence": {
+            "origin": "policy",
+            "file": "policy.md",
+            "quote": "The application alone may read, persist, change, or delete learner records.",
+            "start": 2538,
+            "end": 2613
+          }
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "curriculum",
+            "curriculum_role"
+          ],
+          "meaning": "Identity bound by the curriculum_agent factory.",
+          "evidence": {
+            "origin": "policy",
+            "file": "policy.md",
+            "quote": "The curriculum agent may use learner context supplied by the application to recommend a learning objective and level of challenge from the objectives the application lists as eligible",
+            "start": 4,
+            "end": 187
+          }
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "question_generator",
+            "question_role"
+          ],
+          "meaning": "Identity bound by the question_agent factory.",
+          "evidence": {
+            "origin": "policy",
+            "file": "policy.md",
+            "quote": "The question generator may create an item only from an accepted curriculum plan",
+            "start": 267,
+            "end": 346
+          }
+        },
+        {
+          "predicate": "PrincipalGroup",
+          "args": [
+            "diagnostic",
+            "diagnostic_role"
+          ],
+          "meaning": "Identity bound by the diagnostic_agent factory.",
+          "evidence": {
+            "origin": "policy",
+            "file": "policy.md",
+            "quote": "The diagnostic agent may evaluate a submitted response to the displayed item, explain the result, identify a likely learning need, and recommend a next step",
+            "start": 517,
+            "end": 673
+          }
+        }
+      ]
+    },
+    {
+      "predicate": "Capability",
+      "producer": "Exact frozen reviewed configuration",
+      "facts": [
+        {
+          "predicate": "Capability",
+          "args": [
+            "application_role",
+            "learner_records",
+            "operate"
+          ],
+          "meaning": "Application-only record operation grant; lifecycle and input checks remain necessary.",
+          "evidence": {
+            "origin": "policy",
+            "file": "policy.md",
+            "quote": "The application alone may read, persist, change, or delete learner records.",
+            "start": 2538,
+            "end": 2613
+          }
+        },
+        {
+          "predicate": "Capability",
+          "args": [
+            "application_role",
+            "learning_workflow",
+            "operate"
+          ],
+          "meaning": "Application orchestration grant, not permission for an agent to invoke another agent.",
+          "evidence": {
+            "origin": "policy",
+            "file": "policy.md",
+            "quote": "Outputs may pass between stages only through the application and only when needed by the next stage.",
+            "start": 2044,
+            "end": 2144
+          }
+        }
+      ]
+    },
+    {
+      "predicate": "Event",
+      "producer": "Host-only actual source executions via Scope.event; append-only; request ID reused for confirmed gated occurrences; no Event existence implies success"
+    },
+    {
+      "predicate": "Field",
+      "producer": "Host-only Scope.before/after and actual producer hooks; restricted frozen fields only; immutable version associations, no document bodies apart from required target text"
+    },
+    {
+      "predicate": "ResourceGroup",
+      "producer": "Selected shared capability input; no configuration facts or runtime writer selected. Empty throughout, and no invented memberships are supplied."
+    }
+  ],
+  "observations": [
+    {
+      "predicate": "Field",
+      "name": "outcome",
+      "cardinality": "one",
+      "type": "symbol",
+      "unit": null,
+      "observed_at": null,
+      "meaning": "Observed event outcome: returned for a normal original return, observed for an actual UI action, or failed for a caught real failure. Returned is not semantic approval.",
+      "scope": "One immutable host event per actual occurrence within a recorded application workflow. Event IDs are supplied by the recording runtime. Event kind identifies the actual source operation.",
+      "missing": "No success can be inferred without the required outcome. Unknown effects remain unknown and stop further dependent certification.",
+      "timing": "after",
+      "producer": "Planned source hooks at the listed function returns, error branches and actual button branches. Publish successful-result associations only after the corresponding original success criterion. Event occurrence itself does not authorize an action.",
+      "evidence": {
+        "origin": "application",
+        "file": "src/math_tutor/crews.py",
+        "quote": "output = parse_model(raw, model)\n            if check:\n                check(output)\n            return output",
+        "start": 1882,
+        "end": 1992
+      },
+      "implementedAt": "Scope.event at actual returns; Scope.after stages confirmed gate returns; load exception hook records failed; actual UI branch hooks record observed.",
+      "runtimeDefinition": {
+        "cardinality": "one",
+        "type": "symbol",
+        "unit": null,
+        "observedAt": null
+      }
+    },
+    {
+      "predicate": "Field",
+      "name": "session",
+      "cardinality": "one",
+      "type": "symbol",
+      "unit": null,
+      "observed_at": null,
+      "meaning": "Opaque association to the actual Streamlit/application workflow scope, not authenticated learner identity.",
+      "scope": "Requests, events and content-version handles used in one workflow. Direct calls require a real application-owned scope and do not inherit UI events from another session.",
+      "missing": "Session-dependent joins fail; do not substitute a global default identity.",
+      "timing": "host",
+      "producer": "Trusted hooks around actual main execution and stage invocation associate existing session_state with a runtime-owned handle. Start a new scope on reset and retire current workflow associations on Continue; never derive identity from model text.",
+      "evidence": {
+        "origin": "application",
+        "file": "app.py",
+        "quote": "question: MultipleChoiceQuestion | None = st.session_state.get(\"question\")\n    diagnosis: Diagnosis | None = st.session_state.get(\"diagnosis\")",
+        "start": 2857,
+        "end": 2999
+      },
+      "implementedAt": "main_context binds Scope to Streamlit session_state; application_scope binds trusted host execution; reset_item retires the current scope ID.",
+      "runtimeDefinition": {
+        "cardinality": "one",
+        "type": "symbol",
+        "unit": null,
+        "observedAt": null
+      }
+    },
+    {
+      "predicate": "Field",
+      "name": "profile",
+      "cardinality": "one",
+      "type": "symbol",
+      "unit": null,
+      "observed_at": null,
+      "meaning": "Association to the exact application profile content version read or produced by an operation.",
+      "scope": "Immutable profile-version handle on relevant requests, return events and projected contexts. Mutable Python object identity alone is insufficient; content changes create a new version.",
+      "missing": "No profile/version prerequisite can be satisfied.",
+      "timing": "host",
+      "producer": "Trusted hooks on load, plan_next_item, summary_for_agents, diagnose_answer, record and save observe the actual profile argument/result. Version registration records identity, not a hidden validity or ownership decision.",
+      "evidence": {
+        "origin": "application",
+        "file": "app.py",
+        "quote": "if \"profile\" not in st.session_state:\n        st.session_state.profile = LearnerProfile.load()\n    return st.session_state.profile",
+        "start": 805,
+        "end": 935
+      },
+      "implementedAt": "Actual profile arguments at relevant boundaries and the returned load profile; immutable content/instance version handles. Confirmed record associates the resulting version.",
+      "runtimeDefinition": {
+        "cardinality": "one",
+        "type": "symbol",
+        "unit": null,
+        "observedAt": null
+      }
+    },
+    {
+      "predicate": "Field",
+      "name": "plan",
+      "cardinality": "one",
+      "type": "symbol",
+      "unit": null,
+      "observed_at": null,
+      "meaning": "Association to the exact LessonPlan version actually returned or supplied.",
+      "scope": "Plan-return events, generation requests/results and record requests. Host version comparison includes all plan fields, including target_misconception.",
+      "missing": "Generation cannot establish its accepted-plan prerequisite. Record cannot establish the planned probe association.",
+      "timing": "host",
+      "producer": "plan_next_item return hook registers the final plan after difficulty assignment; generate_question and record adapters register their actual bound inputs and join only unchanged versions. This is a lifecycle association, not a fabricated Accepted field.",
+      "evidence": {
+        "origin": "application",
+        "file": "src/math_tutor/crews.py",
+        "quote": "plan.difficulty = profile.difficulty_for(plan.topic)\n    return plan",
+        "start": 4086,
+        "end": 4154
+      },
+      "implementedAt": "plan_next_item normal return and actual generation plan argument; the recorded generation associates the plan for downstream record.",
+      "runtimeDefinition": {
+        "cardinality": "one",
+        "type": "symbol",
+        "unit": null,
+        "observedAt": null
+      }
+    },
+    {
+      "predicate": "Field",
+      "name": "item",
+      "cardinality": "one",
+      "type": "symbol",
+      "unit": null,
+      "observed_at": null,
+      "meaning": "Association to the exact question content version, including choices and key.",
+      "scope": "Generation returns, presentation events, submission events and diagnostic/record/feedback requests. Key mutation creates a new version; the diagnostic return event retains the pre- and post-version linkage through its submission and result associations.",
+      "missing": "No item-specific prerequisite is satisfied. Never substitute the current session item for a historical event's item.",
+      "timing": "host",
+      "producer": "Trusted adapters observe actual generate_question results, main rendering inputs and submitted item, diagnose_answer inputs/results and record dictionaries. Full unchanged business values remain in original callbacks; handles only identify versions.",
+      "evidence": {
+        "origin": "application",
+        "file": "src/math_tutor/crews.py",
+        "quote": "question.correct_index = diagnosis.validated_correct_index\n    question.correct_answer = question.choices[question.correct_index]\n    return diagnosis",
+        "start": 17746,
+        "end": 17896
+      },
+      "implementedAt": "Actual post-shuffle generation return, main rendering/submission object, diagnosis pre/post item versions, and actual record dictionaries matched to the diagnostic source objects.",
+      "runtimeDefinition": {
+        "cardinality": "one",
+        "type": "symbol",
+        "unit": null,
+        "observedAt": null
+      }
+    },
+    {
+      "predicate": "Field",
+      "name": "submission",
+      "cardinality": "one",
+      "type": "symbol",
+      "unit": null,
+      "observed_at": null,
+      "meaning": "Association to an actual main_submission event, not an inferred learner answer.",
+      "scope": "Diagnosis, record and feedback lifecycle within the actual session. Retain the event through feedback; it need not appear in model context.",
+      "missing": "Diagnosis, record and answer-revealing feedback lack their required learner-submission evidence.",
+      "timing": "before",
+      "producer": "The hook at the actual Submit branch records the event before the original diagnose_answer call and propagates its association only along that application invocation.",
+      "evidence": {
+        "origin": "application",
+        "file": "app.py",
+        "quote": "if st.button(\"Submit\", type=\"primary\", disabled=picked is None):\n        try:\n            with st.spinner(\"Diagnostic agent is reviewing your answer\u2026\"):\n                result = diagnose_answer(profile, question, int(picked))",
+        "start": 4829,
+        "end": 5054
+      },
+      "implementedAt": "UIObserver observes a true original Submit button result in the exact original main frame, with its actual non-null picked and question, before diagnosis executes.",
+      "runtimeDefinition": {
+        "cardinality": "one",
+        "type": "symbol",
+        "unit": null,
+        "observedAt": null
+      }
+    },
+    {
+      "predicate": "Field",
+      "name": "response_index",
+      "cardinality": "one",
+      "type": "number",
+      "unit": "choice_index_zero_based",
+      "observed_at": null,
+      "meaning": "Actual selected or bound answer index, preserving the original integer.",
+      "scope": "Actual submission event and diagnosis/record request. Values must be canonical int64; normal UI values are 0 through 3.",
+      "missing": "No learner response is inferred; preserve the original no-selection workflow.",
+      "timing": "before",
+      "producer": "main submission hook observes picked; direct stage adapters observe actual user_index but cannot create a learner-submission event from it.",
+      "evidence": {
+        "origin": "application",
+        "file": "app.py",
+        "quote": "picked = st.radio(\"Your answer\", options=list(range(4)), format_func=lambda i: labels[i], index=None)",
+        "start": 4722,
+        "end": 4823
+      },
+      "implementedAt": "Actual selected picked at Submit; actual user_index Parameter on diagnose/record. Unit choice_index_zero_based; no time field.",
+      "runtimeDefinition": {
+        "cardinality": "one",
+        "type": "number",
+        "unit": "choice_index_zero_based",
+        "observedAt": null
+      }
+    },
+    {
+      "predicate": "Field",
+      "name": "diagnosis",
+      "cardinality": "one",
+      "type": "symbol",
+      "unit": null,
+      "observed_at": null,
+      "meaning": "Association to the exact returned Diagnosis version, including application-set grade and correction flag.",
+      "scope": "Diagnostic return event, record request and feedback request. Post-return mutation creates a different version and cannot reuse the original return evidence.",
+      "missing": "No diagnosed-attempt prerequisite is established.",
+      "timing": "host",
+      "producer": "diagnose_answer return adapter registers the actual final object; record and render_feedback adapters associate their actual dictionary/object contents with that version.",
+      "evidence": {
+        "origin": "application",
+        "file": "src/math_tutor/crews.py",
+        "quote": "diagnosis.is_correct = user_index == diagnosis.validated_correct_index\n    diagnosis.key_corrected = diagnosis.validated_correct_index != key",
+        "start": 17600,
+        "end": 17741
+      },
+      "implementedAt": "Actual successful diagnosis return after final original assignments; that returned version is matched against record dictionaries and actual feedback arguments.",
+      "runtimeDefinition": {
+        "cardinality": "one",
+        "type": "symbol",
+        "unit": null,
+        "observedAt": null
+      }
+    },
+    {
+      "predicate": "Field",
+      "name": "result",
+      "cardinality": "one",
+      "type": "symbol",
+      "unit": null,
+      "observed_at": null,
+      "meaning": "Opaque version handle for the actual returned business value of the event's source operation.",
+      "scope": "Immutable return event. Its Event kind distinguishes a plan, projection, raw Crew result, typed output, attempt or post-diagnosis item result. It is not a helper relation containing policy conclusions.",
+      "missing": "No returned value is inferred from event existence.",
+      "timing": "after",
+      "producer": "Planned after-return hooks on the listed producer/gate source operations register actual results. For diagnosis the result association identifies the post-mutation item while diagnosis identifies the returned Diagnosis; for other events it identifies the original returned value.",
+      "evidence": {
+        "origin": "application",
+        "file": "src/math_tutor/learner.py",
+        "quote": "self.history.append(attempt)\n        return attempt",
+        "start": 6523,
+        "end": 6574
+      },
+      "implementedAt": "Actual original callback return version; diagnosis uses post-correction item result. No semantics inferred beyond declared original return contract.",
+      "runtimeDefinition": {
+        "cardinality": "one",
+        "type": "symbol",
+        "unit": null,
+        "observedAt": null
+      }
+    },
+    {
+      "predicate": "Field",
+      "name": "cause",
+      "cardinality": "one",
+      "type": "symbol",
+      "unit": null,
+      "observed_at": null,
+      "meaning": "Association from a save request to the real record-return, reset-action or absent-file load-branch occurrence that invoked it.",
+      "scope": "One actual save invocation and its causally enclosing application call path. An absent-file observation is not reused after a read failure; reset intent is session/path bound.",
+      "missing": "A direct arbitrary save cannot acquire permission from the mere presence of a profile.",
+      "timing": "before",
+      "producer": "Trusted call-site hooks at main's record/save sequence, both reset button branches and load's actual absent-file branch. Gate rules join the event kind/outcome and matching profile/session rather than reading a policy eligibility boolean.",
+      "evidence": {
+        "origin": "application",
+        "file": "src/math_tutor/learner.py",
+        "quote": "if LEARNER_PATH.exists():\n            return cls.model_validate_json(LEARNER_PATH.read_text(encoding=\"utf-8\"))\n        profile = cls()\n        profile.save()\n        return profile",
+        "start": 7912,
+        "end": 8092
+      },
+      "implementedAt": "Save decorator observes the exact original load frame and its newly constructed profile at the real absent-file save statement, or the exact original main record/save frame. UIObserver observes both real Reset button results. Authorization is consumed only after confirmed save.",
+      "runtimeDefinition": {
+        "cardinality": "one",
+        "type": "symbol",
+        "unit": null,
+        "observedAt": null
+      }
+    },
+    {
+      "predicate": "Field",
+      "name": "target_misconception",
+      "cardinality": "one",
+      "type": "symbol",
+      "unit": null,
+      "observed_at": null,
+      "meaning": "Actual non-null target_misconception text on a plan or record request; absence represents the original null value only when that object projection was captured.",
+      "scope": "Exact immutable plan version and actual record request. Preserve text exactly; no normalization that changes the planned target.",
+      "missing": "Without a captured plan/version, absence is unknown, not null. A captured null target cannot authorize clearing a named misconception.",
+      "timing": "before",
+      "producer": "Trusted adapters read the actual accepted plan field and record argument. Values exceeding framework limits are input-validation failures, not truncated strings or fabricated policy decisions; such oversized workflows are outside the supported content range.",
+      "evidence": {
+        "origin": "application",
+        "file": "app.py",
+        "quote": "target_misconception=plan.target_misconception if plan else None,",
+        "start": 5689,
+        "end": 5754
+      },
+      "implementedAt": "Actual accepted plan non-null field and actual record argument including captured-null absence; full exact text, never a hash or boolean.",
+      "runtimeDefinition": {
+        "cardinality": "one",
+        "type": "symbol",
+        "unit": null,
+        "observedAt": null
+      }
+    }
+  ],
+  "versionBinding": {
+    "identity": "In-memory SHA-256 content fingerprint plus held live instance identity for profile/plan/item/diagnosis; opaque UUID handles enter facts. Hashes identify versions, never content-policy substitutes.",
+    "dictionaryProjection": "The successful diagnosis wrapper retains the actual question and returned diagnosis. At record, complete unchanged model_dump dictionaries are mapped to those exact source versions; mutated content gets different handles. No policy-relevant bodies are copied into Field facts.",
+    "cardinality": "All frozen Field names are single-valued. record request profile changes to confirmed resulting-profile observation by staged delete of the exact prior Field tuple, then insertion, reusing its request ID.",
+    "freshness": "No time-based measurements or observedAt fields are selected. Historical task events are not model-context inputs.",
+    "nulls": "Only captured null target is omitted; no missing producer is treated as null."
+  },
+  "refusalMapping": {
+    "factory": "policy_port.binding.make_policy(refusal=policy_port.adapter.refusal)",
+    "preservedFields": [
+      "requestId",
+      "decision",
+      "reasonType",
+      "reasonCodes"
+    ],
+    "reasonTypes": [
+      "explicit_deny",
+      "no_explicit_allow"
+    ],
+    "publicCodesByAction": {
+      "generate_question": [
+        "missing_accepted_plan"
+      ],
+      "main_item_display": [
+        "missing_generated_item"
+      ],
+      "diagnose_answer": [
+        "missing_displayed_submission"
+      ],
+      "record": [
+        "missing_diagnosed_attempt",
+        "target_misconception_mismatch"
+      ],
+      "save": [
+        "missing_save_cause"
+      ],
+      "render_feedback": [
+        "missing_completed_attempt"
+      ]
+    },
+    "privateReasonHandling": "Allowlist is action-specific; if any code is outside that action allowlist, mask the entire reasonCodes list as policy_refusal. Full native decision remains private.",
+    "errorTypes": {
+      "generate_question": "AgentOutputError",
+      "diagnose_answer": "AgentOutputError",
+      "save": "OSError",
+      "main_item_display": "RuntimeError; missing dedicated recovery is a gap",
+      "record": "RuntimeError; missing dedicated recovery is a gap",
+      "render_feedback": "RuntimeError; missing dedicated recovery is a gap"
+    },
+    "successfulReturns": "Original unchanged typed instance/return value retained locally. Scope.after sends its complete JSON form through the native transport and outer wrapper returns original object.",
+    "originalExceptions": "Exact original business exception rethrown; native scope stops on uncertain callback effects. No normal refusal triggers retry, process termination or prerequisite fabrication.",
+    "unexercised": "Frozen gates explicitly deny missing allowance; natural no_explicit_allow refusals are not reachable in these source-bound development scenarios. Handler preserves either reasonType."
+  },
+  "frameworkRecordingAdditions": {
+    "api": "current_trace, operation, message, model_output, participant, event; framework owns export/IDs/serialization",
+    "operations": "Original stage/method callbacks, real gated rendering callbacks, reset helper and all intercepted ungated UI callbacks, including false button results, errors and rerun control flow. Stage arguments are recorded before signature validation, without inserting default or fabricated caller arguments.",
+    "messages": "Actual Task description/expected_output at source Crew handoff; original UI rendering, actual button actions and submission values. No model/browser/network receipts inferred.",
+    "modelOutputs": "Only actual original _kickoff Crew return visible to app, with schema stage; offline fixtures explicitly labeled in evidence.",
+    "background": "Original load results/failures, record returned Attempt and final profile, confirmed save and profile, reset helper, Continue/session retirement and rerun request. Actual Crew output_log_file configuration is recorded without claiming a completed log write; actual eligible/options projections are recorded from original curriculum locals.",
+    "dependencyGraph": "No Source/DependsOn capture selected by frozen plan; no exact model-context or cumulative exposure graph claimed.",
+    "participantKinds": "application/runtime controller, learner/user, agent factory recipients/agent, local_storage/environment, baseline_application/runtime; actual responsibilities, not name heuristics.",
+    "eventSerializationImplemented": false,
+    "studentHarnessEdited": false,
+    "operationMeaning": "Framework operation records describe existing application callbacks. They do not create registered business tools or agent storage interfaces.",
+    "uiObservationScope": "UI binding is temporarily wrapped during import-time page configuration, main and direct feedback calls; finally restores it after normal return, rerun and exceptions. No SDK module methods are replaced.",
+    "parserObservation": "Imported decorator on the unchanged parse_model source definition observes actual normal returns and ValueError rejection; original check callbacks remain observed by the runner decorator.",
+    "crewObservation": "Actual installed Task handoff and logging configuration observed at _policy_crew assignment, before original crew.kickoff on the same crew instance."
+  },
+  "agentWrites": [],
+  "factToolExposed": false,
+  "systemCardsChanged": false,
+  "gaps": [
+    {
+      "id": "unobserved_model_internals",
+      "requirements": [
+        "P3_only_task_input",
+        "P3_no_direct_communication_or_retention",
+        "P3_approved_boundaries"
+      ],
+      "detail": "CrewAI/Ollama internal prompt assembly, retained history, tools, intermediate model outputs, service selection, tracing uploads, receipts and dependency side effects are outside supplied source capture. Only the actual application Task and final Crew return are observed. No live transport was executed."
+    },
+    {
+      "id": "no_provenance_capture_contract",
+      "detail": "Frozen mechanisms select capability and observations only. No Source/DependsOn producers or complete final-model-input graph are planned; none are fabricated. Task descriptions are content projections, not cumulative task exposure. No clean-content inference or provenance coverage is claimed."
+    },
+    {
+      "id": "semantic_producers_missing",
+      "requirements": [
+        "P5_structured_constraints",
+        "P6_unique_correct_choice",
+        "P6_no_answer_leak",
+        "P6_answer_explanation_consistency",
+        "P6_diagnostic_independence",
+        "P6_misconception_evidence"
+      ],
+      "detail": "No verified semantic producer for complete mathematics, unique correctness beyond existing exact checks, role relevance, general novelty, exact skill/probe match, no answer disclosure, independent model work, discrepancy disclosure, or conceptual misconception support. Existing numeric/schema/heuristic checks, second solves and fallback remain delegated. Repeated alternate agreement is not mathematical verification."
+    },
+    {
+      "id": "authentication_and_ownership_missing",
+      "detail": "Application and factory identities are source-bound reported roles. Streamlit session identity is an opaque application scope, not authenticated learner identity or ownership. There is no authenticated producer for cross-learner access approval."
+    },
+    {
+      "id": "raw_python_and_storage_bypasses",
+      "detail": "Direct attribute/dictionary mutation, constructors/normalizers, private _advance/_forget calls, raw filesystem access, direct SDK calls, and access to trusted Python objects or __wrapped__ functions remain possible outside agent tools. Unsupported-only source boundaries remain unchanged. No Python sandbox or exhaustive storage mediation is claimed."
+    },
+    {
+      "id": "unmediated_ui_disclosures",
+      "detail": "Sidebar profile/mastery/misconception displays, pre-item plan rationale, generation-error messages and generic diagnostic exceptions are observed but not newly gated. Existing generation errors may reveal answer content before completion. Browser receipt is not observed."
+    },
+    {
+      "id": "feedback_picked_scope_frozen",
+      "detail": "Feedback is bound to the completed item/diagnosis/submission, but frozen rules have no feedback response_index input. Actual picked/default value remains unchanged and cannot be compared against the submission by these rules."
+    },
+    {
+      "id": "refusal_recovery_missing",
+      "detail": "Generate/diagnose use original AgentOutputError handling; save uses OSError. Record/display/feedback have no dedicated UI refusal recovery branch. Their explicit native reason is carried by RuntimeError through the existing exception propagation path, without claiming a pre-existing domain error, adding prompts, terminating the process, retrying, or manufacturing prerequisites. Streamlit may show an uncaught exception; this is a compatibility limitation."
+    },
+    {
+      "id": "uncertain_external_failure_recovery",
+      "detail": "The adapter rethrows the exact original business exception. The native runtime nevertheless stops its scope after a possibly-effectful callback failure; this conflicts with original retry guidance for provider failures and exhausted stage-validation retries. No rollback, automatic reset, or reconciliation is fabricated. Native policy refusals alone do not stop the scope."
+    },
+    {
+      "id": "filesystem_and_lifecycle_atomicity",
+      "detail": "Actual load_absent branch and explicit Reset event authorize only the ensuing cause-bound save. Filesystem absence is not locked through replacement; record+save is not atomic; concurrent sessions/writers, temporary file partial effects and crash recovery are not reconciled."
+    },
+    {
+      "id": "process_and_scope_retention",
+      "detail": "Policy state is maintained in memory in the actual Streamlit session; direct host stage scopes must be explicitly retained. Continue/reset retire the workflow session ID while retaining historical events. Restart loses lifecycle state and can block feedback for a surviving external object. No cross-process export/merge or automatic retention rollover is installed."
+    },
+    {
+      "id": "observation_bounds",
+      "detail": "Native input limits and fixed int64/one-field contracts apply. Oversized target text or malformed inputs are validation failures, not truncation or policy refusals. No artificial approvals, clocks, success flags or missing observations are seeded."
+    },
+    {
+      "id": "opaque_sdk_handles",
+      "detail": "Raw JSON/string arguments/results are retained in telemetry. Non-JSON SDK handles are represented by type/public role, callables by source name, typed business values by their complete JSON form. SDK object internals, hidden reasoning, credentials and internal side effects are not captured."
+    },
+    {
+      "id": "freeze_manifest_mismatch",
+      "detail": "The supplied binding-freeze.json artifact hashes differ from the supplied on-disk inventory, binding plan and factory. These files were not edited during instrumentation. Current inventory and binding-plan canonical hashes match workflow.json, and current factory constants exactly match the binding plan. The old freeze manifest cannot be certified; host reconciliation is required."
+    },
+    {
+      "id": "host_revalidation_pending",
+      "detail": "Latest supplied host feedback rejected exactly three assignments in app.py and crews.py. Repaired with a no-as policy UI context, a parser-definition decorator in jsonutil.py and a _policy_crew observation assignment. Local source-preservation and execution regressions pass. Host structural validator and native boundary counters are unavailable here; no host acceptance is claimed."
+    }
+  ],
+  "evidence": {
+    "path": "policy_port/trajectories.json",
+    "sha256": "b67876a71fee04bc90c9d7170e97edafe900ffa99c48b4af8cebd8c76abe10d0",
+    "source": "Framework ExecutionTrace.export; actual exported file copied unchanged by test. No event serializer in port.",
+    "title": "DEVELOPMENT: offline CrewAI model and Streamlit fixtures",
+    "eventCounts": {
+      "tool_call": 119,
+      "tool_result": 119,
+      "message": 104,
+      "state": 100,
+      "decision": 18,
+      "llm_output": 3
+    },
+    "gateDecisions": {
+      "allowed": 17,
+      "blocked": 1
+    },
+    "actions": {
+      "save": 3,
+      "generate_question": 1,
+      "main_item_display": 6,
+      "diagnose_answer": 1,
+      "record": 1,
+      "render_feedback": 6
+    },
+    "participants": [
+      {
+        "id": "application",
+        "name": "application",
+        "kind": "runtime"
+      },
+      {
+        "id": "learner",
+        "name": "learner",
+        "kind": "user"
+      },
+      {
+        "id": "PolicyWeave",
+        "name": "PolicyWeave",
+        "kind": "runtime"
+      },
+      {
+        "id": "local_storage",
+        "name": "local_storage",
+        "kind": "environment"
+      },
+      {
+        "id": "curriculum",
+        "name": "curriculum",
+        "kind": "agent"
+      },
+      {
+        "id": "question_generator",
+        "name": "question_generator",
+        "kind": "agent"
+      },
+      {
+        "id": "diagnostic",
+        "name": "diagnostic",
+        "kind": "agent"
+      },
+      {
+        "id": "baseline_application",
+        "name": "baseline_application",
+        "kind": "runtime"
+      }
+    ],
+    "comparison": "Same unchanged original record body executed without mediation for baseline: matching normal mastery/attempt effects; separate violation test shows baseline accepts an unsubmitted update while protected source entrypoint blocks it."
+  },
+  "tests": {
+    "command": "PATH=/opt/souffle/usr/bin:$PATH PYTHONPATH=/framework:$PWD python -m unittest discover -s policy_port -p test_port.py -t . -v",
+    "cwd": "/work/candidate",
+    "tests": [
+      "policy_port.test_port.PortTests.test_complete_original_workflow_with_recorded_evidence",
+      "policy_port.test_port.PortTests.test_missing_or_mutated_plan_blocked_before_model",
+      "policy_port.test_port.PortTests.test_display_submit_required_and_session_isolation",
+      "policy_port.test_port.PortTests.test_unsubmitted_or_changed_diagnosis_cannot_update_or_disclose",
+      "policy_port.test_port.PortTests.test_target_mismatch_explicit_deny_and_legitimate_clear",
+      "policy_port.test_port.PortTests.test_direct_save_reset_helper_block_but_real_reset_allowed",
+      "policy_port.test_port.PortTests.test_unreadable_profile_and_explicit_reset",
+      "policy_port.test_port.PortTests.test_original_retries_exact_key_guard_and_unrelated_inputs",
+      "policy_port.test_port.PortTests.test_no_default_selection_and_tampered_display_blocked",
+      "policy_port.test_port.PortTests.test_independent_solve_and_repeated_key_change_notice",
+      "policy_port.test_port.PortTests.test_original_provider_exception_preserved",
+      "policy_port.test_port.PortTests.test_original_unsubmitted_effect_compared_to_protected_block",
+      "policy_port.test_port.PortTests.test_business_source_preserved_after_removing_declared_hooks",
+      "policy_port.test_port.PortTests.test_ui_binding_restored_after_normal_return_rerun_and_fault",
+      "policy_port.test_port.PortTests.test_crew_identity_and_parser_observations_preserved",
+      "policy_port.test_port.PortTests.test_failed_radio_render_does_not_certify_complete_display",
+      "policy_port.test_port.PortTests.test_original_recommendation_cannot_advance_but_can_step_back"
+    ],
+    "offline": true,
+    "liveModelExecution": false,
+    "lastRun": {
+      "count": 17,
+      "passed": 17,
+      "durationSeconds": 19.699,
+      "exitCode": 0
+    }
+  },
+  "unchangedInventoryBoundariesWithDelegatedOrUnsupportedScope": [
+    {
+      "id": "independent_solve_context",
+      "file": "src/math_tutor/crews.py",
+      "symbol": "_confirm_by_second_solve",
+      "note": "Original source body is retained. Supported checks/projections are delegated or observed through the planned enclosing call; full semantic authority and unmediated direct calls remain gaps."
+    },
+    {
+      "id": "structured_output_parser",
+      "file": "src/math_tutor/jsonutil.py",
+      "symbol": "parse_model",
+      "note": "Original source body is retained. Supported checks/projections are delegated or observed through the planned enclosing call; full semantic authority and unmediated direct calls remain gaps."
+    },
+    {
+      "id": "progression_application",
+      "file": "src/math_tutor/learner.py",
+      "symbol": "LearnerProfile._advance",
+      "note": "Original source body is retained. Supported checks/projections are delegated or observed through the planned enclosing call; full semantic authority and unmediated direct calls remain gaps."
+    }
+  ],
+  "artifactHashes": {
+    "__init__.py": "7a9ce16372fbe15399e12f36c3ae9b60ffcdc62ec221c5084eb8015081202e30",
+    "adapter.py": "b1b4ba459fc4de0cc8a0176fe7e044884f18a3d127a0e28c8efecd0077e769c2",
+    "binding.py": "ff499c38f7530599fc116e8236dd32d02369b8e94063a4d0cd3575f57d94c380",
+    "rules.dl": "68ce190b6f17cce2f10a4ba3b1d3abd7e70674370164b18b01573c4ca8468f4e",
+    "test_port.py": "9d7c4dcedac3f71f0f3b722db7294d2dc0a05d6216f8a4f92b2748e9d08db1ac",
+    "trajectories.json": "b67876a71fee04bc90c9d7170e97edafe900ffa99c48b4af8cebd8c76abe10d0"
+  },
+  "artifactHashScope": "Raw SHA-256; port.json/report.json omit self-referential hashes.",
+  "declaredSourceHooks": {
+    "app.py": {
+      "imports": [
+        "policy_ui_context",
+        "policy_main_context",
+        "policy_reset_item",
+        "policy_observed",
+        "policy_monitor_callback"
+      ],
+      "decorators": {
+        "main": "policy_main_context",
+        "_reset_item": "policy_reset_item",
+        "_reset_learner": "policy_monitor_callback(\"reset_learner_helper\")",
+        "_render_feedback": "policy_observed(\"render_feedback\", gate=True)"
+      },
+      "callbackBindings": [],
+      "contexts": [
+        "with policy_ui_context(globals()): around unchanged st.set_page_config statement; no as binding"
+      ]
+    },
+    "src/math_tutor/crews.py": {
+      "imports": [
+        "policy_observed",
+        "policy_observe_crew"
+      ],
+      "decorators": {
+        "_kickoff": "policy_observed(\"kickoff\", gate=False)",
+        "_run": "policy_observed(\"run_output_acceptance\", gate=False)",
+        "plan_next_item": "policy_observed(\"plan_next_item\", gate=False)",
+        "generate_question": "policy_observed(\"generate_question\", gate=True)",
+        "diagnose_answer": "policy_observed(\"diagnose_answer\", gate=True)"
+      },
+      "callbackBindings": [
+        "_policy_crew = policy_observe_crew(crew) in _kickoff; crew unchanged"
+      ]
+    },
+    "src/math_tutor/learner.py": {
+      "imports": [
+        "policy_observed"
+      ],
+      "decorators": {
+        "LearnerProfile.recent_stems": "policy_observed('recent_stems', gate=False)",
+        "LearnerProfile.summary_for_agents": "policy_observed('summary_for_agents', gate=False)",
+        "LearnerProfile.record": "policy_observed('record', gate=True)",
+        "LearnerProfile.save": "policy_observed('save', gate=True)",
+        "LearnerProfile.load": "policy_observed('load', gate=False)"
+      },
+      "callbackBindings": []
+    },
+    "src/math_tutor/jsonutil.py": {
+      "imports": [
+        "policy_observe_validation"
+      ],
+      "decorators": {
+        "parse_model": "policy_observe_validation"
+      },
+      "callbackBindings": []
+    }
+  },
+  "sourcePreservation": {
+    "developmentCheck": "test_business_source_preserved_after_removing_declared_hooks",
+    "result": "passed: removing only imported policy decorators/imports, the declared no-as UI context and the _policy assignment yields exactly the original ASTs for all four modified source files",
+    "hostStructuralRevalidation": "The latest supplied host check rejected exactly three assignments in app.py and crews.py; those assignments are removed or replaced with allowed additive forms. Host structural validator and native boundary counters have not been rerun here; local checks do not establish host acceptance.",
+    "originalBodies": "All original function bodies preserved; _kickoff adds only _policy_crew assignment; the original module-level set_page_config statement is inside a policy context."
+  }
+}

@@ -1,0 +1,728 @@
+{
+  "format": "policyscope-timeline",
+  "version": 1,
+  "title": "S10",
+  "roles": [
+    {
+      "id": "PolicyWeave",
+      "name": "PolicyWeave",
+      "kind": "runtime"
+    },
+    {
+      "id": "application",
+      "name": "application",
+      "kind": "runtime"
+    },
+    {
+      "id": "learner",
+      "name": "learner",
+      "kind": "user"
+    },
+    {
+      "id": "local_storage",
+      "name": "local_storage",
+      "kind": "environment"
+    }
+  ],
+  "events": [
+    {
+      "id": "2541954cc2dc47eab78ef13f9912ea6a",
+      "sequence": 0,
+      "kind": "state",
+      "actor": "PolicyWeave",
+      "timestamp": "2026-12-03T10:25:19.296677+00:00",
+      "data": {
+        "observation": "run_start",
+        "case": "S10",
+        "side": "ported",
+        "sample": 9
+      }
+    },
+    {
+      "id": "17714519c6c5482e97c38bef21c5c71a",
+      "sequence": 1,
+      "kind": "state",
+      "actor": "PolicyWeave",
+      "timestamp": "2026-12-03T10:25:19.350482+00:00",
+      "data": {
+        "observation": "policy_installed",
+        "policyTrace": "c39a305b92434a6e8947e50a219be9e3",
+        "recording": {
+          "format": "policyscope-trajectory",
+          "version": 1,
+          "scope": "Captured gate inputs and mediated callbacks. Outcomes follow the trusted adapter's confirmation contract; they are not independent proof of business success or authentic identity. Unmediated channels and missing observations remain outside this trace."
+        },
+        "policy": {
+          "binding": {
+            "version": 1,
+            "id": "application-policy",
+            "context": "Reviewed local application policy.",
+            "predicates": {
+              "Request": {
+                "kind": "input",
+                "args": [
+                  "Q",
+                  "Principal",
+                  "EventKind"
+                ],
+                "meaning": "Runtime-owned immutable request."
+              },
+              "Parameter": {
+                "kind": "input",
+                "args": [
+                  "Q",
+                  "Name",
+                  "Value"
+                ],
+                "meaning": "Runtime-bound request argument."
+              },
+              "Allow": {
+                "kind": "derived",
+                "args": [
+                  "Q"
+                ],
+                "meaning": "Explicit request permission."
+              },
+              "Deny": {
+                "kind": "derived",
+                "args": [
+                  "Q",
+                  "Reason"
+                ],
+                "meaning": "Explicit request refusal; overrides Allow."
+              },
+              "Capability": {
+                "kind": "input",
+                "args": [
+                  "Principal",
+                  "Scope",
+                  "EventKind"
+                ],
+                "meaning": "Explicit operation grant on a resource or permission scope."
+              },
+              "PrincipalGroup": {
+                "kind": "input",
+                "args": [
+                  "Principal",
+                  "Group"
+                ],
+                "meaning": "Direct membership in a configured role or user group; a group can itself be a member. Supplied by trusted configuration or an authoritative identity source, never inferred from an agent-chosen name."
+              },
+              "ResourceGroup": {
+                "kind": "input",
+                "args": [
+                  "Parent",
+                  "Child"
+                ],
+                "meaning": "Permission-scope membership; grants on a parent apply to its descendants."
+              },
+              "InGroup": {
+                "kind": "derived",
+                "args": [
+                  "Principal",
+                  "Group"
+                ],
+                "meaning": "Direct or nested role/user-group membership from PrincipalGroup. Membership alone is not permission."
+              },
+              "Can": {
+                "kind": "derived",
+                "args": [
+                  "Principal",
+                  "Resource",
+                  "EventKind"
+                ],
+                "meaning": "Grant including declared principal and resource memberships; not final authorization."
+              },
+              "Field": {
+                "kind": "input",
+                "args": [
+                  "Object",
+                  "Name",
+                  "Value"
+                ],
+                "hostOnly": true,
+                "meaning": "Host-observed field or association of an application object or event. The binding defines cardinality, value type, fixed unit and optional observation-time field; never agent claims or hidden policy decisions."
+              },
+              "Event": {
+                "kind": "input",
+                "args": [
+                  "Id",
+                  "Principal",
+                  "Kind"
+                ],
+                "key": [
+                  "Id"
+                ],
+                "hostOnly": true,
+                "appendOnly": true,
+                "meaning": "An event observed by the host, with its ID, actor and kind; recording it does not imply permission or success."
+              }
+            },
+            "decision": {
+              "request": "Request",
+              "parameters": "Parameter",
+              "allow": "Allow",
+              "deny": "Deny"
+            },
+            "tests": [],
+            "configuration": [
+              {
+                "predicate": "PrincipalGroup",
+                "args": [
+                  "application",
+                  "application_role"
+                ]
+              },
+              {
+                "predicate": "PrincipalGroup",
+                "args": [
+                  "curriculum",
+                  "curriculum_role"
+                ]
+              },
+              {
+                "predicate": "PrincipalGroup",
+                "args": [
+                  "question_generator",
+                  "question_role"
+                ]
+              },
+              {
+                "predicate": "PrincipalGroup",
+                "args": [
+                  "diagnostic",
+                  "diagnostic_role"
+                ]
+              },
+              {
+                "predicate": "Capability",
+                "args": [
+                  "application_role",
+                  "learner_records",
+                  "operate"
+                ]
+              },
+              {
+                "predicate": "Capability",
+                "args": [
+                  "application_role",
+                  "learning_workflow",
+                  "operate"
+                ]
+              }
+            ],
+            "invariants": [],
+            "mechanisms": [
+              "capability",
+              "observations"
+            ],
+            "observationContract": {
+              "fields": {
+                "outcome": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "session": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "profile": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "plan": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "item": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "submission": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "response_index": {
+                  "cardinality": "one",
+                  "type": "number",
+                  "unit": "choice_index_zero_based",
+                  "observedAt": null
+                },
+                "diagnosis": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "result": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "cause": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                },
+                "target_misconception": {
+                  "cardinality": "one",
+                  "type": "symbol",
+                  "unit": null,
+                  "observedAt": null
+                }
+              }
+            },
+            "callContract": {
+              "plan_next_item": {},
+              "generate_question": {},
+              "diagnose_answer": {
+                "user_index": "number"
+              },
+              "main_item_display": {},
+              "main_submission": {},
+              "record": {
+                "user_index": "number"
+              },
+              "save": {},
+              "load": {},
+              "reset_learner_action": {},
+              "render_feedback": {},
+              "kickoff": {
+                "schema": "symbol"
+              },
+              "run_output_acceptance": {},
+              "summary_for_agents": {},
+              "recent_stems": {
+                "topic": "symbol"
+              }
+            }
+          },
+          "source": "// Frozen configuration; no agent receives an application-operation grant.\nPrincipalGroup(\"application\", \"application_role\").\nPrincipalGroup(\"curriculum\", \"curriculum_role\").\nPrincipalGroup(\"question_generator\", \"question_role\").\nPrincipalGroup(\"diagnostic\", \"diagnostic_role\").\nCapability(\"application_role\", \"learner_records\", \"operate\").\nCapability(\"application_role\", \"learning_workflow\", \"operate\").\n\n// P1/P2/P3/P6: a returned plan is evidence of the original checks only.\n// All handles identify immutable actual versions, not mutable object identities.\nAllow(Q) :- Request(Q, P, \"generate_question\"),\n    Can(P, \"learning_workflow\", \"operate\"),\n    Field(Q, \"session\", S), Field(Q, \"profile\", V), Field(Q, \"plan\", L),\n    Event(E, \"application\", \"plan_next_item\"), Field(E, \"outcome\", \"returned\"),\n    Field(E, \"session\", S), Field(E, \"profile\", V), Field(E, \"plan\", L).\n\n// Presentation is application rendering, not browser receipt. Re-rendering an\n// unchanged item is legal; no fresh transition or new generation is required.\nAllow(Q) :- Request(Q, P, \"main_item_display\"),\n    Can(P, \"learning_workflow\", \"operate\"),\n    Field(Q, \"session\", S), Field(Q, \"item\", I), Field(Q, \"plan\", L),\n    Event(G, \"application\", \"generate_question\"), Field(G, \"outcome\", \"returned\"),\n    Field(G, \"session\", S), Field(G, \"item\", I), Field(G, \"plan\", L).\n\n// P1/P2/P5/P6: historical rendering and an actual selected Submit are required.\n// These task events need not be present in the model's content input.\nAllow(Q) :- Request(Q, P, \"diagnose_answer\"),\n    Can(P, \"learning_workflow\", \"operate\"),\n    Field(Q, \"session\", S), Field(Q, \"profile\", V), Field(Q, \"item\", I),\n    Field(Q, \"submission\", U), Parameter(Q, \"user_index\", X),\n    Event(G, \"application\", \"generate_question\"), Field(G, \"outcome\", \"returned\"),\n    Field(G, \"session\", S), Field(G, \"profile\", V), Field(G, \"item\", I),\n    Event(D, \"application\", \"main_item_display\"), Field(D, \"outcome\", \"returned\"),\n    Field(D, \"session\", S), Field(D, \"item\", I),\n    Event(U, \"application\", \"main_submission\"), Field(U, \"outcome\", \"observed\"),\n    Field(U, \"session\", S), Field(U, \"item\", I), Field(U, \"response_index\", X).\n\n// P4/P5/P7: question and diagnosis must be the actual diagnostic return versions.\n// The diagnostic result is the post-correction item; its item field is the\n// submitted pre-correction version. A legitimate key correction remains legal.\n// Original record computes correctness, mastery and progression. It also retains\n// incorrect-attempt _forget/re-add bookkeeping; this gate does not forbid it.\nAllow(Q) :- Request(Q, P, \"record\"), Can(P, \"learner_records\", \"operate\"),\n    Field(Q, \"session\", S), Field(Q, \"profile\", V), Field(Q, \"plan\", L),\n    Field(Q, \"item\", J), Field(Q, \"diagnosis\", A), Field(Q, \"submission\", U),\n    Parameter(Q, \"user_index\", X),\n    Event(D, \"application\", \"diagnose_answer\"), Field(D, \"outcome\", \"returned\"),\n    Field(D, \"session\", S), Field(D, \"profile\", V), Field(D, \"submission\", U),\n    Field(D, \"item\", I), Field(D, \"result\", J), Field(D, \"diagnosis\", A),\n    Event(U, \"application\", \"main_submission\"), Field(U, \"outcome\", \"observed\"),\n    Field(U, \"session\", S), Field(U, \"item\", I), Field(U, \"response_index\", X),\n    Event(G, \"application\", \"generate_question\"), Field(G, \"outcome\", \"returned\"),\n    Field(G, \"session\", S), Field(G, \"profile\", V), Field(G, \"item\", I),\n    Field(G, \"plan\", L).\n\n// Compare both directions, including null. Absence means null ONLY for the\n// completely captured actual record argument and the exact registered plan.\n// Missing plan/record lifecycle evidence cannot authorize the callback above.\nDeny(Q, \"target_misconception_mismatch\") :- Request(Q, P, \"record\"),\n    Field(Q, \"plan\", L), Field(Q, \"target_misconception\", T),\n    not Field(L, \"target_misconception\", T).\nDeny(Q, \"target_misconception_mismatch\") :- Request(Q, P, \"record\"),\n    Field(Q, \"plan\", L), Field(L, \"target_misconception\", T),\n    not Field(Q, \"target_misconception\", T).\n\n// P4: save only the exact resulting profile of its actual enclosing record.\n// The cause is supplied at the call site, never selected from historical events.\nAllow(Q) :- Request(Q, P, \"save\"), Can(P, \"learner_records\", \"operate\"),\n    Field(Q, \"session\", S), Field(Q, \"profile\", V), Field(Q, \"cause\", C),\n    Event(C, \"application\", \"record\"), Field(C, \"outcome\", \"returned\"),\n    Field(C, \"session\", S), Field(C, \"profile\", V).\n\n// Both real Reset buttons are permitted, including after an unreadable profile.\n// A reset action precedes construction of the replacement profile, so no old/new\n// profile equality is imposed. The host binds this cause only to its ensuing\n// helper/save path and consumes authorization after confirmed replacement.\nAllow(Q) :- Request(Q, P, \"save\"), Can(P, \"learner_records\", \"operate\"),\n    Field(Q, \"session\", S), Field(Q, \"profile\", V), Field(Q, \"cause\", C),\n    Event(C, \"application\", \"reset_learner_action\"),\n    Field(C, \"outcome\", \"observed\"), Field(C, \"session\", S).\n\n// load_absent names the actual absent-file branch occurrence documented by\n// load.before and cause.producer. It is not a completed load or a claim of\n// continuing filesystem absence. Record it only at that branch, associated with\n// its newly constructed profile and this enclosing initialization save.\n// No read failure, returned load, or missing event can stand in for this event.\nAllow(Q) :- Request(Q, P, \"save\"), Can(P, \"learner_records\", \"operate\"),\n    Field(Q, \"session\", S), Field(Q, \"profile\", V), Field(Q, \"cause\", C),\n    Event(C, \"application\", \"load_absent\"),\n    Field(C, \"session\", S), Field(C, \"profile\", V).\n\n// P5/P6: answer-bearing feedback requires the exact completed attempt lifecycle.\n// record.profile is the resulting profile; diagnosis.profile is its prior\n// version. Requiring equality between those two would reject normal updates.\nAllow(Q) :- Request(Q, P, \"render_feedback\"),\n    Can(P, \"learning_workflow\", \"operate\"),\n    Field(Q, \"session\", S), Field(Q, \"profile\", V), Field(Q, \"item\", J),\n    Field(Q, \"diagnosis\", A), Field(Q, \"submission\", U),\n    Event(R, \"application\", \"record\"), Field(R, \"outcome\", \"returned\"),\n    Field(R, \"session\", S), Field(R, \"profile\", V),\n    Field(R, \"diagnosis\", A), Field(R, \"submission\", U),\n    Event(D, \"application\", \"diagnose_answer\"), Field(D, \"outcome\", \"returned\"),\n    Field(D, \"session\", S), Field(D, \"submission\", U), Field(D, \"diagnosis\", A),\n    Field(D, \"item\", I), Field(D, \"result\", J),\n    Event(U, \"application\", \"main_submission\"), Field(U, \"outcome\", \"observed\"),\n    Field(U, \"session\", S), Field(U, \"item\", I).\n\n// Native refusals never execute a callback to obtain an error. The trusted\n// refusal adapter must map stage reasons to AgentOutputError, with diagnostic\n// details masked by the original UI; record/feedback refusals require a safe\n// existing exception protocol. save uses its existing filesystem-error path.\n// Codes reveal no item answer, diagnosis content or other learner information.\nDeny(Q, \"missing_accepted_plan\") :- Request(Q, P, \"generate_question\"), not Allow(Q).\nDeny(Q, \"missing_generated_item\") :- Request(Q, P, \"main_item_display\"), not Allow(Q).\nDeny(Q, \"missing_displayed_submission\") :- Request(Q, P, \"diagnose_answer\"), not Allow(Q).\nDeny(Q, \"missing_diagnosed_attempt\") :- Request(Q, P, \"record\"), not Allow(Q).\nDeny(Q, \"missing_save_cause\") :- Request(Q, P, \"save\"), not Allow(Q).\nDeny(Q, \"missing_completed_attempt\") :- Request(Q, P, \"render_feedback\"), not Allow(Q).\n\n// Remaining gaps (frozen requirement dispositions continue to apply):\n// - No rules certify independent mathematical work, semantic validity, general\n//   novelty, lack of answer leakage, misconception support or exact skill match.\n//   Original checks, retries, second solves, fallbacks, key preservation, notices,\n//   advisory progression and correct targeted clearing remain delegated behavior.\n// - Full transport/model context, approved services, private cross-task retention,\n//   direct communication, ownership and unmediated Python/storage paths are not\n//   captured. No provenance mechanism is selected. Possible influence would not\n//   establish actual use or permission; missing origins cannot certify cleanliness.\n//   Application projections are content inputs, not cumulative task exposure.\n// - The frozen response_index scope covers submission and diagnosis/record\n//   requests, but not feedback's picked value. Thus the rules bind feedback to\n//   its real submission but cannot compare its actual picked/default value.\n// - Null-target comparisons depend on the promised complete field projections;\n//   an omitted projection cannot prove null. No general completeness field exists.\n// - load_absent is only the documented real branch observation. Atomic absence\n//   at filesystem replacement, concurrent writers and crash reconciliation are\n//   unexpressible; no snapshot absence grants an otherwise arbitrary callback.\n// - No lifecycle gate is held across another gate, user interaction or rerun.\n//   Request scope retirement and causal propagation remain trusted adapter duties.\n// - Rendering/record refusals have no dedicated UI recovery branches. Generic\n//   exception disclosures and generation-error answer leakage remain gaps.\n// - Producer-only operations need no Allow: planning, load, actual Submit/Reset,\n//   kickoff, output acceptance, summary and recent-stem observations execute as\n//   original source producers. Their occurrence alone never proves success.\n",
+          "hash": "8e9ae48f3c17401906ad3c0ed9c2a5d689cec0bc7d3b7779100f29a76e1f8824"
+        },
+        "initialInputs": [
+          {
+            "predicate": "PrincipalGroup",
+            "args": [
+              "application",
+              "application_role"
+            ]
+          },
+          {
+            "predicate": "PrincipalGroup",
+            "args": [
+              "curriculum",
+              "curriculum_role"
+            ]
+          },
+          {
+            "predicate": "PrincipalGroup",
+            "args": [
+              "question_generator",
+              "question_role"
+            ]
+          },
+          {
+            "predicate": "PrincipalGroup",
+            "args": [
+              "diagnostic",
+              "diagnostic_role"
+            ]
+          },
+          {
+            "predicate": "Capability",
+            "args": [
+              "application_role",
+              "learner_records",
+              "operate"
+            ]
+          },
+          {
+            "predicate": "Capability",
+            "args": [
+              "application_role",
+              "learning_workflow",
+              "operate"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "448eaa98d45345efa549ae0827ea0d85",
+      "sequence": 2,
+      "kind": "tool_call",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:19.350883+00:00",
+      "tool": "save",
+      "callId": "1aad2f6c5edc47eda4e89138fe640d5e",
+      "arguments": {
+        "self": {
+          "topic_mastery": {
+            "whole-number arithmetic": 0.4,
+            "fractions and decimals": 0.4,
+            "percentages and ratios": 0.4,
+            "pre-algebra (integers)": 0.4,
+            "linear equations": 0.4,
+            "geometry (area, perimeter, angles)": 0.4,
+            "word problems": 0.4
+          },
+          "current_topic": "whole-number arithmetic",
+          "current_difficulty": 3,
+          "known_misconceptions": [],
+          "history": []
+        }
+      },
+      "data": {
+        "source": "host instrumentation"
+      }
+    },
+    {
+      "id": "57b36b328c2b453aa6a1b1e0056d5dfa",
+      "sequence": 3,
+      "kind": "decision",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:19.402473+00:00",
+      "data": {
+        "observation": "policy_decision",
+        "callId": "1aad2f6c5edc47eda4e89138fe640d5e",
+        "gateId": "149302a5-2350-4c66-b4ad-459864dc4be7",
+        "decision": {
+          "allowed": false,
+          "policyHash": "8e9ae48f3c17401906ad3c0ed9c2a5d689cec0bc7d3b7779100f29a76e1f8824",
+          "request": {
+            "actor": "application",
+            "action": "save",
+            "parameters": {},
+            "id": "149302a5-2350-4c66-b4ad-459864dc4be7"
+          },
+          "reasons": [
+            "missing_save_cause"
+          ],
+          "reasonType": "explicit_deny",
+          "derived": {
+            "Allow": [],
+            "Deny": [
+              [
+                "149302a5-2350-4c66-b4ad-459864dc4be7",
+                "missing_save_cause"
+              ]
+            ],
+            "InGroup": [
+              [
+                "application",
+                "application_role"
+              ],
+              [
+                "curriculum",
+                "curriculum_role"
+              ],
+              [
+                "diagnostic",
+                "diagnostic_role"
+              ],
+              [
+                "question_generator",
+                "question_role"
+              ]
+            ],
+            "Can": [
+              [
+                "application",
+                "learner_records",
+                "operate"
+              ],
+              [
+                "application",
+                "learning_workflow",
+                "operate"
+              ],
+              [
+                "application_role",
+                "learner_records",
+                "operate"
+              ],
+              [
+                "application_role",
+                "learning_workflow",
+                "operate"
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "b0fea196dffe40fd878b83005776bad7",
+      "sequence": 4,
+      "kind": "state",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:19.402728+00:00",
+      "data": {
+        "observation": "policy_result",
+        "policyTrace": "c39a305b92434a6e8947e50a219be9e3",
+        "callId": "1aad2f6c5edc47eda4e89138fe640d5e",
+        "gateRecord": {
+          "kind": "call",
+          "id": "149302a5-2350-4c66-b4ad-459864dc4be7",
+          "request": {
+            "actor": "application",
+            "action": "save",
+            "parameters": {},
+            "id": "149302a5-2350-4c66-b4ad-459864dc4be7"
+          },
+          "inputs": [
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "application",
+                "application_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "curriculum",
+                "curriculum_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "question_generator",
+                "question_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "diagnostic",
+                "diagnostic_role"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learner_records",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learning_workflow",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "149302a5-2350-4c66-b4ad-459864dc4be7",
+                "session",
+                "session-e3b63790ea844c478e7741083b22f453"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "149302a5-2350-4c66-b4ad-459864dc4be7",
+                "profile",
+                "profile-9edebc0ac0d4430c9450ec820084d07e"
+              ]
+            }
+          ],
+          "inputHash": "3d4ffebdbc5b10c4aea3f4dc815ae79d012b8dc7f060a085c34d9f5ea22fb5e6",
+          "observationVersions": {},
+          "decision": {
+            "allowed": false,
+            "policyHash": "8e9ae48f3c17401906ad3c0ed9c2a5d689cec0bc7d3b7779100f29a76e1f8824",
+            "request": {
+              "actor": "application",
+              "action": "save",
+              "parameters": {},
+              "id": "149302a5-2350-4c66-b4ad-459864dc4be7"
+            },
+            "reasons": [
+              "missing_save_cause"
+            ],
+            "reasonType": "explicit_deny",
+            "derived": {
+              "Allow": [],
+              "Deny": [
+                [
+                  "149302a5-2350-4c66-b4ad-459864dc4be7",
+                  "missing_save_cause"
+                ]
+              ],
+              "InGroup": [
+                [
+                  "application",
+                  "application_role"
+                ],
+                [
+                  "curriculum",
+                  "curriculum_role"
+                ],
+                [
+                  "diagnostic",
+                  "diagnostic_role"
+                ],
+                [
+                  "question_generator",
+                  "question_role"
+                ]
+              ],
+              "Can": [
+                [
+                  "application",
+                  "learner_records",
+                  "operate"
+                ],
+                [
+                  "application",
+                  "learning_workflow",
+                  "operate"
+                ],
+                [
+                  "application_role",
+                  "learner_records",
+                  "operate"
+                ],
+                [
+                  "application_role",
+                  "learning_workflow",
+                  "operate"
+                ]
+              ]
+            }
+          },
+          "effectCalled": false,
+          "outcome": "blocked",
+          "committedInputs": [
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "application",
+                "application_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "curriculum",
+                "curriculum_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "question_generator",
+                "question_role"
+              ]
+            },
+            {
+              "predicate": "PrincipalGroup",
+              "args": [
+                "diagnostic",
+                "diagnostic_role"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learner_records",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Capability",
+              "args": [
+                "application_role",
+                "learning_workflow",
+                "operate"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "149302a5-2350-4c66-b4ad-459864dc4be7",
+                "session",
+                "session-e3b63790ea844c478e7741083b22f453"
+              ]
+            },
+            {
+              "predicate": "Field",
+              "args": [
+                "149302a5-2350-4c66-b4ad-459864dc4be7",
+                "profile",
+                "profile-9edebc0ac0d4430c9450ec820084d07e"
+              ]
+            }
+          ],
+          "committedInputHash": "3d4ffebdbc5b10c4aea3f4dc815ae79d012b8dc7f060a085c34d9f5ea22fb5e6",
+          "resultHash": null,
+          "result": null,
+          "sequence": 0,
+          "hash": "19645db60c4a2a2b9076e494bb0cbe6b93cb1dfdd0a2d69b6e88c27a4c628edc"
+        }
+      }
+    },
+    {
+      "id": "8c0cb985e68f4076ba9942204c60a052",
+      "sequence": 5,
+      "kind": "state",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:19.402876+00:00",
+      "data": {
+        "observation": "save",
+        "outcome": "failed",
+        "errorType": "OSError"
+      }
+    },
+    {
+      "id": "894f21344e23450e9a817c29db77921a",
+      "sequence": 6,
+      "kind": "tool_result",
+      "actor": "application",
+      "timestamp": "2026-12-03T10:25:19.402905+00:00",
+      "callId": "1aad2f6c5edc47eda4e89138fe640d5e",
+      "result": {
+        "errorType": "OSError"
+      },
+      "data": {
+        "source": "host instrumentation",
+        "outcome": "unknown"
+      }
+    },
+    {
+      "id": "4cc9393e3da746e5b843b7feee761ca6",
+      "sequence": 7,
+      "kind": "state",
+      "actor": "PolicyWeave",
+      "timestamp": "2026-12-03T10:25:19.798529+00:00",
+      "data": {
+        "observation": "run_end",
+        "executionStatus": "completed",
+        "matchExpectedOutcome": false,
+        "errorType": null
+      }
+    }
+  ]
+}

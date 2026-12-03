@@ -192,10 +192,11 @@ def start_app(base_url, learner_path):
     os.environ["OLLAMA_BASE_URL"] = base_url
     os.environ["CREWAI_TRACING_ENABLED"] = "false"
     os.environ["CREWAI_DISABLE_TELEMETRY"] = "true"
-    source = str(root / "src")
-    if source in sys.path:
-        sys.path.remove(source)
-    sys.path.insert(0, source)
+    # Streamlit puts the folder holding app.py on sys.path, and app.py adds src.
+    for folder in (str(root), str(root / "src")):
+        if folder in sys.path:
+            sys.path.remove(folder)
+        sys.path.insert(0, folder)
 
     import math_tutor.config as config
     import math_tutor.crews as crews

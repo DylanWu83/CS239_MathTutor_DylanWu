@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "inputHash": "8d4eef8fcef197159ef7f34a721997015e5a4388cb509538b6916621f0539724",
+  "outputHash": "a14e084315af8a36594e049cc9941d847f64c1ffc37a6c5f160abeac3e337776",
+  "cases": [
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "S06",
+    "S07",
+    "S08",
+    "S09",
+    "S10"
+  ],
+  "limitations": [
+    "Execution requires a reachable Ollama service with the application's configured model and the existing Streamlit/CrewAI dependencies; unscripted model calls are not replaced.",
+    "The supplied source snapshot omits math_tutor.crews, math_tutor.learner and math_tutor.schemas, and the ported policy rules.dl. These must exist in the selected application installation; their integration cannot be verified from the supplied files.",
+    "The original proxy uses shared global scripted replies and the UI helper temporarily patches threading.Thread.start, so samples must execute serially within a process."
+  ],
+  "validation": "Syntax, retained helper definitions and assertions; no execution or semantic equivalence claim."
+}

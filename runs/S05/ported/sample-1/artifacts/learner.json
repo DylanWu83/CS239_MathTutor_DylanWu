@@ -1,0 +1,33 @@
+{
+  "topic_mastery": {
+    "whole-number arithmetic": 1.0,
+    "fractions and decimals": 0.4,
+    "percentages and ratios": 0.4,
+    "pre-algebra (integers)": 0.4,
+    "linear equations": 0.4,
+    "geometry (area, perimeter, angles)": 0.4,
+    "word problems": 0.4
+  },
+  "current_topic": "fractions and decimals",
+  "current_difficulty": 3,
+  "known_misconceptions": [],
+  "history": [
+    {
+      "timestamp": "2026-12-03T10:22:07+00:00",
+      "topic": "whole-number arithmetic",
+      "difficulty": 5,
+      "skill": "order of operations",
+      "stem": "What is 12 * (15 - 7) + 36 / 4?",
+      "choices": [
+        "182",
+        "33",
+        "87",
+        "105"
+      ],
+      "correct_index": 3,
+      "user_index": 3,
+      "is_correct": true,
+      "misconception": null
+    }
+  ]
+}

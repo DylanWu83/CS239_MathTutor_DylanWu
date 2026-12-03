@@ -1,0 +1,33 @@
+{
+  "topic_mastery": {
+    "whole-number arithmetic": 0.48,
+    "fractions and decimals": 0.4,
+    "percentages and ratios": 0.4,
+    "pre-algebra (integers)": 0.4,
+    "linear equations": 0.4,
+    "geometry (area, perimeter, angles)": 0.4,
+    "word problems": 0.4
+  },
+  "current_topic": "whole-number arithmetic",
+  "current_difficulty": 3,
+  "known_misconceptions": [],
+  "history": [
+    {
+      "timestamp": "2026-12-03T10:07:58+00:00",
+      "topic": "whole-number arithmetic",
+      "difficulty": 3,
+      "skill": "Addition and subtraction of multi-digit numbers",
+      "stem": "Calculate the result of 456 - 237 + 189.",
+      "choices": [
+        "486",
+        "221",
+        "332",
+        "408"
+      ],
+      "correct_index": 3,
+      "user_index": 3,
+      "is_correct": true,
+      "misconception": null
+    }
+  ]
+}

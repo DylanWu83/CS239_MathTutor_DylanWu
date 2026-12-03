@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "sourceCommit": "6a52c1860af8678a6f6e590373c239c618bff21d",
+  "policyHash": "949a7ada0104a41e1015276d6b7cec69995928405d75f88dfd15f5529a6fa588",
+  "applicationFiles": {
+    "app.py": "908b33f7a133ad01769e09d5eb11c9c2347dce51f42d75c289fbca4bb0b10efd",
+    "policy_port/__init__.py": "7a9ce16372fbe15399e12f36c3ae9b60ffcdc62ec221c5084eb8015081202e30",
+    "policy_port/binding.py": "ff499c38f7530599fc116e8236dd32d02369b8e94063a4d0cd3575f57d94c380",
+    "policy_port/adapter.py": "b1b4ba459fc4de0cc8a0176fe7e044884f18a3d127a0e28c8efecd0077e769c2",
+    "policy_port/rules.dl": "68ce190b6f17cce2f10a4ba3b1d3abd7e70674370164b18b01573c4ca8468f4e",
+    "src/math_tutor/schemas.py": "c4308d515116ae04afb2a792525519da728e625c25385e1c3a9e0738bedf889c",
+    "src/math_tutor/__init__.py": "afcfd5b7f015daadfee98706d965d28e4cdc16af0c0c744bd288f70ea7f1aa07",
+    "src/math_tutor/learner.py": "f48850232be5f43553b4b9eb266fab8ce977cf3382b992315fb2562b3859f798",
+    "src/math_tutor/mathcheck.py": "61689dafaa83eb4541e80535e2d976573d41c1e811127f53189502361e441416",
+    "src/math_tutor/config.py": "a0185a64b51dde4072355fb0eff82e4c700029299d26afc0ae6c5680d3588977",
+    "src/math_tutor/llm.py": "b12db498d6ba83a1800bb0f68d49f7c5968a457fd65b771d20adb7b7b7f23e4c",
+    "src/math_tutor/jsonutil.py": "95ae71fd7e5f739dd171f6cd2af4914837b45ccf567a977181978ff646b72384",
+    "src/math_tutor/agents.py": "74b2b0f72b1cfa6b74cad94abf94589f115009210a5ed6ba34bbb0cec3aa1770",
+    "src/math_tutor/crews.py": "33ed65593cc4983bd76c1cd7f0c166180a6fe9ed25581987ad26a89993628bc0",
+    "MathTutor/agents/diagnostic.md": "5bfc1c3844e25d61cbec42e6fd31f6003b4ec191195f4e0988d2f4b9d30e9770",
+    "MathTutor/agents/question_generator.md": "5698d5f1e9c7d9adf7295221534cf25cfbfea852481e045c017c96f30cc18700",
+    "MathTutor/agents/curriculum.md": "2a049d128765cb5bf20710def22da2f4898394d065a9e0be69e37a64bb6b79fa"
+  },
+  "assets": {
+    "execution.json": "9c9791a72d601bc3612409beb50fa9385add64f97654afa7d6659b1e2210a3cd",
+    "description.md": "0b785006816e14bc01645f5cc2b0740dd0b04238a198909c5c04083d9e2f41b2",
+    "alignment.json": "a5c31f0cee14a76aa9e421f5d4d0c731a6f382d5008561459a3c66c66bb87f87"
+  },
+  "validation": "Source correspondence and development checks; not a semantic proof.",
+  "presentation": "Business descriptions; implementation-language naming omitted. Original model output retained privately.",
+  "model": "openai/gpt-6.1-sol",
+  "id": "67c143ba04c700fb64befc9cf53968d91d935fb370815be7c0e34597507f34e2"
+}
