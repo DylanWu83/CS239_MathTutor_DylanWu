@@ -6,11 +6,11 @@ Local multi-agent study app: **CrewAI** agents talk to **Ollama** on your machin
 
 | File | Contents |
 | --- | --- |
-| [`app.md`](app.md) | Purpose and supported tasks |
-| [`policy.md`](policy.md) | Policies P1–P10 |
-| [`tools.md`](tools.md) | Agent tools (none) |
-| [`agents/`](agents/) | One spec per agent, including the actual system and task prompts |
-| [`episodes/`](episodes/) | Example episodes with policy IDs |
+| [`app.md`](MathTutor/app.md) | Purpose and supported tasks |
+| [`policy.md`](MathTutor/policy.md) | Policies P1–P7 |
+| [`tools.md`](MathTutor/tools.md) | Agent tools (none) |
+| [`agents/`](MathTutor/agents/) | One spec per agent, including the actual system and task prompts |
+| [`episodes/`](MathTutor/episodes/) | Example episodes with policy IDs |
 
 ## Source and tests (whole archive)
 
@@ -20,7 +20,7 @@ Setup, dependencies, run instructions, example usage, and external requirements 
 app.py                 Streamlit UI
 src/math_tutor/        Agents, crews, learner state
 src/README.md          Setup and run
-tests/README.md        Test cases
+tests/                 Automated tests and test-case descriptions
 requirements.txt
 .env.example
 ```

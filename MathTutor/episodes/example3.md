@@ -12,7 +12,7 @@ This example is **hypothetical**. It shows a policy rejection, not a successful 
 
 1. **Application.** Calls `plan_next_item(profile)`.
 2. **Curriculum and Adaptive Difficulty Designer.** Returns a plan for an unsupported objective such as `"calculus"`.
-3. **Application.** Validates the plan against the configured learning objectives and expected output. Because the objective is not supported, the plan is rejected and the application reports that it could not prepare the next item.
+3. **Application.** Validates the plan against the configured learning objectives and expected output. Because the objective is not supported, the plan is rejected. The application tells the curriculum agent why and asks again, up to three tries in total. The agent keeps proposing unsupported objectives, so the application reports that it could not prepare the next item.
 4. The question generator is **not** started because it has no accepted plan. The learner profile is **not** updated.
 
 ## Policy connection

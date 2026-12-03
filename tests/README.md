@@ -1,60 +1,79 @@
 # Test cases
 
-Automated tests are not shipped in this repository. The cases below describe checks that match the policies in `policy.md` and the schemas in `src/math_tutor/schemas.py`. They can be run as unit tests against the Pydantic models and `LearnerProfile.record`, or as manual Streamlit sessions.
+Run from the repository root. Agent outputs are canned, so Ollama is not needed, and the saved learner profile is not touched.
 
-## T1. Canonical topics only (P1)
+```powershell
+python -m unittest discover tests
+```
 
-- **Input:** `LessonPlan` / `Diagnosis` JSON with `topic` or `recommended_topic` set to `calculus`, `Algebra II`, or another unknown label.
-- **Expected:** Validation raises; the UI does not show a new topic category and does not write a new mastery key.
+The cases below are covered by `tests/test_math_tutor.py`. Policy IDs refer to `MathTutor/policy.md`.
 
-## T2. Topic aliases (P1)
+## T1. Supported topics only (P5)
 
-- **Input:** `topic` = `prealgebra`, `integers`, or `geometry`.
-- **Expected:** Canonicalized to `pre-algebra (integers)` or `geometry (area, perimeter, angles)`, respectively.
+- **Input:** A plan with `topic` set to `calculus` or `Algebra II`.
+- **Expected:** Validation fails. After three rejected plans, planning fails and nothing is recorded.
 
-## T3. Difficulty bounds (P2)
+## T2. Topic aliases (P5)
 
-- **Input:** `difficulty` = `0`, `6`, or a non-integer that cannot be parsed.
-- **Expected:** Parsed values are clamped to 1–5 when `_as_int` succeeds; invalid payloads fail `LessonPlan` / `Diagnosis` validation.
+- **Input:** `topic` = `prealgebra` or `geometry`.
+- **Expected:** Canonicalized to `pre-algebra (integers)` or `geometry (area, perimeter, angles)`.
 
-## T4. Four choices and unique correct answer (P3)
+## T3. Difficulty values (P5)
 
-- **Input:** Question JSON with three choices, or with `correct_answer` that matches zero or two choices.
-- **Expected:** `MultipleChoiceQuestion` validation fails. A valid four-choice item with a unique matching `correct_answer` is accepted, and `correct_index` is set from that match.
+- **Input:** A plan `difficulty` of `0`, `6`, or a value that is not a whole number.
+- **Expected:** `0` and `6` are clamped to 1 and 5; other values fail validation.
 
-## T5. Choice shuffle (P3)
+## T4. Four choices and one correct answer (P5, P6)
 
-- **Input:** A valid generated question whose original `correct_index` is `0`.
-- **Expected:** After `generate_question`, `choices` may be in a new order and `correct_index` still points at the same `correct_answer` text.
+- **Input:** Three choices, duplicate or numerically equal choices, or a `correct_answer` that matches no choice.
+- **Expected:** Validation fails. For a valid item, `correct_index` is set from `correct_answer`.
 
-## T6. Correct attempt clears misconception field (P7)
+## T5. Messy model output (P5)
 
-- **Input:** `LearnerProfile.record` with `user_index` equal to `correct_index` and a diagnosis that still includes a misconception string.
-- **Expected:** Stored attempt has `misconception` = `null`; `known_misconceptions` is not appended.
+- **Input:** JSON inside code fences or prose, with raw line breaks, LaTeX, choice labels, or distractor notes in different shapes.
+- **Expected:** The content is recovered, and each distractor note stays with its choice.
 
-## T7. Incorrect attempt records misconception (P7, P10)
+## T6. The answer is confirmed before display (P6)
 
-- **Input:** Wrong `user_index`, diagnosis with a non-empty misconception and `recommended_difficulty` ≤ current difficulty.
-- **Expected:** History row is incorrect; misconception is appended if new; `current_difficulty` does not increase.
+- **Input:** An item whose answer fails exact calculation, such as the `-15 + 7 - 4 + 9 = 7` item in `MathTutor/traces/trace3.md`; or a word problem where the second solve disagrees.
+- **Expected:** The item is rejected and a new one is requested. The second solve never sees the key or the explanation.
 
-## T8. Diagnostic override of the answer key (P4)
+## T7. The item matches its plan and is new (P3, P6)
 
-- **Input:** Generator key says index 0 is correct; diagnostic returns `validated_correct_index` = `2`; learner picked `2`.
-- **Expected:** After `diagnose_answer`, the learner is marked correct and the displayed key follows index 2.
+- **Input:** An item with another topic or difficulty, or one that was already asked.
+- **Expected:** Rejected and retried.
 
-## T9. No agent tools (tools.md)
+## T8. Diagnosis disagrees with the key (P6)
 
-- **Input:** Inspect `curriculum_agent`, `question_agent`, and `diagnostic_agent`.
-- **Expected:** No CrewAI tools attached; `allow_delegation` is false (P5).
+- **Input:** A diagnosis that returns a different correct choice once; twice; or for an exactly computed key.
+- **Expected:** Once: the key stands. Twice: the key is replaced and the learner is told. Computed key: never replaced.
 
-## T10. Local persistence and reset (P6, P9)
+## T9. Contradictory diagnosis (P5)
 
-- **Input:** Complete one round, then click **Reset learner data**.
-- **Expected:** After the round, `data/learner.json` contains the attempt. After reset, mastery returns to defaults, history is empty, and misconceptions are cleared. LLM calls use `ollama/{OLLAMA_MODEL}` at `OLLAMA_BASE_URL`.
+- **Input:** Feedback that praises a wrong choice or never mentions it, or a misconception on a correct choice.
+- **Expected:** Rejected and retried. The grade itself comes from the choices, never from the model.
 
-## T11. Mastery-based difficulty and progression (P11)
+## T10. Misconceptions (P6, P7)
 
-- **Input:** Plan for a topic with mastery scores `0.0`, `0.2`, `0.4`, `0.6`, `0.8`, and `1.0`.
-- **Expected:** Difficulties are respectively `1`, `2`, `3`, `4`, `5`, and `5`, independent of the model's recommended difficulty.
-- **Input:** The current topic has mastery `1.0`, or an attempt raises its mastery to `1.0`.
-- **Expected:** The curriculum chooses the following canonical topic in `TOPICS`; after the last topic, it wraps to the first.
+- **Input:** Correct and incorrect attempts, with and without a targeted misconception, and a misconception whose calculation does not give the learner's choice.
+- **Expected:** An unsupported misconception is retried, then dropped. A miss records a supported one once. A correct answer never records one, and clears one only if the item targeted it.
+
+## T11. Difficulty and progression (P7)
+
+- **Input:** Mastery of `0.0`, `0.2`, `0.4`, `0.6`, `0.8`, and `1.0`; recommendations for later and earlier topics; mastered topics.
+- **Expected:** Difficulties are `1`, `2`, `3`, `4`, `5`, and `5`. Recommendations never skip ahead and may step back only after a miss. Mastery leads to the next unmastered topic, wrapping at the end; when everything is mastered, topics rotate.
+
+## T12. No agent tools (P1)
+
+- **Input:** Inspect the three agents.
+- **Expected:** No tools are attached, and `allow_delegation` is false.
+
+## T13. Full round in the UI (P2, P4, P5)
+
+- **Input:** Next question, choose, Submit (first with an unusable diagnosis, then a valid one), Continue, Reset learner data.
+- **Expected:** No choice is preselected. The failed diagnosis records nothing; the valid one is saved. Reset restores the defaults.
+
+## T14. Unreadable profile (P4)
+
+- **Input:** A corrupt `learner.json`.
+- **Expected:** The app reports it and leaves the file unchanged until the user clicks Reset learner data.

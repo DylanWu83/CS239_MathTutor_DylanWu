@@ -10,7 +10,7 @@ Application description files for this project live under MathTutor/ (`app.md`, 
 | --- | --- |
 | Python 3.12 | Project was developed with 3.12. |
 | [Ollama](https://ollama.com) | Local LLM server at `http://localhost:11434`. |
-| A pulled chat model | Default in code: `qwen2.5:7b`. `.env.example` uses `llama3.2`. Set `OLLAMA_MODEL` to whichever you pulled. |
+| A pulled chat model | Default: `qwen2.5:7b`. Set `OLLAMA_MODEL` to use another one. |
 
 No OpenAI, Anthropic, or other hosted LLM API key is required. Agents call `ollama/{OLLAMA_MODEL}` through CrewAI’s `LLM` wrapper.
 
@@ -35,10 +35,10 @@ Install Ollama, confirm the service answers at `http://localhost:11434`, and pul
 
 ```powershell
 winget install --id Ollama.Ollama -e --accept-package-agreements --accept-source-agreements
-ollama pull llama3.2
+ollama pull qwen2.5:7b
 ```
 
-For stronger JSON and arithmetic, pull `qwen2.5:7b` and set `OLLAMA_MODEL=qwen2.5:7b` in `.env`.
+Smaller models such as `llama3.2` also run, but make more arithmetic and JSON mistakes, so more items are rejected and retried.
 
 ### 2. Python environment
 
@@ -67,8 +67,10 @@ Copy `.env.example` to `.env` (gitignored). Supported variables:
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `OLLAMA_BASE_URL` | `http://localhost:11434` | Local Ollama HTTP API |
-| `OLLAMA_MODEL` | `qwen2.5:7b` in `config.py`; `llama3.2` in `.env.example` | Model name **without** the `ollama/` prefix |
+| `OLLAMA_MODEL` | `qwen2.5:7b` | Model name **without** the `ollama/` prefix |
 | `CREWAI_DISABLE_TELEMETRY` | `true` | Disable CrewAI telemetry |
+| `CREWAI_TRACING_ENABLED` | `false` | `true` lets CrewAI upload prompts and learner data to app.crewai.com; the app shows a warning while it is on |
+| `MATH_TUTOR_TRACE_FILE` | unset | Append every agent task and output to this local file |
 
 ## Run
 
@@ -80,7 +82,7 @@ streamlit run app.py
 
 Open the URL Streamlit prints (typically `http://localhost:8501`).
 
-The first question is slow: the curriculum agent and the question generator both run before the item appears. After you submit, the diagnostic agent runs.
+The first question is slow: the curriculum agent and the question generator both run before the item appears. Items whose answer cannot be computed exactly are solved a second time, and rejected outputs are retried up to three times. After you submit, the diagnostic agent runs.
 
 ## Example invocation
 
@@ -90,25 +92,33 @@ The first question is slow: the curriculum agent and the question generator both
 4. Read the diagnosis, then click **Continue** for another item.
 5. Optional: **Reset learner data** in the sidebar to wipe `data/learner.json`.
 
-Expected behavior: the sidebar shows topic, difficulty, mastery bars, and any known misconceptions. Difficulty follows the selected topic's mastery band (0.0–<0.2: 1, 0.2–<0.4: 2, 0.4–<0.6: 3, 0.6–<0.8: 4, 0.8–1.0: 5). When a topic reaches 1.0 mastery, the next item moves to the following topic in the curriculum list.
+Expected behavior: the sidebar shows topic, difficulty, mastery bars, and any known misconceptions. Difficulty follows the selected topic's mastery band (0.0–<0.2: 1, 0.2–<0.4: 2, 0.4–<0.6: 3, 0.6–<0.8: 4, 0.8–1.0: 5). A new learner starts at 0.4 mastery (difficulty 3). When a topic reaches 1.0 mastery, the learner moves to the next unmastered topic in the curriculum list. After a wrong answer the app may step back to an earlier unmastered topic, but it never skips ahead.
 
 ## How a round works
 
-1. Curriculum agent reads `data/learner.json` and returns a `LessonPlan`.
-2. Question generator returns a `MultipleChoiceQuestion`. The app shuffles choices.
+1. Curriculum agent receives a summary of the learner profile and the eligible topics, and returns a `LessonPlan`.
+2. Question generator returns a `MultipleChoiceQuestion`. The app confirms the answer (`mathcheck.py`, or a second solve without the key) and shuffles the choices.
 3. The learner picks A–D.
 4. Diagnostic agent returns a `Diagnosis`, including `validated_correct_index`.
 5. The app updates mastery and saves the profile.
 
 Agents do not use function-calling tools (`tools.md` is `None`). JSON from each agent is parsed with Pydantic schemas in `src/math_tutor/schemas.py`.
 
+## Tests
+
+The tests use canned agent outputs, so Ollama does not need to be running:
+
+```powershell
+python -m unittest discover tests
+```
+
 ## Layout
 
 ```
 app.py                 Streamlit UI (run from repository root)
-src/math_tutor/        Agents, crews, learner state, LLM wrapper
+src/math_tutor/        Agents, crews, learner state, answer checks, LLM wrapper
 src/README.md          This file
-tests/README.md        Described test cases
+tests/                 Automated tests and test-case descriptions
 requirements.txt
 .env.example
 ```

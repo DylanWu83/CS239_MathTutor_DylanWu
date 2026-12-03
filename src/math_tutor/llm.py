@@ -3,9 +3,10 @@ from crewai import LLM
 from math_tutor.config import OLLAMA_BASE_URL, OLLAMA_MODEL
 
 
-def local_llm() -> LLM:
+def local_llm(temperature: float) -> LLM:
     return LLM(
         model=f"ollama/{OLLAMA_MODEL}",
         base_url=OLLAMA_BASE_URL,
-        temperature=0.3,
+        temperature=temperature,
+        timeout=300,
     )

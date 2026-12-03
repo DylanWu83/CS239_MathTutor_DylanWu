@@ -11,7 +11,7 @@ Help a learner practice math at an appropriate difficulty while surfacing specif
 ## Supported tasks
 
 - **Start or continue a session.** Load the local learner profile (or create a default profile) and show current topic, difficulty, mastery, and known misconceptions.
-- **Request the next practice item.** The curriculum agent selects a canonical topic, skill, difficulty (1–5), and optional target misconception. The question generator then writes one four-choice item for that plan.
-- **Submit an answer.** The learner picks A–D. The diagnostic agent checks the work, names a misconception when the answer is wrong, explains the correct reasoning, and recommends the next topic and difficulty.
-- **Update the learner model.** After diagnosis, the app records the attempt, adjusts topic mastery, and saves the profile.
+- **Request the next practice item.** The curriculum agent selects an eligible topic (the current one, or an earlier one that needs review), a skill, the difficulty (1–5) that matches the learner's mastery, and an optional target misconception. The question generator then writes one four-choice item for that plan, and the app confirms the answer before showing it.
+- **Submit an answer.** The learner picks A–D. The diagnostic agent checks the work, names a misconception when the wrong answer supports one, explains the correct reasoning, and recommends the next topic and difficulty.
+- **Update the learner model.** After diagnosis, the app records the attempt, adjusts topic mastery, applies its progression rules, and saves the profile.
 - **Reset learner data.** The user may wipe the profile from the sidebar and start over.
