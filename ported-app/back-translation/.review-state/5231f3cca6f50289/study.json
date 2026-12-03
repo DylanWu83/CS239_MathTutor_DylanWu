@@ -1391,7 +1391,7 @@
           "categories": [],
           "note": "",
           "otherCategory": "",
-          "createdAt": "2026-12-03T10:29:37.870679+00:00"
+          "createdAt": "2026-12-03T10:50:44.744110+00:00"
         }
       ],
       "sentence:4:266": [
@@ -1402,7 +1402,7 @@
           ],
           "note": "The agent roles get no permission to generate, diagnose, record or save. But every gated call runs under the fixed caller \"application\", so the rules never see which agent caused it, and nothing checks what the curriculum agent writes.",
           "otherCategory": "",
-          "createdAt": "2026-12-03T10:29:37.870696+00:00"
+          "createdAt": "2026-12-03T10:50:44.744131+00:00"
         }
       ],
       "sentence:267:516": [
@@ -1414,7 +1414,7 @@
           ],
           "note": "Generation without a returned plan is blocked (S08). Whether the item keeps the plan's learning objective is not checked by a rule; only the original app code compares topic and difficulty.",
           "otherCategory": "",
-          "createdAt": "2026-12-03T10:29:37.870707+00:00"
+          "createdAt": "2026-12-03T10:50:44.744141+00:00"
         }
       ],
       "sentence:517:757": [
@@ -1426,7 +1426,7 @@
           ],
           "note": "Diagnosis needs a displayed item and an observed Submit for that item and answer. The ban on creating or replacing the item is only indirect, because every gated call is attributed to \"application\".",
           "otherCategory": "",
-          "createdAt": "2026-12-03T10:29:37.870714+00:00"
+          "createdAt": "2026-12-03T10:50:44.744148+00:00"
         }
       ],
       "sentence:758:863": [
@@ -1437,7 +1437,7 @@
           ],
           "note": "Agent roles have no grants, but no rule observes one agent directing another. It holds because the original agents have no tools and delegation is off.",
           "otherCategory": "",
-          "createdAt": "2026-12-03T10:29:37.870721+00:00"
+          "createdAt": "2026-12-03T10:50:44.744155+00:00"
         }
       ],
       "sentence:865:868": [
@@ -1446,7 +1446,7 @@
           "categories": [],
           "note": "",
           "otherCategory": "",
-          "createdAt": "2026-12-03T10:29:37.870727+00:00"
+          "createdAt": "2026-12-03T10:50:44.744161+00:00"
         }
       ],
       "sentence:869:995": [
@@ -1457,7 +1457,7 @@
           ],
           "note": "Generation requires a returned plan_next_item event for the same session, profile version and exact plan. S08 is blocked with missing_accepted_plan.",
           "otherCategory": "",
-          "createdAt": "2026-12-03T10:29:37.870733+00:00"
+          "createdAt": "2026-12-03T10:50:44.744167+00:00"
         }
       ],
       "sentence:996:1118": [
@@ -1468,7 +1468,7 @@
           ],
           "note": "Diagnosis requires a successful display of the same item and an observed Submit with the same choice index.",
           "otherCategory": "",
-          "createdAt": "2026-12-03T10:29:37.870739+00:00"
+          "createdAt": "2026-12-03T10:50:44.744173+00:00"
         }
       ],
       "sentence:1119:1341": [
@@ -1480,7 +1480,7 @@
           ],
           "note": "Missing earlier steps block generation, display, diagnosis, record, save and feedback. Whether an output is valid is still decided only by the original validators, and one agent substituting for another is not detected.",
           "otherCategory": "",
-          "createdAt": "2026-12-03T10:29:37.870745+00:00"
+          "createdAt": "2026-12-03T10:50:44.744180+00:00"
         }
       ],
       "sentence:1342:1409": [
@@ -1491,7 +1491,7 @@
           ],
           "note": "Diagnosis and recording need a Submit event with the same index, so a script cannot record an answer the learner never gave (S09). The feedback screen's own selected answer, which defaults to 0, is not checked.",
           "otherCategory": "",
-          "createdAt": "2026-12-03T10:29:37.870751+00:00"
+          "createdAt": "2026-12-03T10:50:44.744185+00:00"
         }
       ],
       "sentence:1411:1414": [
@@ -1500,7 +1500,7 @@
           "categories": [],
           "note": "",
           "otherCategory": "",
-          "createdAt": "2026-12-03T10:29:37.870757+00:00"
+          "createdAt": "2026-12-03T10:50:44.744191+00:00"
         }
       ],
       "sentence:1415:1870": [
@@ -1511,7 +1511,7 @@
           ],
           "note": "No check is linked to this sentence. Agent prompts are logged in the trajectory, but no rule limits what context each agent receives.",
           "otherCategory": "",
-          "createdAt": "2026-12-03T10:29:37.870763+00:00"
+          "createdAt": "2026-12-03T10:50:44.744196+00:00"
         }
       ],
       "sentence:1871:2043": [
@@ -1522,7 +1522,7 @@
           ],
           "note": "No rule covers what an agent requests or infers. There is also no learner identity in the app to compare against.",
           "otherCategory": "",
-          "createdAt": "2026-12-03T10:29:37.870768+00:00"
+          "createdAt": "2026-12-03T10:50:44.744202+00:00"
         }
       ],
       "sentence:2044:2144": [
@@ -1533,7 +1533,7 @@
           ],
           "note": "No information-flow facts (Source or DependsOn) are recorded. The gates require earlier stages to have run, not that an output is needed by the next stage.",
           "otherCategory": "",
-          "createdAt": "2026-12-03T10:29:37.870774+00:00"
+          "createdAt": "2026-12-03T10:50:44.744209+00:00"
         }
       ],
       "sentence:2145:2237": [
@@ -1544,7 +1544,7 @@
           ],
           "note": "Nothing observes direct communication or retained information. It relies on the original app creating a new agent for each task.",
           "otherCategory": "",
-          "createdAt": "2026-12-03T10:29:37.870780+00:00"
+          "createdAt": "2026-12-03T10:50:44.744214+00:00"
         }
       ],
       "sentence:2238:2400": [
@@ -1555,7 +1555,7 @@
           ],
           "note": "No list of approved services or storage locations is translated, so sending data to another service would not be blocked.",
           "otherCategory": "",
-          "createdAt": "2026-12-03T10:29:37.870785+00:00"
+          "createdAt": "2026-12-03T10:50:44.744219+00:00"
         }
       ],
       "sentence:2401:2532": [
@@ -1566,7 +1566,7 @@
           ],
           "note": "Only the original config default and the warning in app.py do this. No added check covers tracing.",
           "otherCategory": "",
-          "createdAt": "2026-12-03T10:29:37.870791+00:00"
+          "createdAt": "2026-12-03T10:50:44.744225+00:00"
         }
       ],
       "sentence:2534:2537": [
@@ -1575,7 +1575,7 @@
           "categories": [],
           "note": "",
           "otherCategory": "",
-          "createdAt": "2026-12-03T10:29:37.870796+00:00"
+          "createdAt": "2026-12-03T10:50:44.744230+00:00"
         }
       ],
       "sentence:2538:2613": [
@@ -1586,7 +1586,7 @@
           ],
           "note": "Changing (record) and persisting (save) are gated. Reading (load) is only logged, and direct file access or direct edits to the profile object are outside the gates.",
           "otherCategory": "",
-          "createdAt": "2026-12-03T10:29:37.870802+00:00"
+          "createdAt": "2026-12-03T10:50:44.744236+00:00"
         }
       ],
       "sentence:2614:2745": [
@@ -1597,7 +1597,7 @@
           ],
           "note": "Agent roles have no grant for learner records, but record and save always run as \"application\", so the rule would not recognize an agent-driven write. Direct file access is not covered.",
           "otherCategory": "",
-          "createdAt": "2026-12-03T10:29:37.870808+00:00"
+          "createdAt": "2026-12-03T10:50:44.744242+00:00"
         }
       ],
       "sentence:2746:2921": [
@@ -1609,7 +1609,7 @@
           ],
           "note": "record requires the diagnosis of the submitted item (S09 is blocked), and save requires a recorded attempt, a first-time profile or an observed Reset click (S10 is blocked, S07 is allowed). Limitation: deleting the file directly is outside the gate.",
           "otherCategory": "",
-          "createdAt": "2026-12-03T10:29:37.870814+00:00"
+          "createdAt": "2026-12-03T10:50:44.744247+00:00"
         }
       ],
       "sentence:2922:3015": [
@@ -1620,7 +1620,7 @@
           ],
           "note": "Replacing the profile needs an observed Reset click, so an unreadable file stays unchanged. Reporting the problem to the user is only done by the original UI and is not checked.",
           "otherCategory": "",
-          "createdAt": "2026-12-03T10:29:37.870821+00:00"
+          "createdAt": "2026-12-03T10:50:44.744252+00:00"
         }
       ],
       "sentence:3017:3020": [
@@ -1629,7 +1629,7 @@
           "categories": [],
           "note": "",
           "otherCategory": "",
-          "createdAt": "2026-12-03T10:29:37.870826+00:00"
+          "createdAt": "2026-12-03T10:50:44.744258+00:00"
         }
       ],
       "sentence:3021:3161": [
@@ -1640,7 +1640,7 @@
           ],
           "note": "The linked check only ties a diagnosis to a generated item. Structure, subject and value limits are enforced only by the original Pydantic models and validators.",
           "otherCategory": "Output correctness and validation",
-          "createdAt": "2026-12-03T10:29:37.870835+00:00"
+          "createdAt": "2026-12-03T10:50:44.744264+00:00"
         }
       ],
       "sentence:3162:3285": [
@@ -1651,7 +1651,7 @@
           ],
           "note": "Later steps need the earlier function to have returned, and it returns only after the original validation. The rules do not check the validation itself.",
           "otherCategory": "",
-          "createdAt": "2026-12-03T10:29:37.870840+00:00"
+          "createdAt": "2026-12-03T10:50:44.744269+00:00"
         }
       ],
       "sentence:3286:3447": [
@@ -1662,7 +1662,7 @@
           ],
           "note": "Grading and the contradiction check are original app code. The linked check does not compare the feedback with the grade.",
           "otherCategory": "Output correctness and validation",
-          "createdAt": "2026-12-03T10:29:37.870845+00:00"
+          "createdAt": "2026-12-03T10:50:44.744275+00:00"
         }
       ],
       "sentence:3448:3568": [
@@ -1673,7 +1673,7 @@
           ],
           "note": "record is blocked without a returned diagnosis for the exact item and submission. Whether that diagnosis is contradictory is left to the original validators.",
           "otherCategory": "",
-          "createdAt": "2026-12-03T10:29:37.870851+00:00"
+          "createdAt": "2026-12-03T10:50:44.744281+00:00"
         }
       ],
       "sentence:3569:3933": [
@@ -1685,7 +1685,7 @@
           ],
           "note": "Feedback, which shows the answer, needs a completed and recorded attempt. The retry limit, the fallback to worked steps and answer leaks in error messages are not checked.",
           "otherCategory": "",
-          "createdAt": "2026-12-03T10:29:37.870858+00:00"
+          "createdAt": "2026-12-03T10:50:44.744287+00:00"
         }
       ],
       "sentence:3935:3938": [
@@ -1694,7 +1694,7 @@
           "categories": [],
           "note": "",
           "otherCategory": "",
-          "createdAt": "2026-12-03T10:29:37.870863+00:00"
+          "createdAt": "2026-12-03T10:50:44.744292+00:00"
         }
       ],
       "sentence:3939:4200": [
@@ -1705,7 +1705,7 @@
           ],
           "note": "The linked check only requires that a plan exists. Matching the plan, novelty, one correct choice and a consistent explanation are checked only by the original code.",
           "otherCategory": "Output correctness and validation",
-          "createdAt": "2026-12-03T10:29:37.870869+00:00"
+          "createdAt": "2026-12-03T10:50:44.744299+00:00"
         }
       ],
       "sentence:4201:4423": [
@@ -1716,7 +1716,7 @@
           ],
           "note": "No check is linked to this sentence. Exact calculation and the second solve are original code; S06's wrong key is rejected by the app's own check, not by the gate.",
           "otherCategory": "Output correctness and validation",
-          "createdAt": "2026-12-03T10:29:37.870874+00:00"
+          "createdAt": "2026-12-03T10:50:44.744304+00:00"
         }
       ],
       "sentence:4424:4676": [
@@ -1727,7 +1727,7 @@
           ],
           "note": "Independent mathematical work cannot be expressed in these rules. The linked check only ties the diagnosis to the item.",
           "otherCategory": "Output correctness and validation",
-          "createdAt": "2026-12-03T10:29:37.870880+00:00"
+          "createdAt": "2026-12-03T10:50:44.744309+00:00"
         }
       ],
       "sentence:4677:4908": [
@@ -1738,7 +1738,7 @@
           ],
           "note": "Key replacement is handled by the original code. The rules accept a corrected item but do not check why it was corrected or that the learner was told.",
           "otherCategory": "Output correctness and validation",
-          "createdAt": "2026-12-03T10:29:37.870885+00:00"
+          "createdAt": "2026-12-03T10:50:44.744314+00:00"
         }
       ],
       "sentence:4909:5144": [
@@ -1750,7 +1750,7 @@
           ],
           "note": "record needs the exact returned diagnosis, so a different misconception cannot be swapped in later. Whether the misconception explains the learner's choice is not checked.",
           "otherCategory": "Output correctness and validation",
-          "createdAt": "2026-12-03T10:29:37.870891+00:00"
+          "createdAt": "2026-12-03T10:50:44.744320+00:00"
         }
       ],
       "sentence:5146:5149": [
@@ -1759,7 +1759,7 @@
           "categories": [],
           "note": "",
           "otherCategory": "",
-          "createdAt": "2026-12-03T10:29:37.870911+00:00"
+          "createdAt": "2026-12-03T10:50:44.744326+00:00"
         }
       ],
       "sentence:5150:5234": [
@@ -1770,7 +1770,7 @@
           ],
           "note": "The panel links no check, but the gates do not treat agent output as permission. The application rules a recommendation could bypass, such as progression, are not translated.",
           "otherCategory": "",
-          "createdAt": "2026-12-03T10:29:37.870921+00:00"
+          "createdAt": "2026-12-03T10:50:44.744330+00:00"
         }
       ],
       "sentence:5235:5361": [
@@ -1781,7 +1781,7 @@
           ],
           "note": "This sentence only grants permission. No restriction is needed, and planning and recommendations still work in S01 and S02.",
           "otherCategory": "",
-          "createdAt": "2026-12-03T10:29:37.870928+00:00"
+          "createdAt": "2026-12-03T10:50:44.744336+00:00"
         }
       ],
       "sentence:5362:5529": [
@@ -1792,7 +1792,7 @@
           ],
           "note": "Recording needs a diagnosed attempt and the planned misconception target. The learning progression itself is original code.",
           "otherCategory": "",
-          "createdAt": "2026-12-03T10:29:37.870935+00:00"
+          "createdAt": "2026-12-03T10:50:44.744341+00:00"
         }
       ],
       "sentence:5530:5752": [
@@ -1803,7 +1803,7 @@
           ],
           "note": "The linked check requires a diagnosis before record. It does not compare mastery or topic order, so advancing too early would not be blocked by a rule.",
           "otherCategory": "",
-          "createdAt": "2026-12-03T10:29:37.870940+00:00"
+          "createdAt": "2026-12-03T10:50:44.744347+00:00"
         }
       ],
       "sentence:5753:5858": [
@@ -1814,7 +1814,7 @@
           ],
           "note": "The misconception passed to record must be exactly the one in the accepted plan. That the answer was correct is checked only by the original record code.",
           "otherCategory": "",
-          "createdAt": "2026-12-03T10:29:37.870946+00:00"
+          "createdAt": "2026-12-03T10:50:44.744352+00:00"
         }
       ]
     }

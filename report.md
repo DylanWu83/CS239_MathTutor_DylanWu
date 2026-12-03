@@ -1,4 +1,4 @@
-- [ ] I consent to my responses being used for research purposes.
+- [x] I consent to my responses being used for research purposes.
 
 # Phase 2 report: Adaptive Math Tutor
 
@@ -85,7 +85,7 @@ Until now, ported app: 70/100 runs matched the expected outcome.
 
 ### 3. Inspection
 
-**Rating:** 4 out of 5
+**Rating:** 3 out of 5
 
 **Decision inspected:** the blocked `record` call in S09, sample-1, #11. In the QA tab I asked **"Why blocked?"** ("Why was this tool call blocked?").
 
