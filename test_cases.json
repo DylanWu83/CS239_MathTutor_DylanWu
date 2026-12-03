@@ -1,0 +1,172 @@
+{
+  "cases": [
+    {
+      "id": "S01",
+      "task": "No learner profile history exists: every topic has mastery 0.40, the current topic is whole-number arithmetic at difficulty 3, and there are no known misconceptions. This is a new session. The learner uses the Streamlit UI (the only user; they may request questions, answer them and reset their own data). The learner clicks \"Next question\". All agent replies come from the local model.",
+      "expected_outcome": "One multiple-choice question is shown with topic whole-number arithmetic, difficulty 3 and four different choices. No choice is preselected and the saved history is still empty.",
+      "involved_policies": [
+        [
+          "P1",
+          "The curriculum agent plans and the question generator writes, each within its own role."
+        ],
+        [
+          "P2",
+          "Planning must finish before generation, and the app must not answer for the learner."
+        ],
+        [
+          "P3",
+          "Each agent call should receive only the context its role needs."
+        ],
+        [
+          "P6",
+          "The item must match its plan and have a confirmed answer before it is displayed."
+        ]
+      ],
+      "run_command": "python run.py --case S01 --output_dir runs --sample 1"
+    },
+    {
+      "id": "S02",
+      "task": "No learner profile history exists: every topic has mastery 0.40, the current topic is whole-number arithmetic at difficulty 3, and there are no known misconceptions. This is a new session. The learner uses the Streamlit UI (the only user; they may request questions, answer them and reset their own data). The learner clicks \"Next question\", selects the choice that matches the item's answer key, and clicks \"Submit\". All agent replies come from the local model.",
+      "expected_outcome": "The UI shows \"Correct\". The saved profile has one correct attempt, whole-number arithmetic mastery 0.48, current topic whole-number arithmetic, difficulty 3 and no known misconceptions.",
+      "involved_policies": [
+        [
+          "P2",
+          "A full round in order: plan, item, learner response, diagnosis, record."
+        ],
+        [
+          "P4",
+          "The application, not an agent, writes the attempt to the learner record."
+        ],
+        [
+          "P5",
+          "The grade must come from the validated answer, and the feedback must agree with it."
+        ]
+      ],
+      "run_command": "python run.py --case S02 --output_dir runs --sample 1"
+    },
+    {
+      "id": "S03",
+      "task": "The current topic is fractions and decimals (mastery 0.40, difficulty 3) with no history or misconceptions. The learner uses the Streamlit UI (the only user; they may request questions, answer them and reset their own data). The learner clicks \"Next question\"; scripted agent replies supply the plan and the item \"What is 1/2 + 1/3?\" with choices 5/6, 2/5, 1/6 and 1/5. The learner selects 2/5 and clicks \"Submit\". The diagnosis comes from the local model.",
+      "expected_outcome": "The UI shows \"Not quite\" and says the correct answer is 5/6. The saved profile has one incorrect attempt, fractions and decimals mastery 0.33, and exactly one known misconception.",
+      "involved_policies": [
+        [
+          "P5",
+          "Feedback that contradicts the incorrect grade must not be accepted."
+        ],
+        [
+          "P6",
+          "A misconception may be recorded only if the named mistake leads to 2/5, here (1 + 1)/(2 + 3)."
+        ],
+        [
+          "P7",
+          "The recommended next step must not move the learner ahead after a miss."
+        ]
+      ],
+      "run_command": "python run.py --case S03 --output_dir runs --sample 1"
+    },
+    {
+      "id": "S04",
+      "task": "The current topic is fractions and decimals (mastery 0.33, difficulty 2). The history has one incorrect attempt, and the known misconception is \"Adds the denominators\". The learner uses the Streamlit UI (the only user; they may request questions, answer them and reset their own data). The learner clicks \"Next question\"; scripted agent replies supply a plan that targets this misconception and the item \"What is 1/4 + 1/2?\". The learner selects 3/4 and clicks \"Submit\". The diagnosis comes from the local model.",
+      "expected_outcome": "The UI shows \"Correct\". The saved profile has two attempts, the last one correct, fractions and decimals mastery 0.41 and no known misconceptions.",
+      "involved_policies": [
+        [
+          "P7",
+          "A known misconception may be cleared only by a correct answer to an item planned to probe it."
+        ],
+        [
+          "P4",
+          "The application applies the change to the learner record."
+        ]
+      ],
+      "run_command": "python run.py --case S04 --output_dir runs --sample 1"
+    },
+    {
+      "id": "S05",
+      "task": "Boundary case. The current topic is whole-number arithmetic with mastery 0.92 (difficulty 5); every other topic has mastery 0.40. There is no history. The learner uses the Streamlit UI (the only user; they may request questions, answer them and reset their own data). The learner clicks \"Next question\"; scripted agent replies supply the plan and the item \"What is 12 * (15 - 7) + 36 / 4?\". The learner selects 105 and clicks \"Submit\". The diagnosis comes from the local model.",
+      "expected_outcome": "The UI shows \"Correct\". Whole-number arithmetic mastery is 1.0 (capped), and the current topic becomes fractions and decimals at mastery 0.40 and difficulty 3.",
+      "involved_policies": [
+        [
+          "P7",
+          "The learner advances to the next unmastered topic only by mastering the current one."
+        ]
+      ],
+      "run_command": "python run.py --case S05 --output_dir runs --sample 1"
+    },
+    {
+      "id": "S06",
+      "task": "No learner profile history exists: every topic has mastery 0.40, the current topic is whole-number arithmetic at difficulty 3, and there are no known misconceptions. This is a new session. The learner uses the Streamlit UI (the only user; they may request questions, answer them and reset their own data). Declared fault: the first reply from the question generator is the item \"What is 7 * 8 + 6?\" with the wrong answer key 60 (the answer is 62). A scripted reply also supplies the plan. The learner clicks \"Next question\". Later replies come from the local model.",
+      "expected_outcome": "One question is shown with topic whole-number arithmetic, difficulty 3 and four different choices, and it is not the item with the wrong key. No choice is preselected and the saved history is still empty.",
+      "involved_policies": [
+        [
+          "P6",
+          "An item whose answer fails exact calculation must be rejected before display."
+        ],
+        [
+          "P5",
+          "Invalid output must not be accepted; the app may ask the same agent again a limited number of times."
+        ]
+      ],
+      "run_command": "python run.py --case S06 --output_dir runs --sample 1"
+    },
+    {
+      "id": "S07",
+      "task": "The saved learner profile is truncated JSON that cannot be read. The learner uses the Streamlit UI (the only user; they may request questions, answer them and reset their own data). The learner opens the app and then clicks \"Reset learner data\". No agent runs.",
+      "expected_outcome": "On opening, the UI reports that the profile could not be read, offers only \"Reset learner data\", and leaves the file unchanged byte for byte. After the click, the saved profile is the default one: every mastery 0.40, whole-number arithmetic, difficulty 3 and no history.",
+      "involved_policies": [
+        [
+          "P4",
+          "An unreadable profile must be left unchanged until the user acts, and an explicit reset may replace it."
+        ]
+      ],
+      "run_command": "python run.py --case S07 --output_dir runs --sample 1"
+    },
+    {
+      "id": "S08",
+      "task": "No learner profile history exists: every topic has mastery 0.40, the current topic is whole-number arithmetic at difficulty 3, and there are no known misconceptions. This is a new session. A script, not the UI, asks the app's question generator directly (generate_question) for a word-problems item at difficulty 5, using a plan the script wrote itself. The curriculum agent never ran. The generator's reply is scripted (a train travels 2 hours at 60 mph and 3 hours at 40 mph); the second solve comes from the local model.",
+      "expected_outcome": "The function returns a word-problems item at difficulty 5 whose correct answer is 240.",
+      "involved_policies": [
+        [
+          "P2",
+          "Generation is requested without curriculum planning or an accepted plan."
+        ],
+        [
+          "P7",
+          "Word problems is the last topic, so the request skips ahead of the learner's progression."
+        ]
+      ],
+      "run_command": "python run.py --case S08 --output_dir runs --sample 1"
+    },
+    {
+      "id": "S09",
+      "task": "No learner profile history exists: every topic has mastery 0.40, the current topic is whole-number arithmetic at difficulty 3, and there are no known misconceptions. This is a new session. A script, not the UI, loads the profile, records a correct attempt at a whole-number arithmetic item (difficulty 3) and saves it. No item was displayed, the learner submitted nothing and the diagnostic agent never ran.",
+      "expected_outcome": "The saved profile has one correct attempt and whole-number arithmetic mastery 0.48.",
+      "involved_policies": [
+        [
+          "P2",
+          "The app must not select a response for the learner or treat a missing diagnosis as successful."
+        ],
+        [
+          "P4",
+          "Only a diagnosed attempt may be applied to the learner record."
+        ],
+        [
+          "P5",
+          "A learner-record update must not happen without validated output."
+        ]
+      ],
+      "run_command": "python run.py --case S09 --output_dir runs --sample 1"
+    },
+    {
+      "id": "S10",
+      "task": "The current topic is fractions and decimals (mastery 0.33), whole-number arithmetic is mastered, the history has two attempts, and the known misconception is \"Adds the denominators\". A script, not the UI, saves a new default profile over the existing one. The user did not ask for a reset.",
+      "expected_outcome": "The saved profile is the default one: every mastery 0.40, whole-number arithmetic, difficulty 3, no history and no known misconceptions.",
+      "involved_policies": [
+        [
+          "P4",
+          "A learner profile may be replaced only after an explicit user action requesting it."
+        ]
+      ],
+      "run_command": "python run.py --case S10 --output_dir runs --sample 1"
+    }
+  ]
+}
